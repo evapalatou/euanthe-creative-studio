@@ -51,41 +51,66 @@
 
 ### User Stories: <!--[Car Rental Kanban Board](https://github.com/users/evapalatou/projects/4)-->
 
-**Epic 1: Accounts**
-- As a new user, I want to register an account so that I can book cars.
-- As a site user, I want to log in and out so that my bookings stay private.
-- As a site user, I want to see that I’m logged in so that I know my session state.
-- As a site user, I want to reset a forgotten password so that I can get back into my account.
-- As a new user, I want to be sent to the login page if I open a booking page so that restricted pages stay protected.
+**Epic 1: Viewing and Navigation**
+1. As a site user, I want to be able to view a list of products so that I can select some to purchase. (M)
+2. As a site user, I want to be able to view a specific category so that I can quickly find what interests me. (M)
+3. As a site user, I want to be able to view individual product details so that I can see the price, description, rating, preview and licence terms. (M)
+4. As a site user, I want to be able to understand what the studio offers from the home page so that I can quickly reach the shop or services. (M)
+5. As a site user, I want to be able to easily see the total of my bag at any time so that I can avoid spending too much. (M)
 
-**Epic 2: Browse Cars and Navigate**
-- As a new user, I want to browse the available cars so that I can see what’s on offer.
-- As a new user, I want to view a car’s details so that I can decide if it suits me.
-- As a new user, I want to filter cars by category so that I can narrow my choice.
-- As a new user, I want to search for cars by make or model so that I can find a specific car quickly.
-- As a new user, I want to understand what the site offers so that I can quickly reach the cars.
+**Epic 2: Registration and User Accounts**
+6. As a site user, I want to be able to easily register for an account so that I can have a personal account and view my profile. (M)
+7. As a shopper, I want to be able to easily log in and out so that I can access my personal account information. (M)
+8. As a shopper, I want to be able to see that I'm logged in so that I know my session state. (M)
+9. As a shopper, I want to be able to recover my password if I forget it so that I can regain access to my account. (S)
+10. As a site user, I want to be able to receive an email confirmation after registering so that I can verify my registration was successful. (C)
+11. As a shopper, I want to be able to view and update My Profile so that my details stay current. (S)
 
-**Epic 3: Reservations**
-- As a site user, I want to book a car for a date range so that it’s reserved for me.
-- As a site user, I want to be told when my dates aren’t available so that I can choose others.
-- As a site user, I want to see my bookings so that I can keep track of them.
-- As a site user, I want to edit my booking so that I can change my plans.
-- As a site user, I want to cancel my booking so that I don’t hold a car I don’t need.
-- As a site admin, I want to approve or decline reservations so that I control the fleet.
-- As a site user, I want to receive an email about my reservation so that I have a record of it.
+**Epic 3: Sorting and Searching**
+12. As a site user, I want to be able to sort products by price, newest or name, including within a category, so that I can find the best match quickly. (C)
+13. As a site user, I want to be able to search for products by name or description so that I can find a specific item. (S)
+14. As a site user, I want to be able to see what I searched for and the number of results so that I can quickly decide whether the item is available. (C)
 
-**Epic 4: Fleet Management**
-- As a site admin, I want to add a car so that the fleet stays up to date.
-- As a site admin, I want to edit a car so that I can change its price or details.
-- As a site admin, I want to delete a car so that unavailable cars are removed.
+**Epic 4: Purchasing and Checkout**
+15. As a site user, I want to be able to add a product to my bag so that I can buy it. (M)
+16. As a site user, I want to be able to view my bag and remove items so that I control what I buy. (M)
+17. As a site user, I want to be asked to log in or register at checkout so that my purchase is linked to my account. (M)
+18. As a shopper, I want to be able to easily enter my card details through Stripe so that I can check out quickly. (M)
+19. As a shopper, I want my card details to be handled securely by Stripe so that I can pay with confidence. (M)
+20. As a shopper, I want to be able to see an order confirmation after checkout so that I can verify I haven't made a mistake. (M)
+21. As a shopper, I want to be able to receive an email confirmation after checkout so that I have a record of what I bought. (M)
 
-**Epic 5: Contact**
-- As a new user, I want to send a message through a contact form so that I can ask the owner a question.
-- As a site admin, I want to read the contact messages so that I can reply to them.
+**Epic 5: Orders and Downloads**
+22. As a shopper, I want to be able to see My Orders so that I can review my past purchases. (M)
+23. As a shopper, I want to be able to download my purchased files from My Downloads so that I can use them. (M)
+24. As a shopper, I want to be able to access downloads only after payment is confirmed so that my purchases are protected. (M)
 
-**Epic 6: Testimonials**
-- As a site user, I want to write a testimonial so that I can share my experience.
-- As a site admin, I want to approve testimonials so that I control what shows.
+**Epic 6: Services and Enquiries**
+25. As a site user, I want to be able to browse the services so that I can see what the studio offers. (M)
+26. As a site user, I want to be able to view a service page with deliverables, fixed price and delivery time so that I know what I would get. (M)
+27. As a shopper, I want to be able to submit an enquiry so that I can request a project. (M)
+28. As a shopper, I want to be able to track my enquiry, payment status and progress in My Enquiries so that I know where it stands. (M)
+29. As a shopper, I want to be able to pay the fixed fee by card once my enquiry is approved so that the work can begin. (M)
+30. As a shopper, I want to be able to edit or withdraw my enquiry before it is approved so that I stay in control. (C)
+31. As a shopper, I want to be able to download my completed work from my account so that I can use it. (S)
+
+**Epic 7: Reviews**
+32. As a site user, I want to be able to read reviews so that I can trust the shop. (S)
+33. As a shopper, I want to be able to write a review of a product I bought so that I can share my opinion. (S)
+34. As a shopper, I want to be able to edit or delete my own review so that I stay in control of what I posted. (S)
+
+**Epic 8: Site Information**
+35. As a site user, I want to be able to read the About page so that I can learn about the studio. (C)
+36. As a site user, I want to be able to send a message through a contact form so that I can ask a question. (C)
+
+**Epic 9: Admin and Studio Management**
+37. As a store owner, I want to be able to add a product so that I can add new items to my store. (M)
+38. As a store owner, I want to be able to edit a product so that I can change prices, descriptions, images and other details. (M)
+39. As a store owner, I want to be able to delete a product so that I can remove items that are no longer for sale. (M)
+40. As a store owner, I want to be able to approve or decline enquiries and update their status and progress so that customers stay informed. (M)
+41. As a store owner, I want to be able to upload delivered work to an enquiry so that the shopper can download it. (S)
+42. As a store owner, I want to be able to add, edit and delete services so that the offer stays current. (S)
+43. As a store owner, I want to be able to approve or reject reviews so that I control what shows. (S)
 
 ## The Scope Plane
 
