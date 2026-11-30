@@ -108,6 +108,8 @@
 - As a store owner, I want to be able to provide a sitemap and a robots.txt file, so that search engines can crawl the site correctly. (ID: 40)
 - As a site user, I want to be able to see a helpful 404 page with a link back to the home page, so that I'm never stuck. (ID: 41)
 - As a site user, I want to be able to find the studio's Facebook Business Page from the site, opening in a new tab, so that I can follow its updates. (ID: 42)
+- As a site user, I want to be able to read the FAQ page, so that I can find answers about orders, downloads, services and payments without contacting the studio. (ID: 51)
+- As a site user, I want to be able to read the Privacy Policy, so that I know how my personal data is used. (ID: 52)
 
 **Epic 9: Admin and Studio Management**
 - As a store owner, I want to be able to add a product, so that I can add new items to my store. (ID: 43)
