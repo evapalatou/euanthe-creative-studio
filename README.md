@@ -144,8 +144,8 @@ The navigation bar displays the ELITE RIDES logo and website name, which also se
 ### Wireframes
 <!--To create the following wireframes I used [Marvel App](http://marvelapp.com/)-->
 
-<!--Homepage
-![Homepage Wireframe](wireframes/1-home.png)-->
+Homepage
+![Homepage Wireframe](1-home.png)
 
 ### Database Design
 <!--![ERD Diagram](readme/car-rental-erd.png)-->
