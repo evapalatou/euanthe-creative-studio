@@ -148,7 +148,7 @@ Homepage
 ![Homepage Wireframe](1-home.png)
 
 ### Database Design
-<!--![ERD Diagram](readme/car-rental-erd.png)-->
+![ERD Diagram](ERD.png)
 
 ### Security
 
