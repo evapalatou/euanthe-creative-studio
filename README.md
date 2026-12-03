@@ -94,11 +94,11 @@
 - As a shopper, I want to be able to edit or withdraw my enquiry before it is approved, so that I stay in control. (ID: 30)
 - As a shopper, I want to be able to download my completed work from my account when it is delivered, so that I can use it. (ID: 31)
 
-**Epic 7: Reviews and Ratings**
-- As a site user, I want to be able to read approved reviews and see a product's average rating, so that I can judge its quality and trust the shop. (ID: 32)
-- As a shopper, I want to be able to write a review of a product or service I purchased, so that I can share my opinion. (ID: 33)
-- As a shopper, I want to be able to be told that my review is awaiting approval, so that I know it was received. (ID: 34)
-- As a shopper, I want to be able to edit or delete my own review (an edited review goes back for approval), so that I stay in control of what I posted. (ID: 35)
+**Epic 7: Ratings and Testimonials**
+- As a site user, I want to be able to see a product's average star rating and read approved testimonials, so that I can judge its quality and trust the shop. (ID: 32)
+- As a shopper, I want to be able to rate a product I purchased from 1 to 5 stars, so that I can share my opinion. (ID: 33)
+- As a shopper, I want to be able to submit a written testimonial and be told it is awaiting approval, so that I know it was received. (ID: 34)
+- As a shopper, I want to be able to edit or delete my own testimonial (an edited one goes back for approval), so that I stay in control of what I posted. (ID: 35)
 
 **Epic 8: Site Information, SEO and Marketing**
 - As a site user, I want to be able to read the About page, so that I can learn about the studio. (ID: 36)
@@ -114,12 +114,12 @@
 **Epic 9: Admin and Studio Management**
 - As a store owner, I want to be able to add a product, so that I can add new items to my store. (ID: 43)
 - As a store owner, I want to be able to edit a product, so that I can change prices, descriptions, images and other details. (ID: 44)
-- As a store owner, I want to be able to delete a product, so that I can remove items that are no longer for sale. (ID: 45)
+- As a store owner, I want to be able to remove a product from sale, so that items no longer for sale are hidden but past orders stay intact. (ID: 45)
 - As a store owner, I want to be able to approve or decline enquiries, so that I only take on suitable projects. (ID: 46)
 - As a store owner, I want to be able to update the status and progress of an enquiry, so that shoppers stay informed. (ID: 47)
 - As a store owner, I want to be able to upload delivered work to an enquiry, so that the shopper can download it. (ID: 48)
-- As a store owner, I want to be able to add, edit and delete services, so that the offer stays current. (ID: 49)
-- As a store owner, I want to be able to approve or reject reviews, so that I control what shows. (ID: 50)
+- As a store owner, I want to be able to add, edit and hide services, so that the offer stays current. (ID: 49)
+- As a store owner, I want to be able to approve or reject testimonials, so that I control what shows. (ID: 50)
 
 ## The Scope Plane
 
