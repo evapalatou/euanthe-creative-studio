@@ -2,7 +2,7 @@
     <ul class="navbar-nav w-auto mx-auto">
 
         <li class="nav-item">
-            <a class="logo-font font-weight-bold nav-link text-black mr-5" href="">
+            <a class="logo-font font-weight-bold nav-link text-black mr-5" href="{% url 'home' %}">
                 Home
             </a>
         </li>
@@ -12,8 +12,8 @@
                 Media
             </a>
             <div class="dropdown-menu border-0" aria-labelledby="media-link">
-                <a href="" class="dropdown-item">Illustrations</a>
-                <a href="" class="dropdown-item">Videos</a>
+                <a href="{% url 'products' %}?category=illustrations" class="dropdown-item">Illustrations</a>
+                <a href="{% url 'products' %}?category=videos" class="dropdown-item">Videos</a>
                 <a href="{% url 'products' %}" class="dropdown-item">All Media</a>
             </div>
         </li>
