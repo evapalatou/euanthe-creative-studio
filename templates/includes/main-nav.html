@@ -14,7 +14,10 @@
             <div class="dropdown-menu border-0" aria-labelledby="media-link">
                 <a href="{% url 'products' %}?category=illustrations" class="dropdown-item">Illustrations</a>
                 <a href="{% url 'products' %}?category=videos" class="dropdown-item">Videos</a>
-                <a href="{% url 'products' %}" class="dropdown-item">All Media</a>
+                <a href="{% url 'products' %}?category=illustrations,videos" class="dropdown-item">All Media</a>
+                <div class="dropdown-divider"></div>
+                <a href="{% url 'products' %}?sort=price&direction=asc" class="dropdown-item">By Price</a>
+                <a href="{% url 'products' %}?sort=category&direction=asc" class="dropdown-item">By Category</a>
             </div>
         </li>
 
