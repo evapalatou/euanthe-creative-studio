@@ -1,0 +1,18 @@
+[
+    {
+        "pk": 1,
+        "model": "products.category",
+        "fields": {
+            "name": "illustrations",
+            "friendly_name": "Illustrations"
+        }
+    },
+    {
+        "pk": 2,
+        "model": "products.category",
+        "fields": {
+            "name": "videos",
+            "friendly_name": "Videos"
+        }
+    }
+]
