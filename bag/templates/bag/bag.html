@@ -39,11 +39,11 @@
                             <tbody>
                                 {% for item in bag_items %}
                                     <tr>
-                                        <td class="p-3 w-25">
+                                        <td class="p-3 w-25 bag-image-cell">
                                             {% if item.product.image %}
-                                                <img class="img-fluid rounded"
-                                                     src="{{ item.product.image.url }}"
-                                                     alt="{{ item.product.name }}">
+                                                <img class="img-fluid rounded bag-image"
+                                                    src="{{ item.product.image.url }}"
+                                                    alt="{{ item.product.name }}">
                                             {% endif %}
                                         </td>
 
