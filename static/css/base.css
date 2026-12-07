@@ -110,8 +110,16 @@ a.category-badge > span.badge:hover {
     right: 10px;
 }
 
-.btt-link {
+.btt-link,
+.remove-item {
     cursor: pointer;
+}
+
+/* Remove link centred underneath bag thumbnail */
+.remove-item {
+    display: block;
+    width: 120px;
+    text-align: center;
 }
 
 

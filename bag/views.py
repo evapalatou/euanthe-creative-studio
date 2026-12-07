@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.http import HttpResponse
 
 # Create your views here.
 
@@ -16,8 +17,24 @@ def add_to_bag(request, item_id):
     bag = request.session.get('bag', {})
 
     # Add one purchase of the product, without increasing duplicates
-    bag[item_id] = 1
+    bag[str(item_id)] = 1
 
     request.session['bag'] = bag
 
     return redirect(redirect_url)
+
+
+def remove_from_bag(request, item_id):
+    """ Remove the item from the shopping bag """
+
+    try:
+        bag = request.session.get('bag', {})
+
+        bag.pop(str(item_id), None)
+
+        request.session['bag'] = bag
+
+        return HttpResponse(status=200)
+
+    except Exception:
+        return HttpResponse(status=500)
