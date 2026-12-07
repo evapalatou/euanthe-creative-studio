@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib import messages
 
@@ -16,7 +16,7 @@ def view_bag(request):
 def add_to_bag(request, item_id):
     """ Add the specified product to the shopping bag """
 
-    product = Product.objects.get(pk=item_id)
+    product = get_object_or_404(Product, pk=item_id)
 
     redirect_url = request.POST.get('redirect_url')
     bag = request.session.get('bag', {})
@@ -35,13 +35,18 @@ def remove_from_bag(request, item_id):
     """ Remove the item from the shopping bag """
 
     try:
+        product = get_object_or_404(Product, pk=item_id)
+
         bag = request.session.get('bag', {})
 
         bag.pop(str(item_id), None)
 
         request.session['bag'] = bag
 
+        messages.success(request, f'Removed {product.name} from your bag')
+
         return HttpResponse(status=200)
 
-    except Exception:
+    except Exception as e:
+        messages.error(request, f'Error removing item: {e}')
         return HttpResponse(status=500)
