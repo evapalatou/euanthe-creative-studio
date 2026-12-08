@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from .models import Order, OrderLineItem
 
 
@@ -15,6 +16,8 @@ class OrderAdmin(admin.ModelAdmin):
         'date',
         'total',
         'paid',
+        'original_bag',
+        'stripe_pid',
     )
 
     fields = (
@@ -25,6 +28,8 @@ class OrderAdmin(admin.ModelAdmin):
         'email',
         'total',
         'paid',
+        'original_bag',
+        'stripe_pid',
     )
 
     list_display = (

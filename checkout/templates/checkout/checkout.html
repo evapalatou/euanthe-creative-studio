@@ -88,6 +88,8 @@
                       data-cache-url="{% url 'cache_checkout_data' %}">
                     {% csrf_token %}
 
+                    <input type="hidden" name="client_secret" value="{{ client_secret }}">
+
                     <fieldset class="rounded px-3 mb-5">
                         <legend class="fieldset-label small text-black px-2 w-auto">Details</legend>
 

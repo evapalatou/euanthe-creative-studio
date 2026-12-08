@@ -53,6 +53,13 @@ def checkout(request):
     if request.method == 'POST':
         bag = request.session.get('bag', {})
 
+        if not bag:
+            messages.error(
+                request,
+                "There's nothing in your bag at the moment."
+            )
+            return redirect(reverse('products'))
+
         form_data = {
             'full_name': request.POST.get('full_name'),
             'email': request.POST.get('email'),
@@ -61,8 +68,21 @@ def checkout(request):
         order_form = OrderForm(form_data)
 
         if order_form.is_valid():
+            client_secret = request.POST.get('client_secret', '')
+            pid = client_secret.split('_secret')[0]
+
+            if not client_secret or not pid:
+                messages.error(
+                    request,
+                    'Your payment could not be verified. '
+                    'Please try again.'
+                )
+                return redirect(reverse('checkout'))
+
             order = order_form.save(commit=False)
             order.user = request.user
+            order.stripe_pid = pid
+            order.original_bag = json.dumps(bag)
             order.save()
 
             for item_id, item_data in bag.items():

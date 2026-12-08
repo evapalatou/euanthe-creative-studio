@@ -1,4 +1,11 @@
+import json
+import time
+import stripe
+
 from django.http import HttpResponse
+
+from .models import Order, OrderLineItem
+from products.models import Product
 
 
 class StripeWH_Handler:
@@ -21,10 +28,88 @@ class StripeWH_Handler:
         Handle the payment_intent.succeeded webhook from Stripe
         """
         intent = event.data.object
-        print(intent)
+        pid = intent.id
+        bag = intent.metadata.bag
+        user_id = intent.metadata.user_id
+
+        # Get the Charge object
+        stripe_charge = stripe.Charge.retrieve(
+            intent.latest_charge
+        )
+
+        billing_details = stripe_charge.billing_details
+        grand_total = round(stripe_charge.amount / 100, 2)
+
+        order_exists = False
+        attempt = 1
+
+        # Try to find the order up to five times
+        while attempt <= 5:
+            try:
+                order = Order.objects.get(
+                    user_id=user_id,
+                    full_name__iexact=billing_details.name,
+                    email__iexact=billing_details.email,
+                    total=grand_total,
+                    original_bag=bag,
+                    stripe_pid=pid,
+                )
+
+                order_exists = True
+                break
+
+            except Order.DoesNotExist:
+                attempt += 1
+                time.sleep(1)
+
+        if order_exists:
+            return HttpResponse(
+                content=(
+                    f'Webhook received: {event["type"]} | '
+                    'SUCCESS: Verified order already in database'
+                ),
+                status=200
+            )
+
+        order = None
+
+        try:
+            order = Order.objects.create(
+                user_id=user_id,
+                full_name=billing_details.name,
+                email=billing_details.email,
+                total=grand_total,
+                original_bag=bag,
+                stripe_pid=pid,
+            )
+
+            # Create order line items from the original bag
+            for item_id, item_data in json.loads(bag).items():
+                product = Product.objects.get(id=item_id)
+
+                if isinstance(item_data, int):
+                    OrderLineItem.objects.create(
+                        order=order,
+                        product=product,
+                    )
+
+        except Exception as e:
+            if order:
+                order.delete()
+
+            return HttpResponse(
+                content=(
+                    f'Webhook received: {event["type"]} | '
+                    f'ERROR: {e}'
+                ),
+                status=500
+            )
 
         return HttpResponse(
-            content=f'Webhook received: {event["type"]}',
+            content=(
+                f'Webhook received: {event["type"]} | '
+                'SUCCESS: Created order in webhook'
+            ),
             status=200
         )
 
