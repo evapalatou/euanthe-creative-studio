@@ -1,3 +1,41 @@
 from django.contrib import admin
+from .models import Order, OrderLineItem
 
-# Register your models here.
+
+class OrderLineItemAdminInline(admin.TabularInline):
+    model = OrderLineItem
+    readonly_fields = ('price',)
+
+
+class OrderAdmin(admin.ModelAdmin):
+    inlines = (OrderLineItemAdminInline,)
+
+    readonly_fields = (
+        'order_number',
+        'date',
+        'total',
+        'paid',
+    )
+
+    fields = (
+        'order_number',
+        'user',
+        'date',
+        'full_name',
+        'email',
+        'total',
+        'paid',
+    )
+
+    list_display = (
+        'order_number',
+        'date',
+        'full_name',
+        'total',
+        'paid',
+    )
+
+    ordering = ('-date',)
+
+
+admin.site.register(Order, OrderAdmin)
