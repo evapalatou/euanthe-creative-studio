@@ -11,4 +11,5 @@ urlpatterns = [
     path('', include('home.urls')),
     path('media-library/', include('products.urls')),
     path('bag/', include('bag.urls')),
+    path('checkout/', include('checkout.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -45,6 +45,10 @@
                                                         <img class="img-fluid rounded bag-image"
                                                             src="{{ item.product.image.url }}"
                                                             alt="{{ item.product.name }}">
+                                                    {% else %}
+                                                        <img class="img-fluid rounded bag-image"
+                                                            src="{{ MEDIA_URL }}noimage.png"
+                                                            alt="{{ item.product.name }}">
                                                     {% endif %}
 
                                                     <a class="remove-item text-danger d-block text-center"
@@ -60,7 +64,7 @@
                                         </td>
 
                                         <td class="py-3">
-                                            <p class="my-0">€{{ item.product.price }}</p>
+                                            <p class="my-0">€{{ item.product.price|floatformat:2 }}</p>
                                         </td>
 
                                         <td class="py-3">
@@ -68,7 +72,7 @@
                                         </td>
 
                                         <td class="py-3">
-                                            <p class="my-0">€{{ item.product.price }}</p>
+                                            <p class="my-0">€{{ item.product.price|floatformat:2 }}</p>
                                         </td>
                                     </tr>
                                 {% endfor %}
@@ -97,7 +101,7 @@
                                             <span class="text-uppercase">Keep Shopping</span>
                                         </a>
 
-                                        <a href=""
+                                        <a href="{% url 'checkout' %}"
                                             class="btn btn-black rounded-0 btn-lg">
                                             <span class="text-uppercase">Secure Checkout</span>
                                             <span class="icon">
