@@ -61,34 +61,58 @@ form.addEventListener('submit', function (ev) {
     $('#payment-form').fadeToggle(100);
     $('#loading-overlay').fadeToggle(100);
 
-    stripe.confirmCardPayment(clientSecret, {
-        payment_method: {
-            card: card,
-        }
-    }).then(function (result) {
-        if (result.error) {
-            var errorDiv = document.getElementById('card-errors');
+    // Get the CSRF token from the checkout form
+    var csrfToken = $('input[name="csrfmiddlewaretoken"]').val();
 
-            var html = `
-                <span class="icon" role="alert">
-                    <i class="fas fa-times"></i>
-                </span>
-                <span>${result.error.message}</span>
-            `;
+    // Data to send to the cache_checkout_data view
+    var postData = {
+        'csrfmiddlewaretoken': csrfToken,
+        'client_secret': clientSecret
+    };
 
-            $(errorDiv).html(html);
+    // Get the cache_checkout_data URL
+    var url = form.dataset.cacheUrl;
 
-            // Restore payment form if payment fails
-            $('#payment-form').fadeToggle(100);
-            $('#loading-overlay').fadeToggle(100);
+    // Cache checkout data before confirming the payment
+    $.post(url, postData).done(function () {
 
-            card.update({ 'disabled': false });
-            $('#submit-button').attr('disabled', false);
-
-        } else {
-            if (result.paymentIntent.status === 'succeeded') {
-                form.submit();
+        stripe.confirmCardPayment(clientSecret, {
+            payment_method: {
+                card: card,
+                billing_details: {
+                    name: $.trim(form.full_name.value),
+                    email: $.trim(form.email.value)
+                }
             }
-        }
+        }).then(function (result) {
+            if (result.error) {
+                var errorDiv = document.getElementById('card-errors');
+
+                var html = `
+                    <span class="icon" role="alert">
+                        <i class="fas fa-times"></i>
+                    </span>
+                    <span>${result.error.message}</span>
+                `;
+
+                $(errorDiv).html(html);
+
+                // Restore payment form if payment fails
+                $('#payment-form').fadeToggle(100);
+                $('#loading-overlay').fadeToggle(100);
+
+                card.update({ 'disabled': false });
+                $('#submit-button').attr('disabled', false);
+
+            } else {
+                if (result.paymentIntent.status === 'succeeded') {
+                    form.submit();
+                }
+            }
+        });
+
+    }).fail(function () {
+        // Reload the page to display the Django error message
+        location.reload();
     });
 });
