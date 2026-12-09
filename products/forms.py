@@ -20,6 +20,8 @@ class ProductForm(forms.ModelForm):
         ]
 
         self.fields['category'].choices = friendly_names
+        self.fields['image'].label = 'Preview Image'
+        self.fields['file'].label = 'Original File'
         self.fields['file'].widget = PrivateFileInput()
 
         for field_name, field in self.fields.items():
