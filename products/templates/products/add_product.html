@@ -12,6 +12,7 @@
 
 {% block content %}
     <div class="overlay"></div>
+
     <div class="container">
         <div class="row">
             <div class="col-12 col-md-6">
@@ -24,15 +25,49 @@
 
         <div class="row">
             <div class="col-12 col-md-6">
-                <form method="POST" action="{% url 'add_product' %}" class="form mb-2" enctype="multipart/form-data">
+                <form method="POST"
+                      action="{% url 'add_product' %}"
+                      class="form mb-2"
+                      enctype="multipart/form-data">
+
                     {% csrf_token %}
-                    {{ form|crispy }}
+
+                    {% for field in form %}
+                        {% if field.name != 'image' and field.name != 'file' and field.name != 'is_active' %}
+                            {{ field|as_crispy_field }}
+                        {% endif %}
+                    {% endfor %}
+
+                    {{ form.file|as_crispy_field }}
+                    {{ form.image }}
+                    {{ form.is_active|as_crispy_field }}
+
                     <div class="text-right">
-                        <a class="btn btn-outline-black rounded-0" href="{% url 'products' %}">Cancel</a>
-                        <button class="btn btn-black rounded-0" type="submit">Add Product</button>
+                        <a class="btn btn-outline-black rounded-0"
+                           href="{% url 'products' %}">
+                            Cancel
+                        </a>
+
+                        <button class="btn btn-black rounded-0" type="submit">
+                            Add Product
+                        </button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
+{% endblock %}
+
+{% block postloadjs %}
+    {{ block.super }}
+
+    <script type="text/javascript">
+        $('#new-image').change(function() {
+            var file = $('#new-image')[0].files[0];
+
+            if (file) {
+                $('#filename').text(`Image will be set to: ${file.name}`);
+            }
+        });
+    </script>
 {% endblock %}
