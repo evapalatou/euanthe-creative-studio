@@ -5,3 +5,6 @@ __pycache__
 .env
 env.py
 .DS_Store
+# Private original master files
+/masters/*
+!/masters/.gitkeep

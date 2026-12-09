@@ -1,14 +1,18 @@
+import os
+
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.db.models.functions import Lower
-from .models import Product, Category
+from django.http import FileResponse, Http404
 
-# Create your views here.
+from .models import Product, Category
+from checkout.models import OrderLineItem
 
 
 def all_products(request):
-    """ A view to show all products, including sorting and search queries """
+    """A view to show all products, including sorting and search queries."""
 
     products = Product.objects.all()
     query = None
@@ -62,7 +66,7 @@ def all_products(request):
 
 
 def product_detail(request, product_id):
-    """ A view to show individual product details """
+    """A view to show individual product details."""
 
     product = get_object_or_404(Product, pk=product_id)
 
@@ -71,3 +75,27 @@ def product_detail(request, product_id):
     }
 
     return render(request, 'products/product_detail.html', context)
+
+
+@login_required
+def download_product(request, product_id):
+    """Allow customers to download products from paid orders only."""
+
+    product = get_object_or_404(Product, pk=product_id)
+
+    has_access = OrderLineItem.objects.filter(
+        product=product,
+        order__user=request.user,
+        order__paid=True
+    ).exists()
+
+    if not has_access or not product.file:
+        raise Http404
+
+    filename = os.path.basename(product.file.name)
+
+    return FileResponse(
+        product.file.open('rb'),
+        as_attachment=True,
+        filename=filename
+    )

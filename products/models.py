@@ -1,5 +1,7 @@
 from django.db import models
 
+from storage_backends import PrivateMediaStorage
+
 
 class Category(models.Model):
 
@@ -27,7 +29,11 @@ class Product(models.Model):
     description = models.TextField()
     price = models.DecimalField(max_digits=6, decimal_places=2)
     image = models.ImageField(null=True, blank=True)
-    file = models.FileField(null=True, blank=True)
+    file = models.FileField(
+        storage=PrivateMediaStorage(),
+        null=True,
+        blank=True
+    )
     is_active = models.BooleanField(default=True)
     created_on = models.DateTimeField(auto_now_add=True)
 
