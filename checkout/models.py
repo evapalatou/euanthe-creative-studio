@@ -3,6 +3,7 @@ import uuid
 from django.db import models
 from django.db.models import Sum
 from django.conf import settings
+from decimal import Decimal
 
 from products.models import Product
 
@@ -35,6 +36,16 @@ class Order(models.Model):
         blank=False,
         default=''
     )
+    promo_code = models.CharField(
+        max_length=20,
+        blank=True,
+        default=''
+    )
+    discount_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
 
     def _generate_order_number(self):
         """
@@ -44,11 +55,17 @@ class Order(models.Model):
 
     def update_total(self):
         """
-        Update the order total from its line items.
+        Update the order total from its line items,
+        subtracting any applied promotional discount.
         """
-        self.total = self.lineitems.aggregate(
+        subtotal = self.lineitems.aggregate(
             Sum('price')
-        )['price__sum'] or 0
+        )['price__sum'] or Decimal('0.00')
+
+        self.total = max(
+            subtotal - self.discount_amount,
+            Decimal('0.00')
+        )
         self.save(update_fields=['total'])
 
     def save(self, *args, **kwargs):

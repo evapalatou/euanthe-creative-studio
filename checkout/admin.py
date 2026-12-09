@@ -16,6 +16,8 @@ class OrderAdmin(admin.ModelAdmin):
         'date',
         'total',
         'paid',
+        'promo_code',
+        'discount_amount',
         'original_bag',
         'stripe_pid',
     )
@@ -28,6 +30,8 @@ class OrderAdmin(admin.ModelAdmin):
         'email',
         'total',
         'paid',
+        'promo_code',
+        'discount_amount',
         'original_bag',
         'stripe_pid',
     )
@@ -38,6 +42,8 @@ class OrderAdmin(admin.ModelAdmin):
         'full_name',
         'total',
         'paid',
+        'promo_code',
+        'discount_amount',
     )
 
     ordering = ('-date',)

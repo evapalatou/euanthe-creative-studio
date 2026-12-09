@@ -2,6 +2,7 @@ import json
 import time
 import stripe
 
+from decimal import Decimal
 from django.http import HttpResponse
 
 from .models import Order, OrderLineItem
@@ -16,7 +17,7 @@ class StripeWH_Handler:
 
     def handle_event(self, event):
         """
-        Handle a generic/unknown/unexpected webhook event
+        Handle a generic/unknown/unexpected webhook event.
         """
         return HttpResponse(
             content=f'Unhandled webhook received: {event["type"]}',
@@ -25,14 +26,19 @@ class StripeWH_Handler:
 
     def handle_payment_intent_succeeded(self, event):
         """
-        Handle the payment_intent.succeeded webhook from Stripe
+        Handle the payment_intent.succeeded webhook from Stripe.
         """
         intent = event.data.object
         pid = intent.id
-        bag = intent.metadata.bag
-        user_id = intent.metadata.user_id
+        metadata = intent.metadata.to_dict()
 
-        # Get the Charge object
+        bag = metadata.get('bag', '')
+        user_id = metadata.get('user_id', '')
+        promo_code = metadata.get('promo_code', '')
+        discount_amount = Decimal(
+            metadata.get('discount_amount', '0.00')
+        )
+
         stripe_charge = stripe.Charge.retrieve(
             intent.latest_charge
         )
@@ -43,7 +49,7 @@ class StripeWH_Handler:
         order_exists = False
         attempt = 1
 
-        # Try to find the order up to five times
+        # Try to find the order up to five times.
         while attempt <= 5:
             try:
                 order = Order.objects.get(
@@ -53,6 +59,8 @@ class StripeWH_Handler:
                     total=grand_total,
                     original_bag=bag,
                     stripe_pid=pid,
+                    promo_code=promo_code,
+                    discount_amount=discount_amount,
                 )
 
                 order_exists = True
@@ -63,6 +71,9 @@ class StripeWH_Handler:
                 time.sleep(1)
 
         if order_exists:
+            order.paid = True
+            order.save(update_fields=['paid'])
+
             return HttpResponse(
                 content=(
                     f'Webhook received: {event["type"]} | '
@@ -81,9 +92,12 @@ class StripeWH_Handler:
                 total=grand_total,
                 original_bag=bag,
                 stripe_pid=pid,
+                promo_code=promo_code,
+                discount_amount=discount_amount,
+                paid=True,
             )
 
-            # Create order line items from the original bag
+            # Create order line items from the original bag.
             for item_id, item_data in json.loads(bag).items():
                 product = Product.objects.get(id=item_id)
 
@@ -115,7 +129,7 @@ class StripeWH_Handler:
 
     def handle_payment_intent_payment_failed(self, event):
         """
-        Handle the payment_intent.payment_failed webhook from Stripe
+        Handle the payment_intent.payment_failed webhook from Stripe.
         """
         return HttpResponse(
             content=f'Webhook received: {event["type"]}',

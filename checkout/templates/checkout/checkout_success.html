@@ -125,7 +125,46 @@
                     <div class="row">
                         <div class="col-12 col-md-4">
                             <p class="mb-0 text-black font-weight-bold">
-                                Order Total
+                                Subtotal
+                            </p>
+                        </div>
+                        <div class="col-12 col-md-8 text-md-right">
+                            <p class="mb-0">
+                                €{{ subtotal|floatformat:2 }}
+                            </p>
+                        </div>
+                    </div>
+
+                    {% if order.promo_code %}
+                        <div class="row">
+                            <div class="col-12 col-md-4">
+                                <p class="mb-0 text-black font-weight-bold">
+                                    Promo Code
+                                </p>
+                            </div>
+                            <div class="col-12 col-md-8 text-md-right">
+                                <p class="mb-0">{{ order.promo_code }}</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-md-4">
+                                <p class="mb-0 text-black font-weight-bold">
+                                    Discount
+                                </p>
+                            </div>
+                            <div class="col-12 col-md-8 text-md-right">
+                                <p class="mb-0">
+                                    -€{{ order.discount_amount|floatformat:2 }}
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="row">
+                        <div class="col-12 col-md-4">
+                            <p class="mb-0 text-black font-weight-bold">
+                                Amount Paid
                             </p>
                         </div>
                         <div class="col-12 col-md-8 text-md-right">

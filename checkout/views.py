@@ -1,3 +1,7 @@
+from decimal import Decimal
+import json
+import stripe
+
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.http import HttpResponse
 from django.contrib import messages
@@ -9,9 +13,6 @@ from .forms import OrderForm
 from .models import Order, OrderLineItem
 from products.models import Product
 from bag.contexts import bag_contents
-
-import stripe
-import json
 
 
 @require_POST
@@ -31,6 +32,10 @@ def cache_checkout_data(request):
             metadata={
                 'bag': json.dumps(request.session.get('bag', {})),
                 'user_id': str(request.user.id),
+                'promo_code': request.session.get('promo_code', ''),
+                'discount_amount': request.session.get(
+                    'discount_amount', '0.00'
+                ),
             }
         )
 
@@ -39,10 +44,56 @@ def cache_checkout_data(request):
     except Exception:
         messages.error(
             request,
-            'Sorry, your payment cannot be processed right now. '
-            'Please try again later.'
+            'Sorry, your payment cannot be processed right now. Please try again later.'
         )
         return HttpResponse(status=400)
+
+
+@require_POST
+@login_required
+def apply_promo_code(request):
+    bag = request.session.get('bag', {})
+
+    if not bag:
+        messages.error(request, "There's nothing in your bag.")
+        return redirect(reverse('products'))
+
+    promo_code = request.POST.get('promo_code', '').strip().upper()
+
+    if promo_code != 'WELCOME10':
+        messages.error(request, 'Invalid promotional code.')
+        return redirect(reverse('checkout'))
+
+    already_redeemed = Order.objects.filter(
+        user=request.user,
+        promo_code__iexact='WELCOME10',
+        paid=True
+    ).exists()
+
+    if already_redeemed:
+        request.session.pop('promo_code', None)
+        request.session.pop('discount_amount', None)
+        messages.error(
+            request,
+            'You have already redeemed this promotional code.'
+        )
+        return redirect(reverse('checkout'))
+
+    current_bag = bag_contents(request)
+    subtotal = Decimal(str(current_bag['grand_total']))
+    discount = (subtotal * Decimal('0.10')).quantize(
+        Decimal('0.01')
+    )
+
+    request.session['promo_code'] = promo_code
+    request.session['discount_amount'] = str(discount)
+
+    messages.success(
+        request,
+        f'WELCOME10 applied! You saved €{discount:.2f}.'
+    )
+
+    return redirect(reverse('checkout'))
 
 
 @login_required
@@ -60,6 +111,34 @@ def checkout(request):
             )
             return redirect(reverse('products'))
 
+        current_bag = bag_contents(request)
+        subtotal = Decimal(str(current_bag['grand_total']))
+        promo_code = request.session.get('promo_code', '')
+
+        if promo_code:
+            already_redeemed = Order.objects.filter(
+                user=request.user,
+                promo_code__iexact=promo_code,
+                paid=True
+            ).exists()
+
+            if promo_code != 'WELCOME10' or already_redeemed:
+                request.session.pop('promo_code', None)
+                request.session.pop('discount_amount', None)
+                messages.error(
+                    request,
+                    'Your promotional code is no longer valid. Please try again.'
+                )
+                return redirect(reverse('checkout'))
+
+            discount = (subtotal * Decimal('0.10')).quantize(
+                Decimal('0.01')
+            )
+        else:
+            discount = Decimal('0.00')
+
+        discounted_total = subtotal - discount
+
         form_data = {
             'full_name': request.POST.get('full_name'),
             'email': request.POST.get('email'),
@@ -74,8 +153,7 @@ def checkout(request):
             if not client_secret or not pid:
                 messages.error(
                     request,
-                    'Your payment could not be verified. '
-                    'Please try again.'
+                    'Your payment could not be verified. Please try again.'
                 )
                 return redirect(reverse('checkout'))
 
@@ -83,41 +161,35 @@ def checkout(request):
             order.user = request.user
             order.stripe_pid = pid
             order.original_bag = json.dumps(bag)
+            order.promo_code = promo_code
+            order.discount_amount = discount
             order.save()
 
             for item_id, item_data in bag.items():
                 try:
                     product = Product.objects.get(id=item_id)
-
-                    order_line_item = OrderLineItem(
+                    OrderLineItem(
                         order=order,
-                        product=product,
-                    )
-                    order_line_item.save()
+                        product=product
+                    ).save()
 
                 except Product.DoesNotExist:
                     messages.error(
                         request,
-                        "One of the products in your bag wasn't found "
-                        "in our database. Please try again."
+                        "One of the products in your bag wasn't found in our database. Please try again."
                     )
                     order.delete()
                     return redirect(reverse('view_bag'))
 
             return redirect(
-                reverse(
-                    'checkout_success',
-                    args=[order.order_number]
-                )
+                reverse('checkout_success', args=[order.order_number])
             )
 
         else:
             messages.error(
                 request,
-                'There was an error with your form. '
-                'Please double-check your information.'
+                'There was an error with your form. Please double-check your information.'
             )
-
             return redirect(reverse('checkout'))
 
     else:
@@ -126,13 +198,37 @@ def checkout(request):
         if not bag:
             messages.error(
                 request,
-                "There's nothing in your bag at the moment"
+                "There's nothing in your bag at the moment."
             )
             return redirect(reverse('products'))
 
         current_bag = bag_contents(request)
-        total = current_bag['grand_total']
-        stripe_total = round(total * 100)
+        subtotal = Decimal(str(current_bag['grand_total']))
+        promo_code = request.session.get('promo_code', '')
+
+        if promo_code:
+            already_redeemed = Order.objects.filter(
+                user=request.user,
+                promo_code__iexact=promo_code,
+                paid=True
+            ).exists()
+
+            if promo_code != 'WELCOME10' or already_redeemed:
+                request.session.pop('promo_code', None)
+                request.session.pop('discount_amount', None)
+                promo_code = ''
+
+        if promo_code:
+            discount = (subtotal * Decimal('0.10')).quantize(
+                Decimal('0.01')
+            )
+            request.session['discount_amount'] = str(discount)
+        else:
+            discount = Decimal('0.00')
+            request.session.pop('discount_amount', None)
+
+        discounted_total = subtotal - discount
+        stripe_total = int(discounted_total * 100)
 
         stripe.api_key = stripe_secret_key
 
@@ -146,15 +242,18 @@ def checkout(request):
         if not stripe_public_key:
             messages.warning(
                 request,
-                'Stripe public key is missing. '
-                'Did you forget to set it in your environment?'
+                'Stripe public key is missing. Did you forget to set it in your environment?'
             )
 
         template = 'checkout/checkout.html'
+
         context = {
             'order_form': order_form,
             'stripe_public_key': stripe_public_key,
             'client_secret': intent.client_secret,
+            'promo_code': promo_code,
+            'discount_amount': discount,
+            'discounted_total': discounted_total,
             **current_bag,
         }
 
@@ -163,28 +262,28 @@ def checkout(request):
 
 @login_required
 def checkout_success(request, order_number):
-    """
-    Handle successful checkouts
-    """
     order = get_object_or_404(
         Order,
         order_number=order_number,
-        user=request.user,
+        user=request.user
     )
+
+    subtotal = order.total + order.discount_amount
 
     messages.success(
         request,
-        f'Order successfully processed! '
-        f'Your order number is {order_number}. '
-        f'A confirmation email will be sent to {order.email}.'
+        f'Order successfully processed! Your order number is {order_number}. A confirmation email will be sent to {order.email}.'
     )
 
-    if 'bag' in request.session:
-        del request.session['bag']
+    request.session.pop('bag', None)
+    request.session.pop('promo_code', None)
+    request.session.pop('discount_amount', None)
 
-    template = 'checkout/checkout_success.html'
-    context = {
-        'order': order,
-    }
-
-    return render(request, template, context)
+    return render(
+        request,
+        'checkout/checkout_success.html',
+        {
+            'order': order,
+            'subtotal': subtotal,
+        }
+    )

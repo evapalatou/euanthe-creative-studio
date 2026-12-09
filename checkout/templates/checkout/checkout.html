@@ -65,15 +65,39 @@
                     </div>
                 {% endfor %}
 
-                <hr class="my-0">
+                <hr class="my-3">
 
                 <div class="row text-black text-right">
                     <div class="col-9">
-                        <p class="my-0">Order Total:</p>
+                        <p class="my-2">Subtotal:</p>
                     </div>
                     <div class="col-3">
-                        <p class="my-0">
-                            <strong>€{{ grand_total|floatformat:2 }}</strong>
+                        <p class="my-2">
+                            €{{ grand_total|floatformat:2 }}
+                        </p>
+                    </div>
+                </div>
+
+                {% if promo_code %}
+                    <div class="row text-success text-right">
+                        <div class="col-9">
+                            <p class="my-0">Discount (WELCOME10):</p>
+                        </div>
+                        <div class="col-3">
+                            <p class="my-0">
+                                -€{{ discount_amount|floatformat:2 }}
+                            </p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="row text-black text-right">
+                    <div class="col-9">
+                        <p class="my-2"><strong>Order Total:</strong></p>
+                    </div>
+                    <div class="col-3">
+                        <p class="my-2">
+                            <strong>€{{ discounted_total|floatformat:2 }}</strong>
                         </p>
                     </div>
                 </div>
@@ -90,20 +114,52 @@
 
                     <input type="hidden" name="client_secret" value="{{ client_secret }}">
 
-                    <fieldset class="rounded px-3 mb-5">
+                    <fieldset class="rounded px-3 mb-3">
                         <legend class="fieldset-label small text-black px-2 w-auto">Details</legend>
 
                         {{ order_form.full_name|as_crispy_field }}
                         {{ order_form.email|as_crispy_field }}
                     </fieldset>
 
+                    <!-- Promotional Code -->
+                    <div class="px-3 mb-4">
+                        <p class="small text-black mb-2">Promotional Code</p>
+
+                        {% if promo_code %}
+                            <p class="mb-2">
+                                <strong>{{ promo_code }}</strong> applied
+                            </p>
+                            <p class="text-success mb-0">
+                                You save €{{ discount_amount|floatformat:2 }}
+                            </p>
+                        {% else %}
+                            <div class="input-group">
+                                <input
+                                    type="text"
+                                    name="promo_code"
+                                    form="promo-code-form"
+                                    class="form-control"
+                                    placeholder="Enter promo code"
+                                    aria-label="Promotional code"
+                                    required
+                                >
+                                <div class="input-group-append">
+                                    <button
+                                        type="submit"
+                                        form="promo-code-form"
+                                        class="btn btn-outline-black rounded-0">
+                                        Apply
+                                    </button>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
                     <fieldset class="px-3">
                         <legend class="fieldset-label small text-black px-2 w-auto">Payment</legend>
 
-                        <!-- Stripe card element -->
                         <div class="mb-3" id="card-element"></div>
 
-                        <!-- Used to display form errors -->
                         <div class="mb-3 text-danger" id="card-errors" role="alert"></div>
                     </fieldset>
 
@@ -126,9 +182,14 @@
                             <span class="icon">
                                 <i class="fas fa-exclamation-circle"></i>
                             </span>
-                            <span>Your card will be charged <strong>€{{ grand_total|floatformat:2 }}</strong></span>
+                            <span>Your card will be charged <strong>€{{ discounted_total|floatformat:2 }}</strong></span>
                         </p>
                     </div>
+                </form>
+
+                <!-- Separate Promotional Code Form -->
+                <form id="promo-code-form" method="POST" action="{% url 'apply_promo_code' %}">
+                    {% csrf_token %}
                 </form>
             </div>
         </div>
