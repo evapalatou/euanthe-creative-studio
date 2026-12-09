@@ -12,6 +12,7 @@ from django.conf import settings
 from .forms import OrderForm
 from .models import Order, OrderLineItem
 from products.models import Product
+from profiles.models import UserProfile
 from bag.contexts import bag_contents
 
 
@@ -237,7 +238,16 @@ def checkout(request):
             currency=settings.STRIPE_CURRENCY,
         )
 
-        order_form = OrderForm()
+        try:
+            profile = UserProfile.objects.get(user=request.user)
+
+            order_form = OrderForm(initial={
+                'full_name': profile.default_full_name,
+                'email': request.user.email,
+            })
+
+        except UserProfile.DoesNotExist:
+            order_form = OrderForm()
 
         if not stripe_public_key:
             messages.warning(

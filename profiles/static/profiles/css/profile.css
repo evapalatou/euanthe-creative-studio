@@ -5,3 +5,9 @@
 #profile-update-form input::placeholder {
     color: #aab7c4;
 }
+
+/* My Orders */
+.order-history {
+    max-height: 416px;
+    overflow-y: auto;
+}
