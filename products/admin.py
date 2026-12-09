@@ -4,7 +4,7 @@ from django import forms
 from .models import Product, Category
 
 
-class PrivateFileInput(forms.ClearableFileInput):
+class PrivateFileInput(forms.FileInput):
     template_name = 'django/forms/widgets/file.html'
 
 

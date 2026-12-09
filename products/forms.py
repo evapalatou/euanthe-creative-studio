@@ -1,4 +1,6 @@
 from django import forms
+
+from .widgets import CustomClearableFileInput
 from .models import Product, Category
 
 
@@ -8,19 +10,25 @@ class PrivateFileInput(forms.FileInput):
 
 class ProductForm(forms.ModelForm):
 
+    image = forms.ImageField(
+        label='Preview Image',
+        required=False,
+        widget=CustomClearableFileInput
+    )
+
     class Meta:
         model = Product
         fields = '__all__'
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
         categories = Category.objects.all()
         friendly_names = [
             (c.id, c.friendly_name) for c in categories
         ]
 
         self.fields['category'].choices = friendly_names
-        self.fields['image'].label = 'Preview Image'
         self.fields['file'].label = 'Original File'
         self.fields['file'].widget = PrivateFileInput()
 
