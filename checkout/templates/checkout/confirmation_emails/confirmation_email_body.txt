@@ -1,0 +1,27 @@
+Hello {{ order.full_name }}!
+
+Thank you for your order at EUANTHE Creative Studio. Your order information is below:
+
+Order Number: {{ order.order_number }}
+Order Date: {{ order.date }}
+
+{% for item in order.lineitems.all %}
+{{ item.product.name }} - €{{ item.price|floatformat:2 }}
+{% endfor %}
+
+{% if order.promo_code %}
+Promo Code: {{ order.promo_code }}
+Discount: -€{{ order.discount_amount|floatformat:2 }}
+{% endif %}
+
+Amount Paid: €{{ order.total|floatformat:2 }}
+
+Your purchased digital files will be available in your account under My Account > My Downloads.
+
+If you have any questions, feel free to contact us at {{ contact_email }}.
+
+Thank you for supporting EUANTHE Creative Studio!
+
+Kind regards,
+
+EUANTHE Creative Studio

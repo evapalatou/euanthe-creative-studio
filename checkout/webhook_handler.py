@@ -4,6 +4,9 @@ import stripe
 
 from decimal import Decimal
 from django.http import HttpResponse
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
+from django.conf import settings
 
 from .models import Order, OrderLineItem
 from products.models import Product
@@ -14,6 +17,29 @@ class StripeWH_Handler:
 
     def __init__(self, request):
         self.request = request
+
+    def _send_confirmation_email(self, order):
+        """Send the customer a confirmation email."""
+
+        subject = render_to_string(
+            'checkout/confirmation_emails/confirmation_email_subject.txt',
+            {'order': order}
+        ).strip()
+
+        body = render_to_string(
+            'checkout/confirmation_emails/confirmation_email_body.txt',
+            {
+                'order': order,
+                'contact_email': settings.DEFAULT_FROM_EMAIL,
+            }
+        )
+
+        send_mail(
+            subject,
+            body,
+            settings.DEFAULT_FROM_EMAIL,
+            [order.email]
+        )
 
     def handle_event(self, event):
         """
@@ -71,8 +97,10 @@ class StripeWH_Handler:
                 time.sleep(1)
 
         if order_exists:
-            order.paid = True
-            order.save(update_fields=['paid'])
+            if not order.paid:
+                order.paid = True
+                order.save(update_fields=['paid'])
+                self._send_confirmation_email(order)
 
             return HttpResponse(
                 content=(
@@ -118,6 +146,8 @@ class StripeWH_Handler:
                 ),
                 status=500
             )
+
+        self._send_confirmation_email(order)
 
         return HttpResponse(
             content=(
