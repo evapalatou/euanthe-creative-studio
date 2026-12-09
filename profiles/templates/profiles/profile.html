@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load crispy_forms_tags %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'profiles/css/profile.css' %}">
@@ -24,6 +25,19 @@
             </div>
         </div>
 
-        {{ profile }}
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <p class="text-muted">Account Information</p>
+
+                <form class="mt-3" action="{% url 'profile' %}" method="POST" id="profile-update-form">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+
+                    <button class="btn btn-black rounded-0 text-uppercase float-right" type="submit">
+                        Update Profile
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 {% endblock %}
