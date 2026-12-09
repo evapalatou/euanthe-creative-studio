@@ -158,6 +158,13 @@ def checkout(request):
                 )
                 return redirect(reverse('checkout'))
 
+            # Save the customer's full name to their profile.
+            profile, created = UserProfile.objects.get_or_create(
+                user=request.user
+            )
+            profile.default_full_name = order_form.cleaned_data['full_name']
+            profile.save(update_fields=['default_full_name'])
+
             order = order_form.save(commit=False)
             order.user = request.user
             order.stripe_pid = pid

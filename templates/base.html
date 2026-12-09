@@ -97,6 +97,7 @@
                   <a href="{% url 'admin:products_product_changelist' %}" class="dropdown-item">Product Management</a>
                 {% endif %}
                 <a href="{% url 'profile' %}" class="dropdown-item">My Profile</a>
+                <a href="{% url 'orders' %}" class="dropdown-item">My Orders</a>
                 <form method="POST" action="{% url 'account_logout' %}">
                   {% csrf_token %}
                   <button type="submit" class="dropdown-item">Logout</button>
