@@ -28,9 +28,9 @@
                         <table class="table table-sm table-borderless">
                             <thead class="text-black">
                                 <tr>
-                                    <th scope="col" colspan="2">Product Info</th>
+                                    <th scope="col">Preview</th>
+                                    <th scope="col">File Name</th>
                                     <th scope="col">Price</th>
-                                    <th scope="col">Qty</th>
                                     <th scope="col">Subtotal</th>
                                 </tr>
                             </thead>
@@ -38,41 +38,41 @@
                             <tbody>
                                 {% for item in bag_items %}
                                     <tr>
-                                        <td colspan="2" class="py-3">
-                                            <div class="d-flex align-items-start">
-                                                <div class="d-flex flex-column align-items-start">
-                                                    {% if item.product.image %}
-                                                        <img class="img-fluid rounded bag-image"
-                                                            src="{{ item.product.image.url }}"
-                                                            alt="{{ item.product.name }}">
-                                                    {% else %}
-                                                        <img class="img-fluid rounded bag-image"
-                                                            src="{{ MEDIA_URL }}noimage.png"
-                                                            alt="{{ item.product.name }}">
-                                                    {% endif %}
+                                        <td class="py-3">
+                                            <div class="d-flex flex-column align-items-start">
+                                                {% if item.product.image %}
+                                                    <img class="img-fluid rounded bag-image"
+                                                        src="{{ item.product.image.url }}"
+                                                        alt="{{ item.product.name }}">
+                                                {% else %}
+                                                    <img class="img-fluid rounded bag-image"
+                                                        src="{{ MEDIA_URL }}noimage.png"
+                                                        alt="{{ item.product.name }}">
+                                                {% endif %}
 
-                                                    <a class="remove-item text-danger d-block text-center"
-                                                        id="remove_{{ item.item_id }}">
-                                                        <small>Remove</small>
-                                                    </a>
-                                                </div>
-
-                                                <p class="my-0 ml-3">
-                                                    <strong>{{ item.product.name }}</strong>
-                                                </p>
+                                                <a class="remove-item text-danger d-block text-center"
+                                                    id="remove_{{ item.item_id }}">
+                                                    <small>Remove</small>
+                                                </a>
                                             </div>
                                         </td>
 
                                         <td class="py-3">
-                                            <p class="my-0">€{{ item.product.price|floatformat:2 }}</p>
+                                            <p class="my-0">
+                                                <strong>{{ item.product.name }}</strong>
+                                            </p>
                                         </td>
 
                                         <td class="py-3">
-                                            <p class="my-0">{{ item.quantity }}</p>
+                                            <p class="my-0">
+                                                €{{ item.product.price|floatformat:2 }}
+                                            </p>
                                         </td>
 
                                         <td class="py-3">
-                                            <p class="my-0">€{{ item.product.price|floatformat:2 }}</p>
+                                            <p class="my-0">
+                                                €{{ item.product.price|floatformat:2 }}
+                                            </p>
                                         </td>
                                     </tr>
                                 {% endfor %}
@@ -80,14 +80,15 @@
 
                             <tfoot>
                                 <tr>
-                                    <td colspan="5" class="pt-5 text-right">
+                                    <td colspan="4" class="pt-5 text-right">
                                         <h4 class="mt-4">
                                             <strong>Bag Total: €{{ total|floatformat:2 }}</strong>
                                         </h4>
                                     </td>
                                 </tr>
+
                                 <tr>
-                                    <td colspan="5" class="text-right">
+                                    <td colspan="4" class="text-right">
                                         <a href="{% url 'products' %}"
                                             class="btn btn-outline-black rounded-0 btn-lg">
                                             <span class="icon">
