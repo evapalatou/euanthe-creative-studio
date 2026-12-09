@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'profiles/css/profile.css' %}">
+{% endblock %}
+
+{% block page_header %}
+    <div class="container header-container">
+        <div class="row">
+            <div class="col"></div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <hr>
+                <h2 class="logo-font mb-4">My Downloads</h2>
+                <hr>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                {% for item in downloads %}
+                    <div class="row align-items-center mb-3">
+                        <div class="col-3 col-md-2">
+                            <img src="{{ item.product.image.url }}"
+                                 alt="{{ item.product.name }}"
+                                 class="img-fluid">
+                        </div>
+                        <div class="col-9 col-md-10">
+                            <h5>{{ item.product.name }}</h5>
+                            <a href="{% url 'download_product' item.product.id %}"
+                               class="btn btn-black rounded-0 text-uppercase">
+                                Download
+                            </a>
+                        </div>
+                    </div>
+                    <hr>
+                {% empty %}
+                    <p>You don't have any purchased downloads yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

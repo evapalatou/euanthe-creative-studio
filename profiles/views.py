@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 
 from .models import UserProfile
 from .forms import UserProfileForm
-from checkout.models import Order
+from checkout.models import Order, OrderLineItem
 
 
 @login_required
@@ -76,6 +76,23 @@ def order_history(request, order_number):
         'order': order,
         'subtotal': subtotal,
         'from_orders': True,
+    }
+
+    return render(request, template, context)
+
+
+@login_required
+def downloads(request):
+    """ Display products the user can download from paid orders. """
+
+    downloads = OrderLineItem.objects.filter(
+        order__user=request.user,
+        order__paid=True
+    ).select_related('product').distinct()
+
+    template = 'profiles/downloads.html'
+    context = {
+        'downloads': downloads,
     }
 
     return render(request, template, context)
