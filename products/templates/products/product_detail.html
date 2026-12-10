@@ -17,15 +17,48 @@
             <div class="col-12 col-md-6 col-lg-4 offset-lg-2">
                 <div class="image-container my-5">
                     {% if product.image %}
-                        <a href="{{ product.image.url }}" target="_blank">
-                            <img class="card-img-top img-fluid" src="{{ product.image.url }}" alt="{{ product.name }}">
-                        </a>
+                        <img
+                            class="card-img-top img-fluid product-detail-image"
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            data-toggle="modal"
+                            data-target="#imageModal"
+                            style="cursor: pointer;"
+                        >
                     {% else %}
-                        <a href="">
-                            <img class="card-img-top img-fluid" src="{{ MEDIA_URL }}noimage.png" alt="{{ product.name }}">
-                        </a>
+                        <img
+                            class="card-img-top img-fluid product-detail-image"
+                            src="{{ MEDIA_URL }}noimage.png"
+                            alt="{{ product.name }}"
+                        >
                     {% endif %}
                 </div>
+
+                <!-- Product Image Modal -->
+                {% if product.image %}
+                    <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                            <div class="modal-content border-0 rounded-0">
+                                <div class="modal-body p-0 text-center">
+                                    <button
+                                        type="button"
+                                        class="close p-2"
+                                        data-dismiss="modal"
+                                        aria-label="Close"
+                                    >
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+
+                                    <img
+                                        src="{{ product.image.url }}"
+                                        class="img-fluid"
+                                        alt="{{ product.name }}"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
             </div>
 
             <div class="col-12 col-md-6 col-lg-4">
