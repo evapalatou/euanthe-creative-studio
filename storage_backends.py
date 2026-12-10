@@ -1,11 +1,94 @@
-from django.conf import settings
-from django.core.files.storage import FileSystemStorage
+import os
+import uuid
+
+import cloudinary.uploader
+import cloudinary.utils
+
+from django.core.files.storage import Storage
+from django.utils.deconstruct import deconstructible
 
 
-class PrivateMediaStorage(FileSystemStorage):
-    def __init__(self, *args, **kwargs):
-        kwargs['location'] = settings.PRIVATE_MEDIA_ROOT
-        super().__init__(*args, **kwargs)
+@deconstructible
+class CloudinaryStorage(Storage):
+    """Store product files in Cloudinary."""
 
-        # Prevent Django from generating public media URLs.
-        self.base_url = None
+    def __init__(self, folder, delivery_type):
+        self.folder = folder
+        self.delivery_type = delivery_type
+
+    def _save(self, name, content):
+        extension = os.path.splitext(name)[1].lower()
+
+        if extension not in ('.jpg', '.jpeg', '.png', '.mp4'):
+            raise ValueError('Only JPG, PNG and MP4 files are supported.')
+
+        resource_type = 'video' if extension == '.mp4' else 'image'
+        public_id = f'euanthe/{self.folder}/{uuid.uuid4().hex}'
+
+        result = cloudinary.uploader.upload(
+            content,
+            public_id=public_id,
+            resource_type=resource_type,
+            type=self.delivery_type,
+            overwrite=False,
+            filename_override=os.path.basename(name),
+        )
+
+        return (
+            f"{result['resource_type']}/"
+            f"{result['public_id']}.{result['format']}"
+        )
+
+    def _open(self, name, mode='rb'):
+        raise NotImplementedError(
+            'Files are delivered directly from Cloudinary.'
+        )
+
+    def exists(self, name):
+        return False
+
+    def url(self, name):
+        if self.delivery_type != 'upload':
+            raise ValueError(
+                'Authenticated files must use the secure download view.'
+            )
+
+        resource_type, asset_name = name.split('/', 1)
+        public_id, extension = os.path.splitext(asset_name)
+
+        return cloudinary.utils.cloudinary_url(
+            public_id,
+            format=extension.lstrip('.'),
+            resource_type=resource_type,
+            type='upload',
+            secure=True,
+        )[0]
+
+    def delete(self, name):
+        resource_type, asset_name = name.split('/', 1)
+        public_id = os.path.splitext(asset_name)[0]
+
+        cloudinary.uploader.destroy(
+            public_id,
+            resource_type=resource_type,
+            type=self.delivery_type,
+            invalidate=True,
+        )
+
+
+@deconstructible
+class PublicMediaStorage(CloudinaryStorage):
+    def __init__(self):
+        super().__init__(
+            folder='previews',
+            delivery_type='upload',
+        )
+
+
+@deconstructible
+class PrivateMediaStorage(CloudinaryStorage):
+    def __init__(self):
+        super().__init__(
+            folder='masters',
+            delivery_type='authenticated',
+        )

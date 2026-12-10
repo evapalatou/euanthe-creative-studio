@@ -1,11 +1,13 @@
 import os
+import time
+import cloudinary.utils
 
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.db.models.functions import Lower
-from django.http import FileResponse, Http404
+from django.http import Http404
 
 from .models import Product, Category
 from .forms import ProductForm
@@ -93,13 +95,19 @@ def download_product(request, product_id):
     if not has_access or not product.file:
         raise Http404
 
-    filename = os.path.basename(product.file.name)
+    resource_type, asset_name = product.file.name.split('/', 1)
+    public_id, extension = os.path.splitext(asset_name)
 
-    return FileResponse(
-        product.file.open('rb'),
-        as_attachment=True,
-        filename=filename
+    download_url = cloudinary.utils.private_download_url(
+        public_id,
+        extension.lstrip('.'),
+        resource_type=resource_type,
+        type='authenticated',
+        expires_at=int(time.time()) + 600,
+        attachment=True,
     )
+
+    return redirect(download_url)
 
 
 @login_required
