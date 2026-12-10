@@ -17,9 +17,17 @@
             <div class="col text-center mt-3">
                 <h2 class="logo-font">Media</h2>
 
-                {% for c in current_categories %}
-                    <a class="category-badge text-decoration-none" href="{% url 'products' %}?category={{ c.name }}">
-                        <span class="p-2 mt-2 badge badge-white text-black rounded-0 border border-dark">{{ c.friendly_name }}</span>
+                <a class="category-badge text-decoration-none" href="{% url 'products' %}">
+                    <span class="p-2 mt-2 badge {% if not request.GET.category %}badge-dark text-white{% else %}badge-white text-black{% endif %} rounded-0 border border-dark">
+                        All Media
+                    </span>
+                </a>
+
+                {% for c in media_categories %}
+                    <a class="category-badge text-decoration-none" href="{% url 'products' %}?category={{ c.name|urlencode }}">
+                        <span class="p-2 mt-2 badge {% if c.name in request.GET.category %}badge-dark text-white{% else %}badge-white text-black{% endif %} rounded-0 border border-dark">
+                            {{ c.get_friendly_name|default:c.name }}
+                        </span>
                     </a>
                 {% endfor %}
 
@@ -80,8 +88,8 @@
 
                                             {% if product.category %}
                                                 <p class="small mt-1 mb-0">
-                                                    <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name }}">
-                                                        <i class="fas fa-tag mr-1"></i>{{ product.category.friendly_name }}
+                                                    <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name|urlencode }}">
+                                                        <i class="fas fa-tag mr-1"></i>{{ product.category.get_friendly_name|default:product.category.name }}
                                                     </a>
                                                 </p>
                                             {% endif %}
@@ -122,6 +130,13 @@
                             </div>
                         {% endif %}
 
+                    {% empty %}
+                        <div class="col-12 text-center my-5">
+                            <p class="text-muted">
+                                There are currently no products in this category.
+                                Please check back soon!
+                            </p>
+                        </div>
                     {% endfor %}
                 </div>
             </div>

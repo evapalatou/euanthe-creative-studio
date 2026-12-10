@@ -12,9 +12,12 @@
                 Media
             </a>
             <div class="dropdown-menu border-0" aria-labelledby="media-link">
-                <a href="{% url 'products' %}?category=illustrations" class="dropdown-item">Illustrations</a>
-                <a href="{% url 'products' %}?category=videos" class="dropdown-item">Videos</a>
-                <a href="{% url 'products' %}?category=illustrations,videos" class="dropdown-item">All Media</a>
+                {% for category in media_categories %}
+                    <a href="{% url 'products' %}?category={{ category.name|urlencode }}" class="dropdown-item">
+                        {{ category.get_friendly_name|default:category.name }}
+                    </a>
+                {% endfor %}
+                <a href="{% url 'products' %}" class="dropdown-item">All Media</a>
                 <div class="dropdown-divider"></div>
                 <a href="{% url 'products' %}?sort=price&direction=asc" class="dropdown-item">By Price</a>
                 <a href="{% url 'products' %}?sort=category&direction=asc" class="dropdown-item">By Category</a>
@@ -36,7 +39,7 @@
         </li>
 
         <li class="nav-item">
-            <a class="logo-font font-weight-bold nav-link text-black mr-5" href="">
+            <a class="logo-font font-weight-bold nav-link text-black" href="">
                 About
             </a>
         </li>
