@@ -3,7 +3,7 @@ html {
 }
 
 body {
-    background: url('/media/homepage_art_background.jpg') no-repeat center center fixed;
+    background: url('https://res.cloudinary.com/dr3fcu1qw/image/upload/v1796874725/homepage_art_background.jpg') no-repeat center center fixed;
     background-size: cover;
     height: calc(100vh - 164px);
     color: #555;
