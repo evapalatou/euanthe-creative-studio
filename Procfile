@@ -1,0 +1,1 @@
+web: gunicorn euanthe-creative-studio.wsgi:application
