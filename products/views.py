@@ -95,12 +95,22 @@ def download_product(request, product_id):
     if not has_access or not product.file:
         raise Http404
 
-    resource_type, asset_name = product.file.name.split('/', 1)
-    public_id, extension = os.path.splitext(asset_name)
+    filename = product.file.name
+    extension = os.path.splitext(filename)[1].lstrip('.').lower()
+
+    if filename.startswith(('image/', 'video/')):
+        resource_type, asset_name = filename.split('/', 1)
+        public_id = os.path.splitext(asset_name)[0]
+    else:
+        resource_type = 'video' if extension == 'mp4' else 'image'
+        public_id = f'euanthe/masters/product-{product.id}'
+
+    if extension not in ('jpg', 'jpeg', 'png', 'mp4'):
+        raise Http404
 
     download_url = cloudinary.utils.private_download_url(
         public_id,
-        extension.lstrip('.'),
+        extension,
         resource_type=resource_type,
         type='authenticated',
         expires_at=int(time.time()) + 600,
