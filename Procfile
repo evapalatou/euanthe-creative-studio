@@ -1,1 +1,1 @@
-web: gunicorn euanthe-creative-studio.wsgi:application
+web: gunicorn euanthe_studio.wsgi:application
