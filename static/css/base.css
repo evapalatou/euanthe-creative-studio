@@ -82,6 +82,7 @@ body {
     text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.9);
 }
 
+/* Product detail image */
 .product-detail-image {
     width: 100%;
     max-width: 300px;
@@ -130,6 +131,7 @@ body {
     text-shadow: 0 1px 3px black;
 }
 
+/* Shopping bag images */
 .bag-image {
     display: block;
     margin-left: 0;
@@ -166,9 +168,40 @@ body {
     z-index: -1;
 }
 
-a.category-badge > span.badge:hover {
-    background: #212529 !important;
+/* Modern Media filter pills */
+.category-badge {
+    display: inline-block;
+    text-decoration: none !important;
+    margin: 5px 3px;
+}
+
+.category-badge span.badge {
+    display: inline-block;
+    padding: 9px 20px !important;
+    border-radius: 50px !important;
+    border: 1px solid #222 !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Selected filter */
+.category-badge span.badge-dark {
+    background-color: #000 !important;
     color: #fff !important;
+}
+
+/* Unselected filters */
+.category-badge span.badge-white {
+    background-color: #fff !important;
+    color: #222 !important;
+}
+
+/* Hover effect */
+.category-badge:hover span.badge {
+    background-color: #222 !important;
+    color: #fff !important;
+    border-color: #222 !important;
 }
 
 .btt-button {
@@ -266,7 +299,6 @@ input[name='q']::placeholder {
     overflow-y: auto;
 }
 
-
 /* -------------------------------- Media Queries */
 
 /* Slightly larger container on xl screens */
@@ -324,7 +356,7 @@ input[name='q']::placeholder {
     color: #17a2b8;
 }
 
-/* fixed top navbar only on medium and up */
+/* Fixed desktop header */
 @media (min-width: 992px) {
     .fixed-top-desktop-only {
         position: fixed;
@@ -339,14 +371,91 @@ input[name='q']::placeholder {
     }
 }
 
-/* pad the top a bit when navbar is collapsed on mobile */
+/* Mobile and tablet navbar */
 @media (max-width: 991px) {
+
+    /* Keep hamburger and mobile icons on one line */
+    .navbar {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center;
+    }
+
+    .navbar-toggler {
+        flex: 0 0 auto;
+        margin-right: 8px;
+    }
+
+    .mobile-header-icons {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .mobile-header-icons ul {
+        display: flex;
+        flex-wrap: nowrap !important;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .mobile-header-icons li {
+        flex: 0 1 auto;
+        margin-bottom: 0;
+    }
+
+    .mobile-header-icons .nav-link {
+        padding-left: 5px;
+        padding-right: 5px;
+        white-space: nowrap;
+    }
+
+    /* Open the collapsed navigation underneath, aligned left */
+    #main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: #fff;
+        padding: 0 15px 10px;
+        z-index: 1040;
+    }
+
+    #main-nav .navbar-nav {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        align-items: flex-start;
+    }
+
+    #main-nav .nav-item {
+        width: 100%;
+        text-align: left;
+    }
+
+    #main-nav .nav-link {
+        margin-right: 0 !important;
+        padding-left: 0;
+    }
+
+    #main-nav .dropdown-menu {
+        position: static;
+        float: none;
+        width: 100%;
+        border: 0;
+        box-shadow: none;
+    }
+
+    /* Keep content below the fixed mobile header and promo banner */
     .header-container {
-        padding-top: 116px;
+        padding-top: 160px;
     }
 
     body {
-        height: calc(100vh - 116px);
+        height: auto;
+        min-height: calc(100vh - 160px);
     }
 }
 

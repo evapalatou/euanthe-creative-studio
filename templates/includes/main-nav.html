@@ -1,14 +1,16 @@
-<div class="collapse navbar-collapse" id="main-nav">
-    <ul class="navbar-nav w-auto mx-auto">
+<div class="collapse navbar-collapse mr-auto" id="main-nav">
+    <ul class="navbar-nav w-auto mx-lg-auto">
 
         <li class="nav-item">
-            <a class="logo-font font-weight-bold nav-link text-black mr-5" href="{% url 'home' %}">
+            <a class="logo-font font-weight-bold nav-link text-black mr-lg-5" href="{% url 'home' %}">
                 Home
             </a>
         </li>
 
         <li class="nav-item dropdown">
-            <a class="logo-font font-weight-bold nav-link text-black mr-5" href="#" id="media-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="logo-font font-weight-bold nav-link text-black mr-lg-5"
+                href="#" id="media-link" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
                 Media
             </a>
             <div class="dropdown-menu border-0" aria-labelledby="media-link">
@@ -18,14 +20,13 @@
                     </a>
                 {% endfor %}
                 <a href="{% url 'products' %}" class="dropdown-item">All Media</a>
-                <div class="dropdown-divider"></div>
-                <a href="{% url 'products' %}?sort=price&direction=asc" class="dropdown-item">By Price</a>
-                <a href="{% url 'products' %}?sort=category&direction=asc" class="dropdown-item">By Category</a>
             </div>
         </li>
 
         <li class="nav-item dropdown">
-            <a class="logo-font font-weight-bold nav-link text-black mr-5" href="#" id="services-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="logo-font font-weight-bold nav-link text-black mr-lg-5"
+                href="#" id="services-link" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
                 Services
             </a>
             <div class="dropdown-menu border-0" aria-labelledby="services-link">
