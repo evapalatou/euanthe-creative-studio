@@ -53,12 +53,31 @@ class CloudinaryStorage(Storage):
                 'Authenticated files must use the secure download view.'
             )
 
-        resource_type, asset_name = name.split('/', 1)
-        public_id, extension = os.path.splitext(asset_name)
+        if '/' not in name:
+            # Support original product image filenames from the fixtures.
+            from products.models import Product
+
+            product_id = Product.objects.filter(
+                image=name
+            ).values_list('id', flat=True).first()
+
+            if product_id is None:
+                raise ValueError(
+                    f'No Cloudinary preview found for {name}.'
+                )
+
+            resource_type = 'image'
+            public_id = f'euanthe/previews/product-{product_id}'
+            extension = os.path.splitext(name)[1].lstrip('.')
+
+        else:
+            resource_type, asset_name = name.split('/', 1)
+            public_id, extension = os.path.splitext(asset_name)
+            extension = extension.lstrip('.')
 
         return cloudinary.utils.cloudinary_url(
             public_id,
-            format=extension.lstrip('.'),
+            format=extension,
             resource_type=resource_type,
             type='upload',
             secure=True,
