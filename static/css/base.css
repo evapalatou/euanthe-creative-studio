@@ -3,8 +3,6 @@ html {
 }
 
 body {
-    background: url('https://res.cloudinary.com/dr3fcu1qw/image/upload/v1796874725/homepage_art_background.jpg') no-repeat center center fixed;
-    background-size: cover;
     height: calc(100vh - 164px);
     color: #555;
     font-family: 'Roboto', sans-serif;
@@ -61,12 +59,23 @@ body {
     color: white;
 }
 
-/* Homepage hero dark overlay */
+/* Homepage hero image */
 .home-hero {
     position: relative;
     z-index: 0;
 }
 
+.home-hero-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Homepage hero overlay */
 .home-hero::before {
     content: "";
     position: fixed;

@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-
 {% load static %}
 
 {% block page_header %}
@@ -12,6 +11,13 @@
 
 {% block content %}
     <div class="container h-100 home-hero">
+
+        <img
+            class="home-hero-image"
+            src="https://res.cloudinary.com/dr3fcu1qw/image/upload/v1796874725/homepage_art_background.jpg"
+            alt="Abstract digital artwork representing creative design."
+        >
+
         <div class="row h-100 justify-content-center align-items-center">
             <div class="col-12 text-center">
                 <h1 class="display-4 logo-font text-black">
@@ -21,12 +27,12 @@
 
                 <div class="my-5 d-flex justify-content-center flex-wrap">
                     <a href="{% url 'products' %}"
-                        class="shop-now-button btn btn-lg rounded-0 text-uppercase py-3 mx-2 mb-2">
+                        class="shop-now-button btn btn-lg rounded-0 text-uppercase py-3 mx-2 mb-2" style="width: 200px;">
                         Shop Now
                     </a>
 
                     <a href="#"
-                        class="btn btn-lg rounded-0 text-uppercase py-3 mx-2 mb-2 border border-white text-white">
+                        class="btn btn-lg rounded-0 text-uppercase py-3 mx-2 mb-2 border border-white text-white" style="width: 200px;">
                         Work With Us
                     </a>
                 </div>
