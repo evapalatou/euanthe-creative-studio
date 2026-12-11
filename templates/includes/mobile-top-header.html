@@ -52,6 +52,7 @@
                 <a href="{% url 'profile' %}" class="dropdown-item">My Profile</a>
                 <a href="{% url 'orders' %}" class="dropdown-item">My Orders</a>
                 <a href="{% url 'downloads' %}" class="dropdown-item">My Downloads</a>
+                <a href="{% url 'my_enquiries' %}" class="dropdown-item">My Enquiries</a>
 
                 <form method="POST" action="{% url 'account_logout' %}">
                     {% csrf_token %}

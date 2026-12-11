@@ -69,9 +69,12 @@
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="product-details-container mb-5 mt-md-5">
 
-                    <h2 class="logo-font">{{ service.name }}</h2>
+                    <h2 class="logo-font" style="text-transform: none;">
+                        {{ service.name }}
+                    </h2>
 
-                    <p class="lead mb-0 font-weight-bold">
+                    <!-- Service Price: same styling as Product Details -->
+                    <p class="lead mb-0 text-left font-weight-bold">
                         €{{ service.price }}
                     </p>
 
@@ -116,7 +119,9 @@
         <!-- Portfolio Examples -->
         <div class="row mt-4">
             <div class="col-12 text-center">
-                <h4 class="logo-font mb-4">Examples</h4>
+                <h4 class="logo-font mb-4" style="text-transform: none;">
+                    Examples
+                </h4>
             </div>
         </div>
 
@@ -243,7 +248,8 @@
         <div class="row justify-content-center mb-5" id="enquiry-form">
             <div class="col-12 col-md-10 col-lg-10">
 
-                <h4 class="logo-font text-center mb-4">
+                <h4 class="logo-font text-center mb-4"
+                    style="text-transform: none;">
                     Enquire About This Service
                 </h4>
 
@@ -251,7 +257,10 @@
                     {% csrf_token %}
 
                     <div class="form-group text-center">
-                        <label for="{{ form.description.id_for_label }}">
+                        <label
+                            for="{{ form.description.id_for_label }}"
+                            style="text-transform: none;"
+                        >
                             Tell us about your project
                         </label>
 
