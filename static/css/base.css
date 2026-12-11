@@ -168,7 +168,7 @@ body {
     z-index: -1;
 }
 
-/* Modern Media filter pills */
+/* Media category filters */
 .category-badge {
     display: inline-block;
     text-decoration: none !important;
@@ -178,7 +178,7 @@ body {
 .category-badge span.badge {
     display: inline-block;
     padding: 9px 20px !important;
-    border-radius: 50px !important;
+    border-radius: 0 !important;
     border: 1px solid #222 !important;
     font-size: 0.85rem;
     font-weight: 500;
@@ -193,15 +193,15 @@ body {
 
 /* Unselected filters */
 .category-badge span.badge-white {
-    background-color: #fff !important;
-    color: #222 !important;
+    background-color: transparent !important;
+    color: #000 !important;
 }
 
 /* Hover effect */
 .category-badge:hover span.badge {
-    background-color: #222 !important;
+    background-color: #000 !important;
     color: #fff !important;
-    border-color: #222 !important;
+    border-color: #000 !important;
 }
 
 .btt-button {
@@ -454,7 +454,7 @@ input[name='q']::placeholder {
     }
 
     .home-hero {
-    padding-top: 80px;
+        padding-top: 80px;
     }
 
     body {
