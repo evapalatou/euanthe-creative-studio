@@ -5,7 +5,7 @@ import cloudinary.utils
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q
+from django.db.models import Q, Avg, Count
 from django.db.models.functions import Lower
 from django.http import Http404
 
@@ -69,9 +69,15 @@ def all_products(request):
 
 
 def product_detail(request, product_id):
-    """A view to show individual product details."""
+    """A view to show individual product details and its rating."""
 
-    product = get_object_or_404(Product, pk=product_id)
+    product = get_object_or_404(
+        Product.objects.filter(is_active=True).annotate(
+            average_rating=Avg('ratings__rating'),
+            rating_count=Count('ratings')
+        ),
+        pk=product_id
+    )
 
     context = {
         'product': product,

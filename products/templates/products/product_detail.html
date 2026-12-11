@@ -74,6 +74,17 @@
                         </p>
                     {% endif %}
 
+                    <!-- Product Rating -->
+                    <div class="mt-1 small">
+                        {% if product.rating_count %}
+                            <span class="rating-stars product-rating-stars">★★★★★</span>
+                            <span>{{ product.average_rating|floatformat:1 }}/5</span>
+                            <span>({{ product.rating_count }})</span>
+                        {% else %}
+                            <span>Add Rating</span>
+                        {% endif %}
+                    </div>
+
                     {% if request.user.is_superuser %}
                         <small class="d-block mt-2">
                             <a href="{% url 'edit_product' product.id %}">Edit</a> |

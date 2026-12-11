@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django import forms
 
-from .models import Product, Category
+from .models import Product, Category, Rating
 
 
 class PrivateFileInput(forms.FileInput):
@@ -40,5 +40,17 @@ class CategoryAdmin(admin.ModelAdmin):
     )
 
 
+class RatingAdmin(admin.ModelAdmin):
+    list_display = (
+        'product',
+        'user',
+        'rating',
+        'created_on',
+    )
+
+    ordering = ('-created_on',)
+
+
 admin.site.register(Product, ProductAdmin)
 admin.site.register(Category, CategoryAdmin)
+admin.site.register(Rating, RatingAdmin)

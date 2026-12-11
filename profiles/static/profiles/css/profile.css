@@ -1,3 +1,5 @@
+/* My Profile */
+
 #profile-update-form .form-control {
     color: #000;
 }
@@ -6,13 +8,108 @@
     color: #aab7c4;
 }
 
+
 /* My Orders */
+
 .order-history {
     max-height: 416px;
     overflow-y: auto;
 }
 
-.order-history {
-    max-height: 416px;
-    overflow-y: auto;
+
+/* My Downloads */
+
+.download-product-cell {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 220px;
+}
+
+.download-thumbnail {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.download-rating {
+    min-width: 190px;
+}
+
+.overall-rating {
+    color: #000;
+    font-size: 0.9rem;
+}
+
+.rating-stars {
+    color: #000;
+    letter-spacing: 1px;
+}
+
+.rating-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.rating-option {
+    cursor: pointer;
+    margin: 0;
+}
+
+.rating-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.rating-option span {
+    display: inline-block;
+    background: transparent;
+    color: #000;
+    padding: 2px;
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+.rating-option input:checked + span {
+    color: #000;
+}
+
+.rating-option input:focus + span {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+/* Inverted Download button style */
+
+.btn-rating {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #000;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 7px 12px;
+}
+
+.btn-rating:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+.rating-thank-you {
+    color: #000;
+    margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .download-product-cell {
+        gap: 10px;
+        min-width: 180px;
+    }
+
+    .download-thumbnail {
+        width: 65px;
+        height: 65px;
+    }
 }

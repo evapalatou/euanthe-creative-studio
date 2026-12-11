@@ -189,6 +189,9 @@ def checkout(request):
                     order.delete()
                     return redirect(reverse('view_bag'))
 
+            # Calculate and save the order total.
+            order.update_total()
+
             return redirect(
                 reverse('checkout_success', args=[order.order_number])
             )
