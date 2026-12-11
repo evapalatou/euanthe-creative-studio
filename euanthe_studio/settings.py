@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'bag',
     'checkout',
     'profiles',
+    'services',
 
     # Other
     'crispy_forms',
@@ -97,6 +98,7 @@ TEMPLATES = [
                 'django.template.context_processors.media',
                 'bag.contexts.bag_contents',
                 'products.contexts.media_categories',
+                'services.contexts.nav_services',
             ],
             'builtins': [
                 'crispy_forms.templatetags.crispy_forms_tags',

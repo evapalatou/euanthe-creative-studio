@@ -30,12 +30,12 @@
                 Services
             </a>
             <div class="dropdown-menu border-0" aria-labelledby="services-link">
-                <a href="" class="dropdown-item">UI/UX Design</a>
-                <a href="" class="dropdown-item">Web Development</a>
-                <a href="" class="dropdown-item">Digital Artwork</a>
-                <a href="" class="dropdown-item">Motion Design</a>
-                <a href="" class="dropdown-item">Visual Communication</a>
-                <a href="" class="dropdown-item">All Services</a>
+                {% for service in nav_services %}
+                    <a href="{% url 'service_detail' service.id %}" class="dropdown-item">
+                        {{ service.name }}
+                    </a>
+                {% endfor %}
+                <a href="{% url 'services' %}" class="dropdown-item">All Services</a>
             </div>
         </li>
 

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_header %}
+    <div class="container header-container">
+        <div class="row">
+            <div class="col"></div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h2 class="logo-font text-center mt-4">My Enquiries</h2>
+                <hr class="w-50 mb-4">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+
+                {% if enquiries %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-borderless">
+                            <thead>
+                                <tr>
+                                    <th>Enquiry</th>
+                                    <th>Service</th>
+                                    <th>Date Submitted</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for enquiry in enquiries %}
+                                    <tr>
+                                        <td>#{{ enquiry.id }}</td>
+                                        <td>{{ enquiry.service.name }}</td>
+                                        <td>{{ enquiry.created_on|date:"d M Y, H:i" }}</td>
+                                        <td>€{{ enquiry.price }}</td>
+                                        <td>{{ enquiry.status }}</td>
+                                        <td>{{ enquiry.payment_status }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6">
+                                            <strong>Your enquiry:</strong>
+                                            <p class="mb-0">
+                                                {{ enquiry.description|linebreaksbr }}
+                                            </p>
+
+                                            {% if enquiry.progress_note %}
+                                                <strong class="d-block mt-2">
+                                                    Progress update:
+                                                </strong>
+                                                <p class="mb-0">
+                                                    {{ enquiry.progress_note|linebreaksbr }}
+                                                </p>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="text-center my-5">
+                        <p>You haven't submitted any enquiries yet.</p>
+                        <a
+                            href="{% url 'services' %}"
+                            class="btn btn-black rounded-0 text-uppercase"
+                        >
+                            Browse Services
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}
