@@ -67,6 +67,7 @@
                     {% for product in products %}
                         <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3">
                             <div class="card h-100 border-0">
+
                                 {% if product.image %}
                                     <a href="{% url 'product_detail' product.id %}">
                                         <img class="card-img-top img-fluid" src="{{ product.image.url }}" alt="{{ product.name }}">
@@ -78,14 +79,15 @@
                                 {% endif %}
 
                                 <div class="card-body pb-0">
+                                    <!-- Product Title -->
                                     <p class="mb-0">{{ product.name }}</p>
                                 </div>
 
                                 <div class="card-footer bg-white pt-0 border-0 text-left">
                                     <div class="row">
                                         <div class="col">
-                                            <p class="lead mb-0 text-left font-weight-bold">€{{ product.price }}</p>
 
+                                            <!-- Product Category -->
                                             {% if product.category %}
                                                 <p class="small mt-1 mb-0">
                                                     <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name|urlencode }}">
@@ -94,12 +96,29 @@
                                                 </p>
                                             {% endif %}
 
+                                            <!-- Product Price -->
+                                            <p class="lead mb-0 text-left font-weight-bold">
+                                                €{{ product.price }}
+                                            </p>
+
+                                            <!-- Product Rating -->
+                                            <div class="small mt-1">
+                                                {% if product.rating_count %}
+                                                    <span class="rating-stars product-rating-stars">★★★★★</span>
+                                                    <span>{{ product.average_rating|floatformat:1 }}/5</span>
+                                                    <span>({{ product.rating_count }})</span>
+                                                {% else %}
+                                                    <span>No Rating</span>
+                                                {% endif %}
+                                            </div>
+
                                             {% if request.user.is_superuser %}
                                                 <small class="d-block mt-2">
                                                     <a href="{% url 'edit_product' product.id %}">Edit</a> |
                                                     <a class="text-danger" href="{% url 'delete_product' product.id %}">Delete</a>
                                                 </small>
                                             {% endif %}
+
                                         </div>
                                     </div>
                                 </div>

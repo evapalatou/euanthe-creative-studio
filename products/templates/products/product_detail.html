@@ -63,9 +63,11 @@
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="product-details-container mb-5 mt-md-5">
-                    <p class="mb-0">{{ product.name }}</p>
-                    <p class="lead mb-0 text-left font-weight-bold">€{{ product.price }}</p>
 
+                    <!-- Product Title -->
+                    <p class="mb-0">{{ product.name }}</p>
+
+                    <!-- Product Category -->
                     {% if product.category %}
                         <p class="small mt-1 mb-0">
                             <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name }}">
@@ -74,6 +76,11 @@
                         </p>
                     {% endif %}
 
+                    <!-- Product Price -->
+                    <p class="lead mb-0 text-left font-weight-bold">
+                        €{{ product.price }}
+                    </p>
+
                     <!-- Product Rating -->
                     <div class="mt-1 small">
                         {% if product.rating_count %}
@@ -81,7 +88,7 @@
                             <span>{{ product.average_rating|floatformat:1 }}/5</span>
                             <span>({{ product.rating_count }})</span>
                         {% else %}
-                            <span>Add Rating</span>
+                            <span>No Rating</span>
                         {% endif %}
                     </div>
 

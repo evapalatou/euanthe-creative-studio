@@ -17,7 +17,11 @@ from checkout.models import OrderLineItem
 def all_products(request):
     """A view to show all products, including sorting and search queries."""
 
-    products = Product.objects.filter(is_active=True)
+    products = Product.objects.filter(is_active=True).annotate(
+        average_rating=Avg('ratings__rating'),
+        rating_count=Count('ratings', distinct=True)
+    )
+
     query = None
     categories = None
     sort = None
