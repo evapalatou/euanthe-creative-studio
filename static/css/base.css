@@ -453,6 +453,10 @@ input[name='q']::placeholder {
         padding-top: 160px;
     }
 
+    .home-hero {
+    padding-top: 80px;
+    }
+
     body {
         height: auto;
         min-height: calc(100vh - 160px);
