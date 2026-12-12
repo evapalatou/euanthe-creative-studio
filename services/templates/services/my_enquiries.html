@@ -105,6 +105,14 @@
                                         >
                                             Pay Now
                                         </a>
+
+                                    {% elif enquiry.status == 'Delivered' and enquiry.payment_status == 'Paid' %}
+                                        <a
+                                            href="{% url 'download_completed_work' enquiry.id %}"
+                                            class="btn btn-black rounded-0 text-uppercase"
+                                        >
+                                            Download
+                                        </a>
                                     {% endif %}
 
                                 </div>

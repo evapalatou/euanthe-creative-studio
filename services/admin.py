@@ -1,4 +1,7 @@
 from django.contrib import admin
+from django import forms
+from django.db import models
+
 from .models import Service, Enquiry
 
 
@@ -35,6 +38,12 @@ class ServiceAdmin(admin.ModelAdmin):
 
 
 class EnquiryAdmin(admin.ModelAdmin):
+    formfield_overrides = {
+        models.FileField: {
+            'widget': forms.FileInput,
+        },
+    }
+
     list_display = (
         'id',
         'user',

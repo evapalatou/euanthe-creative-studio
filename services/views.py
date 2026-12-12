@@ -1,3 +1,7 @@
+import os
+import time
+import cloudinary.utils
+
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -119,7 +123,10 @@ def manage_enquiry_detail(request, enquiry_id):
     """Allow the studio owner to update an individual enquiry."""
 
     if not request.user.is_superuser:
-        messages.error(request,'Sorry, only studio owners can access this page.')
+        messages.error(
+            request,
+            'Sorry, only studio owners can access this page.'
+        )
         return redirect(reverse('home'))
 
     enquiry = get_object_or_404(
@@ -227,6 +234,25 @@ def manage_enquiry_detail(request, enquiry_id):
                             f'\nView your enquiry: {enquiry_url}\n\n'
                             'Thank you,\n'
                             'EUANTHE Creative Studio'
+                        )
+
+                    elif updated_status == 'Delivered':
+                        subject = (
+                            'Your project is ready for download '
+                            '- EUANTHE Creative Studio'
+                        )
+
+                        email_message = (
+                            f'Hello {customer_name},\n\n'
+                            'Your project has been completed and is '
+                            'ready for download!\n\n'
+                            f'Enquiry reference: #{enquiry.id}\n'
+                            f'Service: {enquiry.service.name}\n\n'
+                            'You can download your completed work '
+                            'by visiting My Enquiries:\n'
+                            f'{enquiry_url}\n\n'
+                            'Thank you for choosing '
+                            'EUANTHE Creative Studio.'
                         )
 
                     if subject and email_message:
@@ -597,3 +623,40 @@ def withdraw_enquiry(request, enquiry_id):
         'services/confirm_withdraw_enquiry.html',
         {'enquiry': enquiry}
     )
+
+
+@login_required
+def download_completed_work(request, enquiry_id):
+    """Allow customers to securely download their completed work."""
+
+    enquiry = get_object_or_404(
+        Enquiry,
+        pk=enquiry_id,
+        user=request.user,
+        status='Delivered',
+        payment_status='Paid'
+    )
+
+    if not enquiry.completed_file:
+        messages.error(
+            request,
+            'No completed file is available for this enquiry.'
+        )
+        return redirect('my_enquiries')
+
+    resource_type, asset_name = enquiry.completed_file.name.split('/', 1)
+    public_id, extension = os.path.splitext(asset_name)
+
+    if resource_type == 'raw':
+        public_id = f'{public_id}{extension}'
+
+    download_url = cloudinary.utils.private_download_url(
+        public_id,
+        extension.lstrip('.'),
+        resource_type=resource_type,
+        type='authenticated',
+        expires_at=int(time.time()) + 600,
+        attachment=True,
+    )
+
+    return redirect(download_url)

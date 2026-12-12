@@ -10,7 +10,7 @@ from django.utils.deconstruct import deconstructible
 
 @deconstructible
 class CloudinaryStorage(Storage):
-    """Store product files in Cloudinary."""
+    """Store product and service files in Cloudinary."""
 
     def __init__(self, folder, delivery_type):
         self.folder = folder
@@ -19,11 +19,30 @@ class CloudinaryStorage(Storage):
     def _save(self, name, content):
         extension = os.path.splitext(name)[1].lower()
 
-        if extension not in ('.jpg', '.jpeg', '.png', '.mp4'):
-            raise ValueError('Only JPG, PNG and MP4 files are supported.')
+        if extension not in (
+            '.jpg',
+            '.jpeg',
+            '.png',
+            '.mp4',
+            '.mov',
+            '.zip',
+        ):
+            raise ValueError(
+                'Only JPG, PNG, MP4, MOV and ZIP files are supported.'
+            )
 
-        resource_type = 'video' if extension == '.mp4' else 'image'
+        if extension in ('.mp4', '.mov'):
+            resource_type = 'video'
+        elif extension == '.zip':
+            resource_type = 'raw'
+        else:
+            resource_type = 'image'
+
         public_id = f'euanthe/{self.folder}/{uuid.uuid4().hex}'
+
+        # Cloudinary raw public IDs must include the file extension.
+        if resource_type == 'raw':
+            public_id += extension
 
         result = cloudinary.uploader.upload(
             content,
@@ -33,6 +52,9 @@ class CloudinaryStorage(Storage):
             overwrite=False,
             filename_override=os.path.basename(name),
         )
+
+        if resource_type == 'raw':
+            return f"{result['resource_type']}/{result['public_id']}"
 
         return (
             f"{result['resource_type']}/"

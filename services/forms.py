@@ -89,6 +89,7 @@ class EnquiryManagementForm(forms.ModelForm):
                 'rows': 4,
                 'placeholder': 'Add a project progress update...',
             }),
+            'completed_file': forms.FileInput(),
         }
 
         labels = {
