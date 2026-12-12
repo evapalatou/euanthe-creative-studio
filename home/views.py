@@ -1,8 +1,17 @@
 from django.shortcuts import render
 
-# Create your views here.
+from testimonials.models import Testimonial
+
 
 def index(request):
-    """ A view to return the index page """
-    
-    return render(request, 'home/index.html')
+    """Display the homepage and approved customer testimonials."""
+
+    testimonials = Testimonial.objects.filter(
+        status='Approved'
+    ).select_related('user')
+
+    return render(
+        request,
+        'home/index.html',
+        {'testimonials': testimonials}
+    )

@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     'checkout',
     'profiles',
     'services',
+    'testimonials',
 
     # Other
     'crispy_forms',
