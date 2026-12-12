@@ -1,5 +1,44 @@
 from django import forms
-from .models import Enquiry
+
+from products.widgets import CustomClearableFileInput
+from .models import Service, Enquiry
+
+
+class ServiceForm(forms.ModelForm):
+
+    image = forms.ImageField(
+        label='Service Image',
+        required=False,
+        widget=CustomClearableFileInput
+    )
+
+    example_image_1 = forms.ImageField(
+        label='Portfolio Example 1',
+        required=False,
+        widget=CustomClearableFileInput
+    )
+
+    example_image_2 = forms.ImageField(
+        label='Portfolio Example 2',
+        required=False,
+        widget=CustomClearableFileInput
+    )
+
+    example_image_3 = forms.ImageField(
+        label='Portfolio Example 3',
+        required=False,
+        widget=CustomClearableFileInput
+    )
+
+    class Meta:
+        model = Service
+        fields = '__all__'
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field_name, field in self.fields.items():
+            field.widget.attrs['class'] = 'border-black rounded-0'
 
 
 class EnquiryForm(forms.ModelForm):
