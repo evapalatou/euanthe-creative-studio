@@ -10,5 +10,6 @@ urlpatterns = [
     path('my-enquiries/', views.my_enquiries, name='my_enquiries'),
     path('manage-enquiries/', views.manage_enquiries, name='manage_enquiries'),
     path('manage-enquiries/<int:enquiry_id>/', views.manage_enquiry_detail, name='manage_enquiry_detail'),
+    path('payment/<int:enquiry_id>/', views.service_payment, name='service_payment'),
     path('<int:service_id>/', views.service_detail, name='service_detail'),
 ]

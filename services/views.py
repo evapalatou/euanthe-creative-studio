@@ -504,3 +504,27 @@ def my_enquiries(request):
     }
 
     return render(request, 'services/my_enquiries.html', context)
+
+
+@login_required
+def service_payment(request, enquiry_id):
+    """Display the payment interface for an approved service enquiry."""
+
+    enquiry = get_object_or_404(
+        Enquiry.objects.select_related('service'),
+        pk=enquiry_id,
+        user=request.user
+    )
+
+    if enquiry.status != 'Approved' or enquiry.payment_status != 'Unpaid':
+        messages.error(
+            request,
+            'This enquiry is not currently available for payment.'
+        )
+        return redirect('my_enquiries')
+
+    return render(
+        request,
+        'services/service_payment.html',
+        {'enquiry': enquiry}
+    )

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+    <div class="container header-container">
+        <div class="row">
+            <div class="col"></div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-12 col-md-8 offset-md-2">
+                <h2 class="logo-font mb-4">Service Payment</h2>
+
+                <div class="border rounded-0 p-4">
+                    <h5 class="mb-3">{{ enquiry.service.name }}</h5>
+
+                    <p class="mb-2">
+                        Enquiry reference: #{{ enquiry.id }}
+                    </p>
+
+                    <p class="mb-4">
+                        Agreed service fee:
+                        <strong>€{{ enquiry.price|floatformat:2 }}</strong>
+                    </p>
+
+                    <hr>
+
+                    <h5 class="mb-3">Payment Information</h5>
+
+                    <p>
+                        Online payment processing is not yet available.
+                        Stripe card payments will be introduced in a
+                        future development phase.
+                    </p>
+
+                    <a href="{% url 'my_enquiries' %}"
+                       class="btn btn-black rounded-0 text-uppercase mt-3">
+                        Back to My Enquiries
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
