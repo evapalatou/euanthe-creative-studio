@@ -2,149 +2,158 @@
 {% load static %}
 
 {% block page_header %}
-    <div class="container header-container">
-        <div class="row">
-            <div class="col"></div>
-        </div>
-    </div>
+<div class="container header-container">
+<div class="row">
+<div class="col"></div>
+</div>
+</div>
 {% endblock %}
 
 {% block content %}
-    <div class="overlay"></div>
+<div class="overlay"></div>
 
-    <div class="container mb-5">
+<div class="container mb-5">
 
-        <!-- Page Title -->
-        <div class="row">
-            <div class="col">
-                <h2 class="logo-font text-center mt-4">
-                    My Enquiries
-                </h2>
-                <hr class="w-50 mb-4">
+    <!-- Page Title -->
+    <div class="row">
+        <div class="col">
+            <h2 class="logo-font text-center mt-4">
+                My Enquiries
+            </h2>
+            <hr class="w-50 mb-4">
+        </div>
+    </div>
+
+    {% if enquiries %}
+
+        <!-- Enquiry Cards -->
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+
+                {% for enquiry in enquiries %}
+                    <div
+                        class="card rounded-0 border mb-4 shadow-sm"
+                        id="enquiry-{{ enquiry.id }}"
+                    >
+
+                        <!-- Card Header -->
+                        <div class="card-header bg-white py-3">
+                            <div class="d-flex justify-content-between
+                                align-items-center flex-wrap">
+
+                                <div>
+                                    <h5 class="logo-font mb-1">
+                                        {{ enquiry.service.name }}
+                                    </h5>
+                                    <small class="text-muted">
+                                        Enquiry #{{ enquiry.id }}
+                                    </small>
+                                </div>
+
+                                <span class="badge badge-light border
+                                    rounded-0 px-3 py-2 mt-2 mt-sm-0">
+                                    {{ enquiry.status }}
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body">
+
+                            <div class="row mb-3 align-items-center">
+
+                                <div class="col-6 col-md-3 mb-3 mb-md-0">
+                                    <small class="text-muted d-block">
+                                        Date Submitted
+                                    </small>
+                                    <strong>
+                                        {{ enquiry.created_on|date:"d M Y, H:i" }}
+                                    </strong>
+                                </div>
+
+                                <div class="col-6 col-md-3 mb-3 mb-md-0">
+                                    <small class="text-muted d-block">
+                                        Agreed Price
+                                    </small>
+                                    <strong>
+                                        €{{ enquiry.price }}
+                                    </strong>
+                                </div>
+
+                                <div class="col-6 col-md-3 mb-3 mb-md-0">
+                                    <small class="text-muted d-block">
+                                        Payment Status
+                                    </small>
+                                    <strong>
+                                        {{ enquiry.payment_status }}
+                                    </strong>
+                                </div>
+
+                                <div class="col-6 col-md-3 mb-3 mb-md-0 text-right">
+
+                                    {% if enquiry.status == 'Pending' %}
+                                        <small class="d-block mt-2">
+                                            <a href="{% url 'edit_enquiry' enquiry.id %}">Edit</a> |
+                                            <a class="text-danger" href="{% url 'withdraw_enquiry' enquiry.id %}">Delete</a>
+                                        </small>
+
+                                    {% elif enquiry.status == 'Approved' and enquiry.payment_status == 'Unpaid' %}
+                                        <a
+                                            href="{% url 'service_payment' enquiry.id %}"
+                                            class="btn btn-black rounded-0 text-uppercase"
+                                        >
+                                            Pay Now
+                                        </a>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <!-- Customer Enquiry -->
+                            <div>
+                                <strong>Your enquiry</strong>
+                                <p class="mb-0 mt-2">
+                                    {{ enquiry.description|linebreaksbr }}
+                                </p>
+                            </div>
+
+                            <!-- Progress Update -->
+                            {% if enquiry.progress_note %}
+                                <div class="mt-4">
+                                    <strong>Progress Update</strong>
+                                    <p class="mb-0 mt-2">
+                                        {{ enquiry.progress_note|linebreaksbr }}
+                                    </p>
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                {% endfor %}
+
             </div>
         </div>
 
-        {% if enquiries %}
+    {% else %}
 
-            <!-- Enquiry Cards -->
-            <div class="row justify-content-center">
-                <div class="col-12 col-lg-10">
+        <!-- Empty State -->
+        <div class="text-center my-5">
+            <p>You haven't submitted any enquiries yet.</p>
+            <a
+                href="{% url 'services' %}"
+                class="btn btn-black rounded-0 text-uppercase"
+            >
+                Browse Services
+            </a>
+        </div>
 
-                    {% for enquiry in enquiries %}
-                        <div
-                            class="card rounded-0 border mb-4 shadow-sm"
-                            id="enquiry-{{ enquiry.id }}"
-                        >
+    {% endif %}
 
-                            <!-- Card Header -->
-                            <div class="card-header bg-white py-3">
-                                <div class="d-flex justify-content-between
-                                    align-items-center flex-wrap">
+</div>
 
-                                    <div>
-                                        <h5 class="logo-font mb-1">
-                                            {{ enquiry.service.name }}
-                                        </h5>
-                                        <small class="text-muted">
-                                            Enquiry #{{ enquiry.id }}
-                                        </small>
-                                    </div>
-
-                                    <span class="badge badge-light border
-                                        rounded-0 px-3 py-2 mt-2 mt-sm-0">
-                                        {{ enquiry.status }}
-                                    </span>
-
-                                </div>
-                            </div>
-
-                            <!-- Card Body -->
-                            <div class="card-body">
-
-                                <div class="row mb-3 align-items-center">
-
-                                    <div class="col-6 col-md-3 mb-3 mb-md-0">
-                                        <small class="text-muted d-block">
-                                            Date Submitted
-                                        </small>
-                                        <strong>
-                                            {{ enquiry.created_on|date:"d M Y, H:i" }}
-                                        </strong>
-                                    </div>
-
-                                    <div class="col-6 col-md-3 mb-3 mb-md-0">
-                                        <small class="text-muted d-block">
-                                            Agreed Price
-                                        </small>
-                                        <strong>
-                                            €{{ enquiry.price }}
-                                        </strong>
-                                    </div>
-
-                                    <div class="col-6 col-md-3 mb-3 mb-md-0">
-                                        <small class="text-muted d-block">
-                                            Payment Status
-                                        </small>
-                                        <strong>
-                                            {{ enquiry.payment_status }}
-                                        </strong>
-                                    </div>
-
-                                    <div class="col-6 col-md-3 mb-3 mb-md-0 text-right">
-                                        {% if enquiry.status == 'Approved' and enquiry.payment_status == 'Unpaid' %}
-                                            <a
-                                                href="{% url 'service_payment' enquiry.id %}"
-                                                class="btn btn-black rounded-0 text-uppercase"
-                                            >
-                                                Pay Now
-                                            </a>
-                                        {% endif %}
-                                    </div>
-
-                                </div>
-
-                                <hr>
-
-                                <!-- Customer Enquiry -->
-                                <div>
-                                    <strong>Your enquiry</strong>
-                                    <p class="mb-0 mt-2">
-                                        {{ enquiry.description|linebreaksbr }}
-                                    </p>
-                                </div>
-
-                                <!-- Progress Update -->
-                                {% if enquiry.progress_note %}
-                                    <div class="mt-4">
-                                        <strong>Progress Update</strong>
-                                        <p class="mb-0 mt-2">
-                                            {{ enquiry.progress_note|linebreaksbr }}
-                                        </p>
-                                    </div>
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-                    {% endfor %}
-
-                </div>
-            </div>
-
-        {% else %}
-
-            <!-- Empty State -->
-            <div class="text-center my-5">
-                <p>You haven't submitted any enquiries yet.</p>
-                <a
-                    href="{% url 'services' %}"
-                    class="btn btn-black rounded-0 text-uppercase"
-                >
-                    Browse Services
-                </a>
-            </div>
-
-        {% endif %}
-
-    </div>
 {% endblock %}

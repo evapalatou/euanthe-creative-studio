@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<div class="container header-container">
+<div class="row">
+<div class="col"></div>
+</div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="overlay"></div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
+
+            <h2 class="logo-font mb-4">
+                Withdraw Enquiry
+            </h2>
+
+            <p>
+                Are you sure you want to withdraw your enquiry
+                for <strong>{{ enquiry.service.name }}</strong>?
+            </p>
+
+            <p class="text-muted">
+                Enquiry reference: #{{ enquiry.id }}
+            </p>
+
+            <p>
+                This action will change your enquiry status to
+                Withdrawn.
+            </p>
+
+            <form method="POST"
+                  action="{% url 'withdraw_enquiry' enquiry.id %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn btn-black rounded-0 text-uppercase">
+                    Confirm Withdrawal
+                </button>
+
+                <a href="{% url 'my_enquiries' %}"
+                   class="btn btn-outline-black rounded-0 text-uppercase ml-2">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

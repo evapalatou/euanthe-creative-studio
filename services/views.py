@@ -528,3 +528,72 @@ def service_payment(request, enquiry_id):
         'services/service_payment.html',
         {'enquiry': enquiry}
     )
+
+
+@login_required
+def edit_enquiry(request, enquiry_id):
+    """Allow customers to edit their own pending enquiries."""
+
+    enquiry = get_object_or_404(
+        Enquiry,
+        pk=enquiry_id,
+        user=request.user,
+        status='Pending'
+    )
+
+    if request.method == 'POST':
+        form = EnquiryForm(request.POST, instance=enquiry)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'Your enquiry has been updated successfully!'
+            )
+            return redirect('my_enquiries')
+
+        messages.error(
+            request,
+            'Please correct the errors in your enquiry form.'
+        )
+
+    else:
+        form = EnquiryForm(instance=enquiry)
+
+    return render(
+        request,
+        'services/edit_enquiry.html',
+        {
+            'form': form,
+            'enquiry': enquiry,
+        }
+    )
+
+
+@login_required
+def withdraw_enquiry(request, enquiry_id):
+    """Allow customers to withdraw their own pending enquiries."""
+
+    enquiry = get_object_or_404(
+        Enquiry,
+        pk=enquiry_id,
+        user=request.user,
+        status='Pending'
+    )
+
+    if request.method == 'POST':
+        enquiry.status = 'Withdrawn'
+        enquiry.save(update_fields=['status', 'updated_on'])
+
+        messages.success(
+            request,
+            'Your enquiry has been withdrawn successfully.'
+        )
+
+        return redirect('my_enquiries')
+
+    return render(
+        request,
+        'services/confirm_withdraw_enquiry.html',
+        {'enquiry': enquiry}
+    )
