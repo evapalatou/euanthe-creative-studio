@@ -1,9 +1,18 @@
+from urllib.parse import urlencode
+
+from django.conf import settings
+from django.core.mail import send_mail
+from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect, reverse
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 
 from .models import Service, Enquiry
-from .forms import ServiceForm, EnquiryForm
+from .forms import (
+    ServiceForm,
+    EnquiryForm,
+    EnquiryManagementForm,
+)
 
 
 def all_services(request):
@@ -16,6 +25,273 @@ def all_services(request):
     }
 
     return render(request, 'services/services.html', context)
+
+
+@login_required
+def service_management(request):
+    """Display the Service Management landing page."""
+
+    if not request.user.is_superuser:
+        messages.error(
+            request,
+            'Sorry, only studio owners can access this page.'
+        )
+        return redirect(reverse('home'))
+
+    return render(request, 'services/service_management.html')
+
+
+@login_required
+def manage_enquiries(request):
+    """Allow the studio owner to manage customer enquiries."""
+
+    if not request.user.is_superuser:
+        messages.error(
+            request,
+            'Sorry, only studio owners can access this page.'
+        )
+        return redirect(reverse('home'))
+
+    enquiries = Enquiry.objects.select_related(
+        'user',
+        'service'
+    )
+
+    search_query = request.GET.get('q', '').strip()
+    status_filter = request.GET.get('status', '').strip()
+    service_filter = request.GET.get('service', '').strip()
+    sort_by = request.GET.get('sort', 'newest')
+
+    if search_query:
+        search = (
+            Q(service__name__icontains=search_query)
+            | Q(user__username__icontains=search_query)
+            | Q(user__email__icontains=search_query)
+            | Q(user__first_name__icontains=search_query)
+            | Q(user__last_name__icontains=search_query)
+            | Q(description__icontains=search_query)
+        )
+
+        if search_query.isdigit():
+            search |= Q(id=int(search_query))
+
+        enquiries = enquiries.filter(search)
+
+    if status_filter:
+        enquiries = enquiries.filter(status=status_filter)
+
+    if service_filter:
+        enquiries = enquiries.filter(service_id=service_filter)
+
+    if sort_by == 'oldest':
+        enquiries = enquiries.order_by('created_on')
+    else:
+        sort_by = 'newest'
+        enquiries = enquiries.order_by('-created_on')
+
+    services = Service.objects.all().order_by('name')
+
+    context = {
+        'enquiries': enquiries,
+        'services': services,
+        'search_query': search_query,
+        'status_filter': status_filter,
+        'service_filter': service_filter,
+        'sort_by': sort_by,
+        'status_choices': [
+            'Pending',
+            'Approved',
+            'Declined',
+            'In Progress',
+            'Delivered',
+        ],
+    }
+
+    return render(
+        request,
+        'services/manage_enquiries.html',
+        context
+    )
+
+
+@login_required
+def manage_enquiry_detail(request, enquiry_id):
+    """Allow the studio owner to update an individual enquiry."""
+
+    if not request.user.is_superuser:
+        messages.error(request,'Sorry, only studio owners can access this page.')
+        return redirect(reverse('home'))
+
+    enquiry = get_object_or_404(
+        Enquiry.objects.select_related('user', 'service'),
+        pk=enquiry_id
+    )
+
+    if request.method == 'POST':
+        previous_status = enquiry.status
+
+        form = EnquiryManagementForm(
+            request.POST,
+            request.FILES,
+            instance=enquiry
+        )
+
+        if form.is_valid():
+            updated_status = form.cleaned_data['status']
+
+            if (
+                updated_status == 'In Progress'
+                and enquiry.payment_status != 'Paid'
+            ):
+                form.add_error(
+                    'status',
+                    'Work cannot begin until the customer has completed payment.'
+                )
+
+            elif (
+                updated_status == 'Delivered'
+                and not (
+                    request.FILES.get('completed_file')
+                    or enquiry.completed_file
+                )
+            ):
+                form.add_error(
+                    'completed_file',
+                    'Upload the completed deliverable before marking this enquiry as delivered.'
+                )
+
+            if not form.errors:
+                enquiry = form.save()
+
+                # Send an email only when the status changes.
+                if updated_status != previous_status:
+                    customer_name = (
+                        enquiry.user.get_full_name()
+                        or enquiry.user.username
+                    )
+
+                    enquiry_url = (
+                        request.build_absolute_uri(
+                            reverse('my_enquiries')
+                        )
+                        + f'#enquiry-{enquiry.id}'
+                    )
+
+                    subject = None
+                    email_message = None
+
+                    if updated_status == 'Approved':
+                        subject = (
+                            'Your service enquiry has been approved '
+                            '- EUANTHE Creative Studio'
+                        )
+
+                        email_message = (
+                            f'Hello {customer_name},\n\n'
+                            'Good news! Your service enquiry has been '
+                            'approved by EUANTHE Creative Studio.\n\n'
+                            f'Enquiry reference: #{enquiry.id}\n'
+                            f'Service: {enquiry.service.name}\n'
+                            f'Agreed price: €{enquiry.price}\n\n'
+                            'Next step: Please visit My Enquiries and '
+                            'complete your payment so we can begin '
+                            'working on your project.\n\n'
+                            f'View your enquiry: {enquiry_url}\n\n'
+                            'Thank you,\n'
+                            'EUANTHE Creative Studio'
+                        )
+
+                    elif updated_status == 'Declined':
+                        subject = (
+                            'Update on your service enquiry '
+                            '- EUANTHE Creative Studio'
+                        )
+
+                        email_message = (
+                            f'Hello {customer_name},\n\n'
+                            'Thank you for your interest in working '
+                            'with EUANTHE Creative Studio.\n\n'
+                            'Unfortunately, your service enquiry '
+                            'has been declined.\n\n'
+                            f'Enquiry reference: #{enquiry.id}\n'
+                            f'Service: {enquiry.service.name}\n'
+                        )
+
+                        if enquiry.progress_note:
+                            email_message += (
+                                '\nReason from the studio:\n'
+                                f'{enquiry.progress_note}\n'
+                            )
+
+                        email_message += (
+                            f'\nView your enquiry: {enquiry_url}\n\n'
+                            'Thank you,\n'
+                            'EUANTHE Creative Studio'
+                        )
+
+                    if subject and email_message:
+                        try:
+                            email_sent = send_mail(
+                                subject,
+                                email_message,
+                                settings.DEFAULT_FROM_EMAIL,
+                                [enquiry.user.email],
+                                fail_silently=False,
+                            )
+
+                            if email_sent:
+                                messages.success(
+                                    request,
+                                    'Enquiry updated and notification email sent.'
+                                )
+                            else:
+                                messages.warning(
+                                    request,
+                                    'Enquiry updated, but the notification '
+                                    'email could not be sent.'
+                                )
+
+                        except Exception:
+                            messages.warning(
+                                request,
+                                'Enquiry updated, but the notification '
+                                'email could not be sent.'
+                            )
+                    else:
+                        messages.success(
+                            request,
+                            'Enquiry successfully updated.'
+                        )
+
+                else:
+                    messages.success(
+                        request,
+                        'Enquiry successfully updated.'
+                    )
+
+                return redirect(
+                    'manage_enquiry_detail',
+                    enquiry_id=enquiry.id
+                )
+
+        messages.error(
+            request,
+            'Please correct the errors in the form.'
+        )
+
+    else:
+        form = EnquiryManagementForm(instance=enquiry)
+
+        context = {
+            'enquiry': enquiry,
+            'form': form,
+        }
+
+        return render(
+            request,
+            'services/manage_enquiry_detail.html',
+            context
+        )
 
 
 def service_detail(request, service_id):
@@ -31,7 +307,10 @@ def service_detail(request, service_id):
 
         if not request.user.is_authenticated:
             login_url = reverse('account_login')
-            return redirect(f'{login_url}?next={request.path}')
+            next_url = f'{request.path}#enquiry-form'
+            return redirect(
+                f'{login_url}?{urlencode({"next": next_url})}'
+            )
 
         form = EnquiryForm(request.POST)
 
@@ -44,10 +323,57 @@ def service_detail(request, service_id):
             enquiry.payment_status = 'Unpaid'
             enquiry.save()
 
-            messages.success(
-                request,
-                'Your enquiry has been submitted successfully!'
+            customer_name = (
+                request.user.get_full_name()
+                or request.user.username
             )
+
+            subject = (
+                'We’ve received your service enquiry '
+                '- EUANTHE Creative Studio'
+            )
+
+            email_message = (
+                f'Hello {customer_name},\n\n'
+                'Thank you for submitting a service enquiry '
+                'to EUANTHE Creative Studio.\n\n'
+                f'Enquiry reference: #{enquiry.id}\n'
+                f'Service: {service.name}\n'
+                f'Status: {enquiry.status}\n\n'
+                'Your enquiry has been received and is awaiting '
+                'review by our studio. We will update you once '
+                'a decision has been made.\n\n'
+                'Thank you,\n'
+                'EUANTHE Creative Studio'
+            )
+
+            try:
+                email_sent = send_mail(
+                    subject,
+                    email_message,
+                    settings.DEFAULT_FROM_EMAIL,
+                    [request.user.email],
+                    fail_silently=False,
+                )
+
+                if email_sent:
+                    messages.success(
+                        request,
+                        'Your enquiry has been submitted successfully!'
+                    )
+                else:
+                    messages.warning(
+                        request,
+                        'Your enquiry was saved, but the confirmation '
+                        'email could not be sent.'
+                    )
+
+            except Exception:
+                messages.warning(
+                    request,
+                    'Your enquiry was saved, but the confirmation '
+                    'email could not be sent.'
+                )
 
             return redirect('my_enquiries')
 

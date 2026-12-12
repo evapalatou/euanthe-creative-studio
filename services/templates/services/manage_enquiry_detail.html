@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_header %}
+<div class="container header-container">
+<div class="row">
+<div class="col"></div>
+</div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="overlay"></div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+
+            <h2 class="logo-font text-center mt-4 mb-3">
+                Manage Enquiry #{{ enquiry.id }}
+            </h2>
+            <hr class="mb-4">
+
+            <!-- Enquiry details -->
+            <div class="mb-5">
+                <h4 class="logo-font text-center mb-4">
+                    Enquiry Details
+                </h4>
+
+                <div class="row">
+                    <div class="col-12 col-md-6 mb-3">
+                        <p class="mb-1"><strong>Customer</strong></p>
+                        <p class="mb-0">
+                            {{ enquiry.user.get_full_name|default:enquiry.user.username }}
+                        </p>
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-3">
+                        <p class="mb-1"><strong>Email</strong></p>
+                        <p class="mb-0">{{ enquiry.user.email }}</p>
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-3">
+                        <p class="mb-1"><strong>Service</strong></p>
+                        <p class="mb-0">{{ enquiry.service.name }}</p>
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-3">
+                        <p class="mb-1"><strong>Date submitted</strong></p>
+                        <p class="mb-0">
+                            {{ enquiry.created_on|date:"d M Y, H:i" }}
+                        </p>
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-3">
+                        <p class="mb-1"><strong>Agreed price</strong></p>
+                        <p class="mb-0">€{{ enquiry.price }}</p>
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-3">
+                        <p class="mb-1"><strong>Enquiry status</strong></p>
+                        <p class="mb-0">{{ enquiry.status }}</p>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <p class="mb-1"><strong>Payment status</strong></p>
+                        <p class="mb-0">{{ enquiry.payment_status }}</p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="logo-font mb-3">Project Description</h5>
+                <p class="mb-0">{{ enquiry.description|linebreaks }}</p>
+
+                {% if enquiry.progress_note %}
+                    <hr class="my-4">
+                    <h5 class="logo-font mb-3">
+                        Current Project Progress
+                    </h5>
+                    <p class="mb-0">
+                        {{ enquiry.progress_note|linebreaks }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <hr class="mb-4">
+
+            <!-- Update form -->
+            <div class="mx-auto text-center" style="max-width: 65%;">
+                <h4 class="logo-font text-center mb-4">
+                    Update Enquiry
+                </h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="form-group mb-4">
+                            <label for="{{ field.id_for_label }}"
+                                   class="d-block text-center mb-2">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in field.errors %}
+                                        <p class="mb-1">{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    {% if form.non_field_errors %}
+                        <div class="text-danger mb-3">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="text-center mt-4">
+                        <button type="submit"
+                                class="btn btn-black rounded-0 text-uppercase px-4">
+                            Save Updates
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'manage_enquiries' %}"
+                   class="btn btn-outline-black rounded-0 text-uppercase">
+                    Back to Manage Enquiries
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

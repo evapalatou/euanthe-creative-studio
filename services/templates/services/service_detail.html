@@ -117,7 +117,7 @@
                 </a>
 
                 <a
-                    href="#enquiry-form"
+                    href="{% if request.user.is_authenticated %}#enquiry-form{% else %}{% url 'account_login' %}?next={{ request.path|urlencode }}%23enquiry-form{% endif %}"
                     class="btn btn-black rounded-0 text-uppercase mt-3"
                 >
                     Enquire Now
@@ -266,6 +266,16 @@
             style="text-transform: none;">
             Enquire About This Service
         </h4>
+
+        {% if request.user.is_authenticated %}
+            <p class="text-center text-muted mb-4">
+                Enquiring as
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>,
+                {{ request.user.email }}
+            </p>
+        {% endif %}
 
         <form method="POST" action="{% url 'service_detail' service.id %}">
             {% csrf_token %}

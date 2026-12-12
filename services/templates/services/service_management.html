@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_header %}
+    <div class="container header-container">
+        <div class="row">
+            <div class="col"></div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="overlay"></div>
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col">
+                <h2 class="logo-font text-center mt-4">
+                    Service Management
+                </h2>
+                <hr class="w-50 mb-4">
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-5">
+
+            <div class="col-12 col-md-5 mb-3">
+                <a
+                    href="{% url 'add_service' %}"
+                    class="btn btn-outline-black rounded-0 text-uppercase
+                    w-100 py-4"
+                >
+                    Manage Services
+                </a>
+            </div>
+
+            <div class="col-12 col-md-5 mb-3">
+                <a
+                    href="{% url 'manage_enquiries' %}"
+                    class="btn btn-outline-black rounded-0 text-uppercase
+                    w-100 py-4"
+                >
+                    Manage Enquiries
+                </a>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

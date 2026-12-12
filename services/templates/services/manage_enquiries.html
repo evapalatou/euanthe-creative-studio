@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_header %}
+<div class="container header-container">
+<div class="row">
+<div class="col"></div>
+</div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="overlay"></div>
+
+<div class="container mb-5">
+    <div class="row">
+        <div class="col">
+            <h2 class="logo-font text-center mt-4">
+                Manage Enquiries
+            </h2>
+            <hr class="w-50 mb-4">
+        </div>
+    </div>
+
+    <!-- Search and filters -->
+    <form method="GET" action="{% url 'manage_enquiries' %}">
+        <div class="row align-items-end mb-4">
+
+            <div class="col-12 col-md-6 mb-3">
+                <label for="search">Search enquiries</label>
+                <input
+                    type="text"
+                    name="q"
+                    id="search"
+                    value="{{ search_query }}"
+                    class="form-control rounded-0"
+                    placeholder="Reference, customer, service or description"
+                >
+            </div>
+
+            <div class="col-12 col-md-2 mb-3">
+                <label for="status">Status</label>
+                <select name="status" id="status"
+                        class="form-control rounded-0">
+                    <option value="">All statuses</option>
+                    {% for status in status_choices %}
+                        <option value="{{ status }}"
+                            {% if status_filter == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12 col-md-2 mb-3">
+                <label for="service">Service</label>
+                <select name="service" id="service"
+                        class="form-control rounded-0">
+                    <option value="">All services</option>
+                    {% for service in services %}
+                        <option value="{{ service.id }}"
+                            {% if service_filter == service.id|stringformat:"s" %}selected{% endif %}>
+                            {{ service.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12 col-md-2 mb-3">
+                <label for="sort">Sort by</label>
+                <select name="sort" id="sort"
+                        class="form-control rounded-0">
+                    <option value="newest"
+                        {% if sort_by == 'newest' %}selected{% endif %}>
+                        Newest first
+                    </option>
+                    <option value="oldest"
+                        {% if sort_by == 'oldest' %}selected{% endif %}>
+                        Oldest first
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end mb-3">
+                <button type="submit"
+                        class="btn btn-black rounded-0 text-uppercase mr-2">
+                    Apply
+                </button>
+                <a href="{% url 'manage_enquiries' %}"
+                   class="btn btn-outline-black rounded-0 text-uppercase">
+                    Clear
+                </a>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- Enquiry results -->
+    {% if enquiries %}
+        <p class="text-muted">
+            {{ enquiries|length }} enquiry{{ enquiries|length|pluralize }}
+            found
+        </p>
+
+        {% for enquiry in enquiries %}
+            <div class="card rounded-0 mb-4">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between
+                                align-items-start flex-wrap mb-3">
+                        <div>
+                            <h5 class="logo-font mb-1">
+                                Enquiry #{{ enquiry.id }}
+                            </h5>
+                            <p class="text-muted mb-0">
+                                {{ enquiry.service.name }}
+                            </p>
+                        </div>
+
+                        <strong>{{ enquiry.status }}</strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <p class="mb-1"><strong>Customer</strong></p>
+                            <p class="mb-0">
+                                {{ enquiry.user.get_full_name|default:enquiry.user.username }}
+                            </p>
+                            <p class="text-muted mb-0">
+                                {{ enquiry.user.email }}
+                            </p>
+                        </div>
+
+                        <div class="col-6 col-md-3 mb-3">
+                            <p class="mb-1"><strong>Date submitted</strong></p>
+                            <p class="mb-0">
+                                {{ enquiry.created_on|date:"d M Y, H:i" }}
+                            </p>
+                        </div>
+
+                        <div class="col-6 col-md-3 mb-3">
+                            <p class="mb-1"><strong>Agreed price</strong></p>
+                            <p class="mb-0">€{{ enquiry.price }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <p class="mb-1"><strong>Payment status</strong></p>
+                        <p class="mb-0">{{ enquiry.payment_status }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <p class="mb-1"><strong>Project description</strong></p>
+                        <p class="mb-0">
+                            {{ enquiry.description|linebreaksbr }}
+                        </p>
+                    </div>
+
+                    {% if enquiry.progress_note %}
+                        <div class="mb-3">
+                            <p class="mb-1"><strong>Progress note</strong></p>
+                            <p class="mb-0">
+                                {{ enquiry.progress_note|linebreaksbr }}
+                            </p>
+                        </div>
+                    {% endif %}
+
+                    <a href="{% url 'manage_enquiry_detail' enquiry.id %}"
+                       class="btn btn-black rounded-0 text-uppercase mt-2">
+                        Manage Enquiry
+                    </a>
+
+                </div>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="text-center mt-5">
+            <p>There are no enquiries matching your search.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
