@@ -2,127 +2,129 @@
 {% load static %}
 
 {% block page_header %}
-    <div class="container header-container">
-        <div class="row">
-            <div class="col"></div>
-        </div>
-    </div>
+<div class="container header-container">
+<div class="row">
+<div class="col"></div>
+</div>
+</div>
 {% endblock %}
 
 {% block content %}
-    <div class="overlay"></div>
+<div class="overlay"></div>
 
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col text-center mt-3">
-                <h2 class="logo-font">Services</h2>
-                <hr class="w-50 mb-1">
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="product-container col-10 offset-1">
-
-                <div class="row mt-1 mb-2">
-                    <div class="col-12">
-                        <p class="text-muted mt-3 text-center">
-                            {{ services|length }} Services
-                        </p>
-                    </div>
-                </div>
-
-                <div class="row">
-                    {% for service in services %}
-                        <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3">
-                            <div class="card h-100 border-0">
-
-                                <a href="{% url 'service_detail' service.id %}">
-                                    {% if service.image %}
-                                        <img
-                                            class="card-img-top img-fluid"
-                                            src="{{ service.image.url }}"
-                                            alt="{{ service.name }}"
-                                        >
-                                    {% else %}
-                                        <img
-                                            class="card-img-top img-fluid"
-                                            src="{{ MEDIA_URL }}noimage.png"
-                                            alt="{{ service.name }}"
-                                        >
-                                    {% endif %}
-                                </a>
-
-                                <div class="card-body pb-0">
-                                    <p class="mb-0">{{ service.name }}</p>
-                                    <p class="text-muted small mt-2">
-                                        {{ service.description|truncatewords:20 }}
-                                    </p>
-                                </div>
-
-                                <div class="card-footer bg-white pt-0 border-0">
-                                    <a
-                                        href="{% url 'service_detail' service.id %}"
-                                        class="btn btn-outline-dark rounded-0 text-uppercase mt-2"
-                                    >
-                                        View Service
-                                    </a>
-
-                                    {% if request.user.is_superuser %}
-                                        <div class="mt-2">
-                                            <small>
-                                                <a href="{% url 'edit_service' service.id %}">
-                                                    Edit
-                                                </a>
-                                                |
-                                                <a
-                                                    class="text-danger"
-                                                    href="{% url 'delete_service' service.id %}"
-                                                >
-                                                    Delete
-                                                </a>
-                                            </small>
-                                        </div>
-                                    {% endif %}
-                                </div>
-
-                            </div>
-                        </div>
-
-                        {% if forloop.counter|divisibleby:1 %}
-                            <div class="col-12 d-sm-none mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-
-                        {% if forloop.counter|divisibleby:2 %}
-                            <div class="col-12 d-none d-sm-block d-md-block d-lg-none mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-
-                        {% if forloop.counter|divisibleby:3 %}
-                            <div class="col-12 d-none d-lg-block d-xl-none mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-
-                        {% if forloop.counter|divisibleby:4 %}
-                            <div class="col-12 d-none d-xl-block mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-
-                    {% empty %}
-                        <div class="col-12 text-center my-5">
-                            <p class="text-muted">
-                                There are currently no services available.
-                                Please check back soon!
-                            </p>
-                        </div>
-                    {% endfor %}
-                </div>
-
-            </div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col text-center mt-3">
+            <h2 class="logo-font">Services</h2>
+            <hr class="w-50 mb-1">
         </div>
     </div>
+
+    <div class="row">
+        <div class="product-container col-10 offset-1">
+
+            <div class="row mt-1 mb-2">
+                <div class="col-12">
+                    <p class="text-muted mt-3 text-center">
+                        {{ services|length }} Services
+                    </p>
+                </div>
+            </div>
+
+            <div class="row">
+                {% for service in services %}
+                    <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3">
+                        <div class="card h-100 border-0">
+
+                            <a href="{% url 'service_detail' service.id %}">
+                                {% if service.image %}
+                                    <img
+                                        class="card-img-top img-fluid"
+                                        src="{{ service.image.url }}"
+                                        alt="{{ service.name }}"
+                                    >
+                                {% else %}
+                                    <img
+                                        class="card-img-top img-fluid"
+                                        src="{{ MEDIA_URL }}noimage.png"
+                                        alt="{{ service.name }}"
+                                    >
+                                {% endif %}
+                            </a>
+
+                            <div class="card-body pb-0">
+                                <p class="mb-0">
+                                    {{ service.name }}
+                                </p>
+
+                                <p class="font-weight-bold mt-2 mb-2">
+                                    €{{ service.price }}
+                                </p>
+
+                                <p
+                                    class="text-muted small mt-2"
+                                    style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"
+                                >
+                                    {{ service.description }}
+                                </p>
+                            </div>
+
+                            {% if request.user.is_superuser %}
+                                <div class="card-footer bg-white pt-0 border-0">
+                                    <small>
+                                        <a href="{% url 'edit_service' service.id %}">
+                                            Edit
+                                        </a>
+                                        |
+                                        <a
+                                            class="text-danger"
+                                            href="{% url 'delete_service' service.id %}"
+                                        >
+                                            Delete
+                                        </a>
+                                    </small>
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                    {% if forloop.counter|divisibleby:1 %}
+                        <div class="col-12 d-sm-none mb-5">
+                            <hr>
+                        </div>
+                    {% endif %}
+
+                    {% if forloop.counter|divisibleby:2 %}
+                        <div class="col-12 d-none d-sm-block d-md-block d-lg-none mb-5">
+                            <hr>
+                        </div>
+                    {% endif %}
+
+                    {% if forloop.counter|divisibleby:3 %}
+                        <div class="col-12 d-none d-lg-block d-xl-none mb-5">
+                            <hr>
+                        </div>
+                    {% endif %}
+
+                    {% if forloop.counter|divisibleby:4 %}
+                        <div class="col-12 d-none d-xl-block mb-5">
+                            <hr>
+                        </div>
+                    {% endif %}
+
+                {% empty %}
+                    <div class="col-12 text-center my-5">
+                        <p class="text-muted">
+                            There are currently no services available.
+                            Please check back soon!
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
 {% endblock %}
