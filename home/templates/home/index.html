@@ -54,7 +54,7 @@
                     {% for testimonial in testimonials %}
                         <div class="carousel-item {% if forloop.first %}active{% endif %}">
                             <div class="py-4">
-                                <p>{{ testimonial.message }}</p>
+                                <p>“{{ testimonial.message }}”</p>
 
                                 {% if testimonial.rating %}
                                     <p>
@@ -69,7 +69,7 @@
                                 {% endif %}
 
                                 <p class="font-weight-bold">
-                                    {{ testimonial.user.get_full_name|default:testimonial.user.username }}
+                                    {{ testimonial.user.userprofile.default_full_name|default:testimonial.user.username }}
                                 </p>
                             </div>
                         </div>
