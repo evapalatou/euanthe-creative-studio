@@ -8,7 +8,7 @@ body {
     font-family: 'Roboto', sans-serif;
 }
 
-/* from Bulma */
+/* Icons */
 .icon {
     align-items: center;
     display: inline-flex;
@@ -25,6 +25,7 @@ body {
     width: fit-content;
 }
 
+/* Buttons */
 .shop-now-button {
     background: black;
     color: white;
@@ -59,7 +60,7 @@ body {
     color: white;
 }
 
-/* Homepage hero image */
+/* Homepage hero */
 .home-hero {
     position: relative;
     z-index: 0;
@@ -76,7 +77,6 @@ body {
     z-index: -2;
 }
 
-/* Homepage hero overlay */
 .home-hero::before {
     content: "";
     position: absolute;
@@ -156,6 +156,26 @@ body {
     vertical-align: middle;
 }
 
+.remove-item {
+    display: block;
+    width: 120px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btt-button {
+    height: 42px;
+    width: 42px;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+
+.btt-link {
+    cursor: pointer;
+}
+
+/* Colours */
 .text-black {
     color: #000 !important;
 }
@@ -195,52 +215,28 @@ body {
     transition: all 0.2s ease-in-out;
 }
 
-/* Selected filter */
 .category-badge span.badge-dark {
     background-color: #000 !important;
     color: #fff !important;
 }
 
-/* Unselected filters */
 .category-badge span.badge-white {
     background-color: transparent !important;
     color: #000 !important;
 }
 
-/* Hover effect */
 .category-badge:hover span.badge {
     background-color: #000 !important;
     color: #fff !important;
     border-color: #000 !important;
 }
 
-.btt-button {
-    height: 42px;
-    width: 42px;
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
-}
-
-.btt-link,
-.remove-item {
-    cursor: pointer;
-}
-
-/* Remove link centred underneath bag thumbnail */
-.remove-item {
-    display: block;
-    width: 120px;
-    text-align: center;
-}
-
-/* Search placeholder colour */
+/* Search placeholder */
 input[name='q']::placeholder {
     color: #aab7c4;
 }
 
-/* ------------------------------- bootstrap toasts */
-
+/* Bootstrap toasts */
 .message-container {
     position: fixed;
     top: 72px;
@@ -256,8 +252,6 @@ input[name='q']::placeholder {
     height: 2px;
 }
 
-/* from CSS-tricks.com: https://css-tricks.com/snippets/css/css-triangle/ */
-
 .arrow-up {
     width: 0;
     height: 0;
@@ -269,7 +263,7 @@ input[name='q']::placeholder {
     right: 36px;
 }
 
-/* Convenience classes - colors copied from Bootstrap */
+/* Toast colours */
 .arrow-primary {
     border-bottom-color: #007bff !important;
 }
@@ -316,7 +310,7 @@ input[name='q']::placeholder {
     padding: 4px;
 }
 
-/* Tablet */
+/* Tablet portfolio layout */
 @media (min-width: 576px) and (max-width: 991px) {
     .portfolio-example {
         flex: 0 0 30%;
@@ -324,7 +318,7 @@ input[name='q']::placeholder {
     }
 }
 
-/* Mobile */
+/* Mobile portfolio layout */
 @media (max-width: 575px) {
     .portfolio-example {
         flex: 0 0 45%;
@@ -332,9 +326,7 @@ input[name='q']::placeholder {
     }
 }
 
-/* -------------------------------- Media Queries */
-
-/* Slightly larger container on xl screens */
+/* Larger container on XL screens */
 @media (min-width: 1200px) {
     .container {
         max-width: 80%;
@@ -342,7 +334,6 @@ input[name='q']::placeholder {
 }
 
 /* Allauth form formatting */
-
 .allauth-form-inner-content p {
     margin-top: 1.5rem;
     color: #6c757d;
@@ -402,12 +393,14 @@ input[name='q']::placeholder {
     .header-container {
         padding-top: 164px;
     }
+
+    .home-hero {
+        margin-top: 164px;
+    }
 }
 
 /* Mobile and tablet navbar */
 @media (max-width: 991px) {
-
-    /* Keep hamburger and mobile icons on one line */
     .navbar {
         display: flex;
         flex-wrap: nowrap !important;
@@ -444,7 +437,7 @@ input[name='q']::placeholder {
         white-space: nowrap;
     }
 
-    /* Open the collapsed navigation underneath, aligned left */
+    /* Collapsed navigation */
     #main-nav {
         position: absolute;
         top: 100%;
@@ -453,7 +446,7 @@ input[name='q']::placeholder {
         width: 100%;
         background-color: #fff;
         padding: 0 15px 10px;
-        z-index: 1040;
+        z-index: 1030;
     }
 
     #main-nav .navbar-nav {
@@ -481,12 +474,12 @@ input[name='q']::placeholder {
         box-shadow: none;
     }
 
-    /* Keep content below the fixed mobile header and promo banner */
     .header-container {
-        padding-top: 160px;
+        padding-top: 0;
     }
 
     .home-hero {
+        margin-top: 160px;
         padding-top: 80px;
     }
 
@@ -496,8 +489,7 @@ input[name='q']::placeholder {
     }
 }
 
-/* Product Form */
-
+/* Product form */
 .btn-file {
     position: relative;
     overflow: hidden;
@@ -524,7 +516,7 @@ input[name='q']::placeholder {
     border-radius: 0;
 }
 
-/* Homepage testimonial carousel controls */
+/* Homepage testimonial carousel */
 #testimonialCarousel {
     padding-bottom: 45px;
 }
@@ -550,7 +542,7 @@ input[name='q']::placeholder {
     background-color: #000;
 }
 
-/* Homepage newsletter section */
+/* Homepage newsletter */
 .newsletter-section {
     background-color: #753D88;
     color: #fff;
@@ -665,5 +657,109 @@ input[name='q']::placeholder {
     .about-text {
         flex: 0 0 100%;
         max-width: 100%;
+    }
+}
+
+/* Search panel */
+.header-search-panel .input-group {
+    width: 100%;
+    max-width: 100%;
+}
+
+.header-search-panel input {
+    height: 48px;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.search-toggle {
+    text-decoration: none;
+    padding: 0.5rem;
+}
+
+.search-toggle:hover,
+.search-toggle:focus {
+    text-decoration: none;
+}
+
+/* Desktop navigation */
+@media (min-width: 992px) {
+    #topnav .navbar-nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    #topnav .navbar-nav .nav-link {
+        white-space: nowrap;
+        margin-right: 1rem;
+    }
+
+    #topnav .navbar-nav .nav-item:last-child .nav-link {
+        margin-right: 0;
+    }
+}
+
+/* Desktop search over promotional banner */
+@media (min-width: 992px) {
+    .header-search-panel {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1060;
+        margin-top: -45px;
+        background-color: #fff;
+    }
+}
+
+/* Remove gap between promotional banner and hero on desktop and tablet */
+@media (min-width: 576px) {
+    .home-hero {
+        margin-top: 0;
+    }
+}
+
+/* Tablet hero spacing */
+@media (min-width: 576px) and (max-width: 991px) {
+    .home-hero {
+        margin-top: 100px;
+        padding-top: 80px;
+    }
+}
+
+/* Tablet search positioning */
+@media (min-width: 576px) and (max-width: 991px) {
+    .header-search-panel {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100vw;
+        z-index: 1060;
+        margin-top: -37px;
+        background-color: #fff;
+    }
+    .header-search-panel,
+    .header-search-panel * {
+        box-sizing: content-box;
+    }
+}
+
+/* Mobile search positioning */
+@media (max-width: 575px) {
+    .header-search-panel .input-group {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100vw;
+        z-index: 1060;
+        margin-top: 70px;
+        background-color: #fff;
+    }
+    .header-search-panel,
+    .header-search-panel * {
+        box-sizing: content-box;
     }
 }

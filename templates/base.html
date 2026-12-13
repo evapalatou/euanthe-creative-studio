@@ -65,25 +65,22 @@
         </a>
       </div>
 
-      <div class="col-12 col-lg-4 my-auto py-1 py-lg-0">
-        <form method="GET" action="{% url 'products' %}">
-          {% csrf_token %}
-          <div class="input-group w-100">
-            <input class="form-control border border-black rounded-0" type="text" name="q"
-              placeholder="Search our site">
-            <div class="input-group-append">
-              <button class="form-control btn btn-black border border-black rounded-0" type="submit">
-                <span class="icon">
-                  <i class="fas fa-search"></i>
-                </span>
-              </button>
-            </div>
-          </div>
-        </form>
+      <div class="col-12 col-lg-5 d-none d-lg-flex justify-content-center align-items-center">
+        {% include 'includes/main-nav.html' %}
       </div>
 
-      <div class="col-12 col-lg-4 my-auto py-1 py-lg-0">
+      <div class="col-12 col-lg-3 my-auto py-1 py-lg-0">
         <ul class="list-inline list-unstyled text-center text-lg-right my-0">
+          <li class="list-inline-item">
+            <button class="btn btn-link text-black nav-link search-toggle"
+                type="button" aria-label="Open search" aria-expanded="false"
+                aria-controls="header-search-panel">
+                <div class="text-center">
+                    <div><i class="fas fa-search fa-lg"></i></div>
+                    <p class="my-0">Search</p>
+                </div>
+            </button>
+          </li>
           <li class="list-inline-item dropdown">
             <a class="text-black nav-link" href="#" id="user-options" role="button" data-toggle="dropdown"
               aria-haspopup="true" aria-expanded="false">
@@ -131,8 +128,30 @@
       </div>
     </div>
 
+    <!-- Full-width desktop search panel -->
+    <div class="row d-none header-search-panel" id="header-search-panel">
+      <div class="col-12">
+        <form method="GET" action="{% url 'products' %}">
+          <div class="input-group">
+            <input
+              class="form-control border-0 rounded-0"
+              type="text"
+              name="q"
+              placeholder="Search illustrations, videos..."
+              aria-label="Search our site"
+            >
+            <div class="input-group-append">
+              <button class="btn btn-black rounded-0" type="submit" aria-label="Submit search">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Mobile and main navigation -->
-    <div class="row bg-white">
+    <div class="row bg-white d-lg-none">
       <nav class="navbar navbar-expand-lg navbar-light w-100 flex-nowrap">
 
         <!-- Mobile hamburger -->
@@ -147,15 +166,17 @@
           {% include 'includes/mobile-top-header.html' %}
         </div>
 
-        <!-- Collapsible navigation menu -->
-        {% include 'includes/main-nav.html' %}
+        <!-- Collapsible mobile navigation menu -->
+        <div class="collapse navbar-collapse mr-auto d-lg-none w-100" id="main-nav">
+          {% include 'includes/main-nav.html' %}
+        </div>
 
       </nav>
     </div>
 
     <!-- Promotional banner -->
     <div id="delivery-banner" class="row text-center">
-      <div class="col bg-black text-white">
+      <div class="col text-black" style="background-color: #f6ce1c;">
         <h4 class="logo-font my-1">
           Enjoy 10% off your first order with code WELCOME10!
         </h4>
@@ -308,9 +329,52 @@
 
   {% block postloadjs %}
     <script type="text/javascript">
-      $('.toast').toast('show');
+        $('.toast').toast('show');
+
+        // Toggle search and close other expandable elements
+        $(document).on('click', '.search-toggle', function (e) {
+            e.preventDefault();
+
+            const searchPanel = $('#header-search-panel');
+            const isExpanded = !searchPanel.hasClass('d-none');
+
+            $('.mobile-header-icons .dropdown-menu').removeClass('show');
+            $('.mobile-header-icons [data-toggle="dropdown"]').attr('aria-expanded', 'false');
+
+            if ($('#main-nav').hasClass('show')) {
+                $('#main-nav').collapse('hide');
+            }
+
+            searchPanel.toggleClass('d-none', isExpanded);
+            $('.search-toggle').attr('aria-expanded', !isExpanded);
+
+            if (!isExpanded) {
+                searchPanel.find('input[name="q"]').trigger('focus');
+            }
+        });
+
+        // Close search when clicking outside
+        $(document).on('click', function (e) {
+            if (
+                !$(e.target).closest('.search-toggle').length &&
+                !$(e.target).closest('#header-search-panel').length
+            ) {
+                $('#header-search-panel').addClass('d-none');
+                $('.search-toggle').attr('aria-expanded', 'false');
+            }
+        });
+
+        // Close all expandable elements with Escape
+        $(document).on('keydown', function (e) {
+            if (e.key === 'Escape') {
+                $('#header-search-panel').addClass('d-none');
+                $('.search-toggle').attr('aria-expanded', 'false');
+                $('.mobile-header-icons .dropdown-menu').removeClass('show');
+                $('.mobile-header-icons [data-toggle="dropdown"]').attr('aria-expanded', 'false');
+            }
+        });
     </script>
-  {% endblock %}
+{% endblock %}
 
 </body>
 
