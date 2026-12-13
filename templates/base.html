@@ -260,9 +260,9 @@
               <div class="col-6 col-lg-auto mb-4 mb-lg-0 mx-lg-6">
                   <h5 class="font-weight-bold">Media</h5>
                   <ul class="list-unstyled">
-                      <li><a href="#" class="footer-link">Illustrations</a></li>
-                      <li><a href="#" class="footer-link">Videos</a></li>
-                      <li><a href="#" class="footer-link">Audio</a></li>
+                      <li><a href="{% url 'products' %}?category=illustrations" class="footer-link">Illustrations</a></li>
+                      <li><a href="{% url 'products' %}?category=videos" class="footer-link">Videos</a></li>
+                      <li><a href="{% url 'products' %}?category=audio" class="footer-link">Audio</a></li>
                   </ul>
               </div>
 
@@ -270,10 +270,10 @@
               <div class="col-6 col-lg-auto mb-4 mb-lg-0 mx-lg-6">
                   <h5 class="font-weight-bold">Services</h5>
                   <ul class="list-unstyled">
-                      <li><a href="#" class="footer-link">UI/UX Design</a></li>
-                      <li><a href="#" class="footer-link">Web Development</a></li>
-                      <li><a href="#" class="footer-link">Motion Design</a></li>
-                      <li><a href="#" class="footer-link">Visual Communication</a></li>
+                      <li><a href="{% url 'service_detail' 1 %}" class="footer-link">UI/UX Design</a></li>
+                      <li><a href="{% url 'service_detail' 2 %}" class="footer-link">Web Development</a></li>
+                      <li><a href="{% url 'service_detail' 4 %}" class="footer-link">Motion Design</a></li>
+                      <li><a href="{% url 'service_detail' 5 %}" class="footer-link">Visual Communication</a></li>
                   </ul>
               </div>
 
@@ -281,28 +281,42 @@
               <div class="col-6 col-lg-auto mx-lg-6">
                   <h5 class="font-weight-bold">Support</h5>
                   <ul class="list-unstyled">
-                      <li><a href="#" class="footer-link">Privacy Policy</a></li>
-                      <li><a href="#" class="footer-link">FAQ</a></li>
+                      <li><a href="{% url 'privacy_policy' %}" class="footer-link">Privacy Policy</a></li>
+                      <li><a href="{% url 'faq' %}" class="footer-link">FAQ</a></li>
                   </ul>
               </div>
 
               <!-- Contact -->
-              <div class="col-6 col-lg-auto mx-lg-6">
-                  <h5 class="font-weight-bold">Contact</h5>
-                  <ul class="list-unstyled">
-                      <li><a href="#" class="footer-link">Email</a></li>
-                      <li><a href="#" class="footer-link">Phone</a></li>
-                  </ul>
+            <div class="col-6 col-lg-auto mx-lg-6">
+              <h5 class="font-weight-bold">Contact</h5>
+              <ul class="list-unstyled">
+                  <li class="mb-2">
+                      <a href="#" class="footer-link" aria-label="Email">
+                          <i class="fas fa-envelope"></i> info@euanthe.com
+                      </a>
+                  </li>
+                  <li>
+                      <a href="#" class="footer-link" aria-label="Phone">
+                          <i class="fas fa-phone"></i> (+353)838835984
+                      </a>
+                  </li>
+              </ul>
 
-                  <div class="footer-social-links mt-3">
-                      <a href="#" class="footer-link mr-3" aria-label="Facebook">
-                          <i class="fab fa-facebook-f"></i>
-                      </a>
-                      <a href="#" class="footer-link" aria-label="Instagram">
-                          <i class="fab fa-instagram"></i>
-                      </a>
-                  </div>
+              <div class="footer-social-links mt-3">
+                  <a href="#" class="footer-link mr-3" aria-label="Facebook">
+                      <i class="fab fa-facebook-f"></i>
+                  </a>
+                  <a href="https://www.instagram.com/euantheco" class="footer-link mr-3" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <i class="fab fa-instagram"></i>
+                  </a>
+                  <a href="https://gr.pinterest.com/euantheco/" class="footer-link mr-3" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                      <i class="fab fa-pinterest-p"></i>
+                  </a>
+                  <a href="https://vimeo.com/evanthiapalatou" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="Vimeo">
+                      <i class="fab fa-vimeo-v"></i>
+                  </a>
               </div>
+          </div>
 
           </div>
 
@@ -317,10 +331,10 @@
           </p>
 
           <div class="text-center footer-social-links">
-              <a href="#" class="footer-link mx-2" aria-label="GitHub">
+              <a href="https://github.com/evapalatou" class="footer-link mx-2" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <i class="fab fa-github"></i>
               </a>
-              <a href="#" class="footer-link mx-2" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/evanthiapalatou/" class="footer-link mx-2" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <i class="fab fa-linkedin-in"></i>
               </a>
           </div>
