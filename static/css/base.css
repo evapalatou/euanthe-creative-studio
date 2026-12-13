@@ -577,3 +577,84 @@ input[name='q']::placeholder {
 .newsletter-section .newsletter-button {
     min-width: 0;
 }
+
+/* Centre newsletter on mobile */
+@media (max-width: 767.98px) {
+    .newsletter-section {
+        text-align: center;
+    }
+
+    .newsletter-section .d-flex {
+        align-items: center;
+    }
+
+    .newsletter-section .newsletter-input {
+        margin: 0 auto;
+    }
+}
+
+/* Centre newsletter and footer on tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .newsletter-section {
+        text-align: center;
+    }
+
+    .newsletter-section .d-flex {
+        justify-content: center;
+        align-items: center;
+    }
+
+    .site-footer {
+        text-align: center;
+    }
+
+    .site-footer .footer-social-links {
+        text-align: center;
+    }
+}
+
+/* Global footer */
+.site-footer {
+    background-color: #000;
+    color: #fff;
+}
+
+.site-footer h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.site-footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.site-footer .footer-link {
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-footer .footer-link:hover {
+    text-decoration: underline;
+}
+
+.footer-social-links {
+    font-size: 1.2rem;
+}
+
+.footer-divider {
+    border-top: 1px solid #808080;
+    margin: 2rem auto 1rem;
+    width: 100%;
+}
+
+.footer-small {
+    font-size: 0.7rem;
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .site-footer .row > div {
+        margin-left: 6.5rem;
+        margin-right: 6.5rem;
+    }
+}
