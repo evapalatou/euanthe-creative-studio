@@ -489,6 +489,22 @@ input[name='q']::placeholder {
     }
 }
 
+/* Mobile spacing for internal pages */
+@media (max-width: 575px) 
+{
+    #page-content:not(.home-page-content) {
+        padding-top: 180px;
+    }
+}
+
+/* Tablet spacing for internal pages */
+@media (min-width: 576px) and (max-width: 991px) 
+{
+    #page-content:not(.home-page-content) {
+        padding-top: 140px;
+    }
+}
+
 /* Product form */
 .btn-file {
     position: relative;
@@ -646,8 +662,8 @@ input[name='q']::placeholder {
 
 @media (min-width: 992px) {
     .site-footer .row > div {
-        margin-left: 6.5rem;
-        margin-right: 6.5rem;
+        margin-left: 5.5rem;
+        margin-right: 5.5rem;
     }
 }
 

@@ -204,11 +204,15 @@
     </div>
   {% endif %}
 
-  {% block page_header %}
-  {% endblock %}
+  <div id="page-content" class="{% if request.resolver_match.url_name == 'home' %}home-page-content{% endif %}">
 
-  {% block content %}
-  {% endblock %}
+    {% block page_header %}
+    {% endblock %}
+
+    {% block content %}
+    {% endblock %}
+
+  </div>
 
     <!-- Newsletter -->
   <section class="newsletter-section py-5">
