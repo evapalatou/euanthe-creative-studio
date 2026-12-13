@@ -111,11 +111,7 @@ def manage_enquiries(request):
         ],
     }
 
-    return render(
-        request,
-        'services/manage_enquiries.html',
-        context
-    )
+    return render(request, 'services/manage_enquiries.html', context)
 
 
 @login_required
@@ -300,24 +296,36 @@ def manage_enquiry_detail(request, enquiry_id):
                     enquiry_id=enquiry.id
                 )
 
-        messages.error(
-            request,
-            'Please correct the errors in the form.'
-        )
+        for field, errors in form.errors.items():
+            field_label = (
+                form.fields[field].label
+                if field != '__all__'
+                else 'Form'
+            )
+
+            for error in errors:
+                messages.error(
+                    request,
+                    f'{field_label}: {error}'
+                )
 
     else:
         form = EnquiryManagementForm(instance=enquiry)
-
-        context = {
-            'enquiry': enquiry,
-            'form': form,
-        }
-
-        return render(
+        messages.info(
             request,
-            'services/manage_enquiry_detail.html',
-            context
+            f'You are editing {enquiry.service.name}'
         )
+
+    context = {
+        'enquiry': enquiry,
+        'form': form,
+    }
+
+    return render(
+        request,
+        'services/manage_enquiry_detail.html',
+        context
+    )
 
 
 def service_detail(request, service_id):
@@ -437,10 +445,15 @@ def add_service(request):
                 reverse('service_detail', args=[service.id])
             )
 
-        messages.error(
-            request,
-            'Failed to add service. Please ensure the form is valid.'
-        )
+        for field, errors in form.errors.items():
+            field_label = (
+                form.fields[field].label
+                if field != '__all__'
+                else 'Form'
+            )
+
+            for error in errors:
+                messages.error(request, f'{field_label}: {error}')
 
     else:
         form = ServiceForm()
@@ -474,10 +487,15 @@ def edit_service(request, service_id):
             messages.success(request, 'Successfully updated service!')
             return redirect(reverse('services'))
 
-        messages.error(
-            request,
-            'Failed to update service. Please ensure the form is valid.'
-        )
+        for field, errors in form.errors.items():
+            field_label = (
+                form.fields[field].label
+                if field != '__all__'
+                else 'Form'
+            )
+
+            for error in errors:
+                messages.error(request, f'{field_label}: {error}')
 
     else:
         form = ServiceForm(instance=service)

@@ -147,10 +147,15 @@ def add_product(request):
             return redirect(reverse('product_detail', args=[product.id]))
 
         else:
-            messages.error(
-                request,
-                'Failed to add product. Please ensure the form is valid.'
-            )
+            for field, errors in form.errors.items():
+                field_label = (
+                    form.fields[field].label
+                    if field != '__all__'
+                    else 'Form'
+                )
+
+                for error in errors:
+                    messages.error(request, f'{field_label}: {error}')    
 
     else:
         form = ProductForm()
@@ -186,10 +191,15 @@ def edit_product(request, product_id):
             return redirect(reverse('product_detail', args=[product.id]))
 
         else:
-            messages.error(
-                request,
-                'Failed to update product. Please ensure the form is valid.'
-            )
+                    for field, errors in form.errors.items():
+                        field_label = (
+                            form.fields[field].label
+                            if field != '__all__'
+                            else 'Form'
+                        )
+        
+                        for error in errors:
+                            messages.error(request, f'{field_label}: {error}')
 
     else:
         form = ProductForm(instance=product)

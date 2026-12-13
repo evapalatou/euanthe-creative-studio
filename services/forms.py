@@ -1,4 +1,5 @@
 from django import forms
+from django.core.validators import FileExtensionValidator
 
 from products.widgets import CustomClearableFileInput
 from .models import Service, Enquiry
@@ -9,24 +10,48 @@ class ServiceForm(forms.ModelForm):
     image = forms.ImageField(
         label='Service Image',
         required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['jpg', 'jpeg', 'png']
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG.',
         widget=CustomClearableFileInput
     )
 
     example_image_1 = forms.ImageField(
         label='Portfolio Example 1',
         required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['jpg', 'jpeg', 'png']
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG.',
         widget=CustomClearableFileInput
     )
 
     example_image_2 = forms.ImageField(
         label='Portfolio Example 2',
         required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['jpg', 'jpeg', 'png']
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG.',
         widget=CustomClearableFileInput
     )
 
     example_image_3 = forms.ImageField(
         label='Portfolio Example 3',
         required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['jpg', 'jpeg', 'png']
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG.',
         widget=CustomClearableFileInput
     )
 
@@ -71,6 +96,20 @@ class EnquiryManagementForm(forms.ModelForm):
         ('Delivered', 'Delivered'),
     ]
 
+    completed_file = forms.FileField(
+        label='Completed deliverable',
+        required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=[
+                    'jpg', 'jpeg', 'png', 'mp4', 'mov', 'zip'
+                ]
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG, MP4, MOV, ZIP.',
+        widget=forms.FileInput()
+    )
+
     status = forms.ChoiceField(
         choices=STATUS_CHOICES,
         label='Enquiry status'
@@ -89,12 +128,10 @@ class EnquiryManagementForm(forms.ModelForm):
                 'rows': 4,
                 'placeholder': 'Add a project progress update...',
             }),
-            'completed_file': forms.FileInput(),
         }
 
         labels = {
             'progress_note': 'Project progress',
-            'completed_file': 'Completed deliverable',
         }
 
     def __init__(self, *args, **kwargs):

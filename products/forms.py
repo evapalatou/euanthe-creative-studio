@@ -1,4 +1,5 @@
 from django import forms
+from django.core.validators import FileExtensionValidator
 
 from .widgets import CustomClearableFileInput
 from .models import Product, Category
@@ -13,7 +14,25 @@ class ProductForm(forms.ModelForm):
     image = forms.ImageField(
         label='Preview Image',
         required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['jpg', 'jpeg', 'png']
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG.',
         widget=CustomClearableFileInput
+    )
+
+    file = forms.FileField(
+        label='Original File',
+        required=False,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['jpg', 'jpeg', 'png', 'mp4', 'mov']
+            )
+        ],
+        help_text='Accepted formats: JPG, JPEG, PNG, MP4, MOV.',
+        widget=PrivateFileInput()
     )
 
     class Meta:
@@ -29,8 +48,6 @@ class ProductForm(forms.ModelForm):
         ]
 
         self.fields['category'].choices = friendly_names
-        self.fields['file'].label = 'Original File'
-        self.fields['file'].widget = PrivateFileInput()
 
         for field_name, field in self.fields.items():
             field.widget.attrs['class'] = 'border-black rounded-0'
