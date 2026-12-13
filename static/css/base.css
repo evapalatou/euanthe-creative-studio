@@ -3,7 +3,7 @@ html {
 }
 
 body {
-    height: calc(100vh - 164px);
+    height: calc(100vh);
     color: #555;
     font-family: 'Roboto', sans-serif;
 }
@@ -393,10 +393,6 @@ input[name='q']::placeholder {
     .header-container {
         padding-top: 164px;
     }
-
-    .home-hero {
-        margin-top: 164px;
-    }
 }
 
 /* Mobile and tablet navbar */
@@ -489,18 +485,16 @@ input[name='q']::placeholder {
     }
 }
 
-/* Mobile spacing for internal pages */
-@media (max-width: 575px) 
-{
-    #page-content:not(.home-page-content) {
+/* Mobile spacing for internal page titles */
+@media (max-width: 575px) {
+    .header-container {
         padding-top: 180px;
     }
 }
 
-/* Tablet spacing for internal pages */
-@media (min-width: 576px) and (max-width: 991px) 
-{
-    #page-content:not(.home-page-content) {
+/* Tablet spacing for internal page titles */
+@media (min-width: 576px) and (max-width: 991px) {
+    .header-container {
         padding-top: 140px;
     }
 }
