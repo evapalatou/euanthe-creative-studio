@@ -549,3 +549,31 @@ input[name='q']::placeholder {
 #testimonialCarousel .carousel-indicators li {
     background-color: #000;
 }
+
+/* Homepage newsletter section */
+.newsletter-section {
+    background-color: #753D88;
+    color: #fff;
+}
+
+.newsletter-section h2 {
+    font-size: 1.5rem;
+}
+
+.newsletter-section p {
+    color: #fff;
+}
+
+.newsletter-section .newsletter-input,
+.newsletter-section .newsletter-button {
+    width: 220px;
+    height: 46px;
+}
+
+.newsletter-section .newsletter-input {
+    border: 1px solid #bbb;
+}
+
+.newsletter-section .newsletter-button {
+    min-width: 0;
+}

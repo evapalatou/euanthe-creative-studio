@@ -188,6 +188,46 @@
   {% block content %}
   {% endblock %}
 
+    <!-- Newsletter -->
+  <section class="newsletter-section py-5">
+      <div class="container-fluid px-4 px-lg-5">
+          <div class="row align-items-center">
+
+              <div class="col-12 col-lg-5 mb-3 mb-lg-0">
+                  <h2 class="mb-2">Join our Newsletter</h2>
+                  <p class="mb-0">
+                      Get updates on new artwork and releases.
+                  </p>
+              </div>
+
+              <div class="col-12 col-lg-7">
+                  <div class="d-flex flex-column flex-md-row justify-content-lg-end align-items-md-center">
+
+                      <div class="mb-3 mb-md-0 mr-md-2">
+                          <input
+                              type="email"
+                              class="form-control rounded-0 newsletter-input"
+                              placeholder="Email address"
+                              aria-label="Email address"
+                              required
+                          >
+                      </div>
+
+                      <div>
+                          <button
+                              type="button"
+                              class="btn btn-black rounded-0 newsletter-button text-uppercase">
+                              Subscribe
+                          </button>
+                      </div>
+
+                  </div>
+              </div>
+
+          </div>
+      </div>
+  </section>
+
   {% block postloadjs %}
     <script type="text/javascript">
       $('.toast').toast('show');
