@@ -27,3 +27,9 @@ def faq(request):
     """Display frequently asked questions."""
 
     return render(request, 'home/faq.html')
+
+
+def privacy_policy(request):
+    """Display the Privacy Policy."""
+
+    return render(request, 'home/privacy_policy.html')
