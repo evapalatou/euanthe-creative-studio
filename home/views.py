@@ -15,3 +15,9 @@ def index(request):
         'home/index.html',
         {'testimonials': testimonials}
     )
+
+
+def about(request):
+    """Display the About EUANTHE page."""
+
+    return render(request, 'home/about.html')
