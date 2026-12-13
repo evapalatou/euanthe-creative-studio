@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_header %}
+<div class="container header-container">
+    <div class="row">
+        <div class="col"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="overlay"></div>
+
+<div class="container mb-5">
+    <div class="row">
+        <div class="col text-center mt-4">
+            <h2 class="logo-font">Frequently Asked Questions</h2>
+            <hr class="w-50 mb-4">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-md-10 offset-md-1">
+
+            <!-- Orders -->
+            <h4 class="mt-4 mb-3">Orders</h4>
+
+            <div class="faq-category" id="faqOrders">
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#ordersOne"
+                            aria-expanded="false"
+                            aria-controls="ordersOne">
+                        <span>How do I place an order?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="ordersOne" class="collapse" data-parent="#faqOrders">
+                        <div class="faq-answer text-muted">
+                            Browse our digital artwork, choose the items you wish to purchase and add them to your bag. Proceed to checkout to complete your payment securely.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#ordersTwo"
+                            aria-expanded="false"
+                            aria-controls="ordersTwo">
+                        <span>Can I buy without an account?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="ordersTwo" class="collapse" data-parent="#faqOrders">
+                        <div class="faq-answer text-muted">
+                            Yes, you can browse our artwork without registering for an account. However, you need an account to complete your purchase and access your orders and downloads.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Downloads -->
+            <h4 class="mt-5 mb-3">Downloads</h4>
+
+            <div class="faq-category" id="faqDownloads">
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#downloadsOne"
+                            aria-expanded="false"
+                            aria-controls="downloadsOne">
+                        <span>When can I download my files?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="downloadsOne" class="collapse" data-parent="#faqDownloads">
+                        <div class="faq-answer text-muted">
+                            Your digital files become available once your payment has been successfully confirmed. You can access them through the My Downloads section of your account.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#downloadsTwo"
+                            aria-expanded="false"
+                            aria-controls="downloadsTwo">
+                        <span>Where can I find them again?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="downloadsTwo" class="collapse" data-parent="#faqDownloads">
+                        <div class="faq-answer text-muted">
+                            Log in to your account and visit My Downloads to access your purchased files. Your downloads remain available there whenever you need them.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Services -->
+            <h4 class="mt-5 mb-3">Services</h4>
+
+            <div class="faq-category" id="faqServices">
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#servicesOne"
+                            aria-expanded="false"
+                            aria-controls="servicesOne">
+                        <span>How does a service enquiry work?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="servicesOne" class="collapse" data-parent="#faqServices">
+                        <div class="faq-answer text-muted">
+                            Choose a service from our Services page and submit an enquiry describing your project requirements. We will review your request and contact you to discuss the details.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#servicesTwo"
+                            aria-expanded="false"
+                            aria-controls="servicesTwo">
+                        <span>When do I pay for a service?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="servicesTwo" class="collapse" data-parent="#faqServices">
+                        <div class="faq-answer text-muted">
+                            Payment is arranged after we have reviewed your enquiry and agreed on the project details. We will confirm the agreed price and payment arrangements before starting the work.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Payments -->
+            <h4 class="mt-5 mb-3">Payments</h4>
+
+            <div class="faq-category" id="faqPayments">
+
+                <div class="faq-item border-bottom">
+                    <button class="faq-question"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#paymentsOne"
+                            aria-expanded="false"
+                            aria-controls="paymentsOne">
+                        <span>Which payment methods do you accept?</span>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div id="paymentsOne" class="collapse" data-parent="#faqPayments">
+                        <div class="faq-answer text-muted">
+                            We accept debit and credit card payments through Stripe. Your payment is processed securely during checkout.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<style>
+    .faq-question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 18px 0;
+        border: 0;
+        background: transparent;
+        color: #343a40;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .faq-question:focus {
+        outline: none;
+    }
+
+    .faq-arrow {
+        margin-left: 15px;
+        font-size: 13px;
+        transition: transform 0.2s ease;
+    }
+
+    .faq-question[aria-expanded="true"] .faq-arrow {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        padding: 0 0 18px;
+        line-height: 1.7;
+    }
+</style>
+{% endblock %}

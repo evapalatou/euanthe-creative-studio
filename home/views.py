@@ -21,3 +21,9 @@ def about(request):
     """Display the About EUANTHE page."""
 
     return render(request, 'home/about.html')
+
+
+def faq(request):
+    """Display frequently asked questions."""
+
+    return render(request, 'home/faq.html')
