@@ -523,3 +523,29 @@ input[name='q']::placeholder {
     border-color: #dc3545;
     border-radius: 0;
 }
+
+/* Homepage testimonial carousel controls */
+#testimonialCarousel {
+    padding-bottom: 45px;
+}
+
+#testimonialCarousel .carousel-control-prev,
+#testimonialCarousel .carousel-control-next {
+    width: 8%;
+}
+
+#testimonialCarousel .carousel-control-prev-icon,
+#testimonialCarousel .carousel-control-next-icon {
+    background-color: #000;
+    border-radius: 50%;
+    background-size: 60%;
+}
+
+#testimonialCarousel .carousel-indicators {
+    bottom: 0;
+    margin-bottom: 0;
+}
+
+#testimonialCarousel .carousel-indicators li {
+    background-color: #000;
+}
