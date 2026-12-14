@@ -25,155 +25,163 @@
             </div>
         </div>
 
-        {% if downloads %}
-
-            <!-- Mobile Layout -->
-            <div class="d-block d-md-none">
-                {% for product in downloads %}
-                    <div class="row text-center py-4">
-                        <div class="col-12 mb-3">
-                            {% include "profiles/includes/download-image.html" %}
-                        </div>
-
-                        <div class="col-12 mb-3">
-                            {% include "profiles/includes/download-info.html" %}
-                        </div>
-
-                        <div class="col-12 mb-3">
-                            {% include "profiles/includes/download-rating.html" %}
-                        </div>
-
-                        <div class="col-12">
-                            {% include "profiles/includes/download-button.html" %}
-                        </div>
+        <!-- Mobile Layout -->
+        <div class="d-block d-md-none">
+            {% for product in downloads %}
+                <div class="row text-center py-4">
+                    <div class="col-12 mb-3">
+                        {% include "profiles/includes/download-image.html" %}
                     </div>
 
-                    {% if not forloop.last %}
-                        <div class="row">
-                            <div class="col">
-                                <hr>
-                            </div>
+                    <div class="col-12 mb-3">
+                        {% include "profiles/includes/download-info.html" %}
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        {% include "profiles/includes/download-rating.html" %}
+                    </div>
+
+                    <div class="col-12">
+                        {% include "profiles/includes/download-button.html" %}
+                    </div>
+                </div>
+
+                {% if not forloop.last %}
+                    <div class="row">
+                        <div class="col">
+                            <hr>
                         </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div class="text-center">
+                    <p>You don't have any purchased downloads yet.</p>
+                    <a href="{% url 'products' %}" class="btn btn-outline-black rounded-0 btn-lg">
+                        <span class="icon">
+                            <i class="fas fa-chevron-left"></i>
+                        </span>
+                        <span class="text-uppercase">Keep Shopping</span>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
 
-            <!-- Tablet and Desktop Layout -->
-            <div class="table-responsive d-none d-md-block">
-                <table class="table table-borderless">
-                    <thead>
+        <!-- Tablet and Desktop Layout -->
+        <div class="table-responsive d-none d-md-block">
+            <table class="table table-borderless">
+                <thead>
+                    <tr>
+                        <th scope="col">Preview</th>
+                        <th scope="col">File Name</th>
+                        <th scope="col">Date Purchased</th>
+                        <th scope="col">Rating</th>
+                        <th scope="col">Download</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in downloads %}
                         <tr>
-                            <th scope="col">Preview</th>
-                            <th scope="col">File Name</th>
-                            <th scope="col">Date Purchased</th>
-                            <th scope="col">Rating</th>
-                            <th scope="col">Download</th>
-                        </tr>
-                    </thead>
+                            <td class="py-3">
+                                {% if product.image %}
+                                    <img
+                                        src="{{ product.image.url }}"
+                                        alt="{{ product.name }}"
+                                        class="download-thumbnail"
+                                    >
+                                {% endif %}
+                            </td>
 
-                    <tbody>
-                        {% for product in downloads %}
-                            <tr>
-                                <td class="py-3">
-                                    {% if product.image %}
-                                        <img
-                                            src="{{ product.image.url }}"
-                                            alt="{{ product.name }}"
-                                            class="download-thumbnail"
-                                        >
-                                    {% endif %}
-                                </td>
+                            <td class="py-3">
+                                <strong>{{ product.name }}</strong>
+                                {% if product.category %}
+                                    <small class="d-block text-muted mt-1">
+                                        {{ product.category.friendly_name }}
+                                    </small>
+                                {% endif %}
+                            </td>
 
-                                <td class="py-3">
-                                    <strong>{{ product.name }}</strong>
-                                    {% if product.category %}
-                                        <small class="d-block text-muted mt-1">
-                                            {{ product.category.friendly_name }}
-                                        </small>
-                                    {% endif %}
-                                </td>
+                            <td class="py-3">
+                                {{ product.user_purchases.0.order.date|date:"d M Y, H:i" }}
+                            </td>
 
-                                <td class="py-3">
-                                    {{ product.user_purchases.0.order.date|date:"d M Y, H:i" }}
-                                </td>
+                            <td class="py-3">
+                                {% if product.rating_count %}
+                                    <p class="overall-rating mb-2">
+                                        <span class="rating-stars">★★★★★</span>
+                                        {{ product.average_rating|floatformat:1 }}/5
+                                        ({{ product.rating_count }})
+                                    </p>
+                                {% else %}
+                                    <p class="overall-rating mb-2">
+                                        Add Rating
+                                    </p>
+                                {% endif %}
 
-                                <td class="py-3">
-                                    {% if product.rating_count %}
-                                        <p class="overall-rating mb-2">
-                                            <span class="rating-stars">★★★★★</span>
-                                            {{ product.average_rating|floatformat:1 }}/5
-                                            ({{ product.rating_count }})
+                                {% with user_rating=product.user_ratings.0 %}
+                                    {% if user_rating %}
+                                        <p class="rating-thank-you small mb-0">
+                                            You rated this product
+                                            <strong>{{ user_rating.rating }}/5</strong>
                                         </p>
                                     {% else %}
-                                        <p class="overall-rating mb-2">
-                                            Add Rating
-                                        </p>
-                                    {% endif %}
+                                        <form
+                                            method="POST"
+                                            action="{% url 'add_rating' product.id %}"
+                                            class="rating-form"
+                                        >
+                                            {% csrf_token %}
 
-                                    {% with user_rating=product.user_ratings.0 %}
-                                        {% if user_rating %}
-                                            <p class="rating-thank-you small mb-0">
-                                                You rated this product
-                                                <strong>{{ user_rating.rating }}/5</strong>
-                                            </p>
-                                        {% else %}
-                                            <form
-                                                method="POST"
-                                                action="{% url 'add_rating' product.id %}"
-                                                class="rating-form"
+                                            <div class="rating-options">
+                                                {% for value in "12345" %}
+                                                    <label class="rating-option">
+                                                        <input
+                                                            type="radio"
+                                                            name="rating"
+                                                            value="{{ value }}"
+                                                            required
+                                                        >
+                                                        <span>{{ value }} ★</span>
+                                                    </label>
+                                                {% endfor %}
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-rating rounded-0 text-uppercase"
                                             >
-                                                {% csrf_token %}
+                                                Submit
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                {% endwith %}
+                            </td>
 
-                                                <div class="rating-options">
-                                                    {% for value in "12345" %}
-                                                        <label class="rating-option">
-                                                            <input
-                                                                type="radio"
-                                                                name="rating"
-                                                                value="{{ value }}"
-                                                                required
-                                                            >
-                                                            <span>{{ value }} ★</span>
-                                                        </label>
-                                                    {% endfor %}
-                                                </div>
-
-                                                <button
-                                                    type="submit"
-                                                    class="btn btn-rating rounded-0 text-uppercase"
-                                                >
-                                                    Submit
-                                                </button>
-                                            </form>
-                                        {% endif %}
-                                    {% endwith %}
-                                </td>
-
-                                <td class="py-3">
-                                    <a
-                                        href="{% url 'download_product' product.id %}"
-                                        class="btn btn-black rounded-0 text-uppercase"
-                                    >
-                                        <i class="fas fa-download mr-2"></i>
-                                        Download
-                                    </a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-
-        {% else %}
-        <div class="text-center">
-            <p>You don't have any purchased downloads yet.</p>
-            <a href="{% url 'products' %}" class="btn btn-outline-black rounded-0 btn-lg">
-                <span class="icon">
-                    <i class="fas fa-chevron-left"></i>
-                </span>
-                <span class="text-uppercase">Keep Shopping</span>
-            </a>
+                            <td class="py-3">
+                                <a
+                                    href="{% url 'download_product' product.id %}"
+                                    class="btn btn-black rounded-0 text-uppercase"
+                                >
+                                    <i class="fas fa-download mr-2"></i>
+                                    Download
+                                </a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                <p>You don't have any purchased downloads yet.</p>
+                                <a href="{% url 'products' %}" class="btn btn-outline-black rounded-0 btn-lg">
+                                    <span class="icon">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </span>
+                                    <span class="text-uppercase">Keep Shopping</span>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-        {% endif %}
     </div>
 {% endblock %}
