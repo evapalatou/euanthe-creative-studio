@@ -19,16 +19,18 @@ def add_to_bag(request, item_id):
     redirect_url = request.POST.get('redirect_url')
     bag = request.session.get('bag', {})
 
-    # Add one purchase of the product, without increasing duplicates
-    bag[str(item_id)] = 1
+    if str(item_id) in bag:
+        messages.info(request, f'{product.name} is already in your bag.')
+    else:
+        bag[str(item_id)] = 1
 
-    request.session['bag'] = bag
+        request.session['bag'] = bag
 
-    # Clear any previously applied promotional code
-    request.session.pop('promo_code', None)
-    request.session.pop('discount_amount', None)
+        # Clear any previously applied promotional code
+        request.session.pop('promo_code', None)
+        request.session.pop('discount_amount', None)
 
-    messages.success(request, f'Added {product.name} to your bag')
+        messages.success(request, f'Added {product.name} to your bag')
 
     return redirect(redirect_url)
 
