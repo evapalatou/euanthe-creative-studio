@@ -71,8 +71,11 @@
                     {% empty %}
                         <div class="text-center">
                             <p>You haven't placed any orders yet.</p>
-                            <a href="{% url 'products' %}" class="btn btn-black rounded-0">
-                                Keep Shopping
+                            <a href="{% url 'products' %}" class="btn btn-outline-black rounded-0 btn-lg">
+                                <span class="icon">
+                                    <i class="fas fa-chevron-left"></i>
+                                </span>
+                                <span class="text-uppercase">Keep Shopping</span>
                             </a>
                         </div>
                     {% endfor %}
@@ -114,8 +117,11 @@
                                 <tr>
                                     <td colspan="4">
                                         <p>You haven't placed any orders yet.</p>
-                                        <a href="{% url 'products' %}" class="btn btn-black rounded-0">
-                                            Keep Shopping
+                                        <a href="{% url 'products' %}" class="btn btn-outline-black rounded-0 btn-lg">
+                                            <span class="icon">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </span>
+                                            <span class="text-uppercase">Keep Shopping</span>
                                         </a>
                                     </td>
                                 </tr>
