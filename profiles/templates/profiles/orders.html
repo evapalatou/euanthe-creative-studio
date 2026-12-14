@@ -69,9 +69,12 @@
                             <hr>
                         {% endif %}
                     {% empty %}
-                        <p class="text-center">
-                            You haven't placed any orders yet.
-                        </p>
+                        <div class="text-center">
+                            <p>You haven't placed any orders yet.</p>
+                            <a href="{% url 'products' %}" class="btn btn-black rounded-0">
+                                Keep Shopping
+                            </a>
+                        </div>
                     {% endfor %}
                 </div>
 
@@ -110,7 +113,10 @@
                             {% empty %}
                                 <tr>
                                     <td colspan="4">
-                                        You haven't placed any orders yet.
+                                        <p>You haven't placed any orders yet.</p>
+                                        <a href="{% url 'products' %}" class="btn btn-black rounded-0">
+                                            Keep Shopping
+                                        </a>
                                     </td>
                                 </tr>
                             {% endfor %}
