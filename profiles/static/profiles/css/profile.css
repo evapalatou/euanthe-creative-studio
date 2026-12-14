@@ -27,7 +27,6 @@
 }
 
 .download-thumbnail {
-    width: 90px;
     height: 90px;
     object-fit: contain;
 }
@@ -109,7 +108,9 @@
     }
 
     .download-thumbnail {
-        width: 65px;
-        height: 65px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
     }
 }

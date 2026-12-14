@@ -1,0 +1,49 @@
+{% if product.rating_count %}
+    <p class="overall-rating mb-2">
+        <span class="rating-stars">★★★★★</span>
+        {{ product.average_rating|floatformat:1 }}/5
+        ({{ product.rating_count }})
+    </p>
+{% else %}
+    <p class="overall-rating mb-2">
+        Add Rating
+    </p>
+{% endif %}
+
+{% with user_rating=product.user_ratings.0 %}
+    {% if user_rating %}
+        <p class="rating-thank-you small mb-0">
+            You rated this product
+            <strong>{{ user_rating.rating }}/5</strong>
+        </p>
+    {% else %}
+        <form
+            method="POST"
+            action="{% url 'add_rating' product.id %}"
+            class="rating-form"
+        >
+            {% csrf_token %}
+
+            <div class="rating-options justify-content-center">
+                {% for value in "12345" %}
+                    <label class="rating-option">
+                        <input
+                            type="radio"
+                            name="rating"
+                            value="{{ value }}"
+                            required
+                        >
+                        <span>{{ value }} ★</span>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-rating rounded-0 text-uppercase"
+            >
+                Submit
+            </button>
+        </form>
+    {% endif %}
+{% endwith %}

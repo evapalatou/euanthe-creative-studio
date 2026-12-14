@@ -1,0 +1,14 @@
+<h5 class="mb-1">
+    <strong>{{ product.name }}</strong>
+</h5>
+
+{% if product.category %}
+    <small class="d-block text-muted mb-3">
+        {{ product.category.friendly_name }}
+    </small>
+{% endif %}
+
+<p class="mb-3">
+    <strong>Date Purchased:</strong><br>
+    {{ product.user_purchases.0.order.date|date:"d M Y, H:i" }}
+</p>

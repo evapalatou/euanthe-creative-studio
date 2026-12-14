@@ -26,7 +26,40 @@
         </div>
 
         {% if downloads %}
-            <div class="table-responsive">
+
+            <!-- Mobile Layout -->
+            <div class="d-block d-md-none">
+                {% for product in downloads %}
+                    <div class="row text-center py-4">
+                        <div class="col-12 mb-3">
+                            {% include "profiles/includes/download-image.html" %}
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            {% include "profiles/includes/download-info.html" %}
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            {% include "profiles/includes/download-rating.html" %}
+                        </div>
+
+                        <div class="col-12">
+                            {% include "profiles/includes/download-button.html" %}
+                        </div>
+                    </div>
+
+                    {% if not forloop.last %}
+                        <div class="row">
+                            <div class="col">
+                                <hr>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- Tablet and Desktop Layout -->
+            <div class="table-responsive d-none d-md-block">
                 <table class="table table-borderless">
                     <thead>
                         <tr>
@@ -130,6 +163,7 @@
                     </tbody>
                 </table>
             </div>
+
         {% else %}
             <p>You don't have any purchased downloads yet.</p>
         {% endif %}
