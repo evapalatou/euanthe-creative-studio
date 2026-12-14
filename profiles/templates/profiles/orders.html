@@ -26,7 +26,57 @@
 
         <div class="row">
             <div class="col-12">
-                <div class="order-history table-responsive">
+
+                <!-- Mobile orders -->
+                <div class="d-block d-md-none">
+                    {% for order in orders %}
+                        <div class="text-center py-3">
+
+                            <p class="mb-1">
+                                <strong>Order Number</strong>
+                            </p>
+                            <p>
+                                <a href="{% url 'order_history' order.order_number %}"
+                                    title="{{ order.order_number }}">
+                                    {{ order.order_number }}
+                                </a>
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Date</strong>
+                            </p>
+                            <p>{{ order.date|date:"d M Y" }}</p>
+
+                            <p class="mb-1">
+                                <strong>Items</strong>
+                            </p>
+                            <ul class="list-unstyled">
+                                {% for item in order.lineitems.all %}
+                                    <li class="small">
+                                        {{ item.product.name }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+
+                            <p class="mb-1">
+                                <strong>Order Total</strong>
+                            </p>
+                            <p>€{{ order.total|floatformat:2 }}</p>
+
+                        </div>
+
+                        {% if not forloop.last %}
+                            <hr>
+                        {% endif %}
+                    {% empty %}
+                        <p class="text-center">
+                            You haven't placed any orders yet.
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <!-- Desktop and tablet orders -->
+                <div class="order-history table-responsive d-none d-md-block">
                     <table class="table table-sm table-borderless">
                         <thead>
                             <tr>
@@ -67,6 +117,7 @@
                         </tbody>
                     </table>
                 </div>
+
             </div>
         </div>
     </div>
