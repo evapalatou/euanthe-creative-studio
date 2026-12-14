@@ -45,7 +45,7 @@
                             <p class="mb-1">
                                 <strong>Date</strong>
                             </p>
-                            <p>{{ order.date|date:"d M Y" }}</p>
+                            <p>{{ order.date|date:"d M Y, H:i" }}</p>
 
                             <p class="mb-1">
                                 <strong>Items</strong>
@@ -95,7 +95,7 @@
                                             {{ order.order_number }}
                                         </a>
                                     </td>
-                                    <td>{{ order.date|date:"d M Y" }}</td>
+                                    <td>{{ order.date|date:"d M Y, H:i" }}</td>
                                     <td>
                                         <ul class="list-unstyled">
                                             {% for item in order.lineitems.all %}
