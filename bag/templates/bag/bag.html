@@ -24,52 +24,112 @@
         <div class="row">
             <div class="col">
                 {% if bag_items %}
-                    <div class="table-responsive rounded">
-                        <table class="table table-sm table-borderless">
+
+                    <!-- Mobile shopping bag -->
+                    <div class="d-block d-md-none">
+                        {% for item in bag_items %}
+                            <div class="text-center py-3">
+                                <div class="mb-2">
+                                    {% include "bag/product-image.html" %}
+                                </div>
+
+                                <div class="d-flex justify-content-center mb-3">
+                                    <a class="remove-item text-danger text-center"
+                                        id="remove_{{ item.item_id }}">
+                                        <small>Remove</small>
+                                    </a>
+                                </div>
+
+                                <div class="mb-2">
+                                    <p class="my-0">
+                                        <strong>{{ item.product.name }}</strong>
+                                    </p>
+                                    <p class="my-0">
+                                        File Format:
+                                        {% if item.product.file %}
+                                            {{ item.product.file.name|slice:"-4:"|upper|cut:"." }}
+                                        {% else %}
+                                            N/A
+                                        {% endif %}
+                                    </p>
+                                    <p class="my-0">
+                                        Price: €{{ item.product.price|floatformat:2 }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {% if not forloop.last %}
+                                <hr>
+                            {% endif %}
+                        {% endfor %}
+
+                        <hr>
+
+                        <div class="text-center">
+                            {% include "bag/bag-total.html" %}
+                        </div>
+
+                        <div class="mt-4 mb-4">
+                            {% include "bag/checkout-buttons.html" %}
+                        </div>
+
+                        <div class="text-center mb-3">
+                            <a href="#top" class="back-to-top">
+                                Back to Top
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Desktop and tablet shopping bag -->
+                    <div class="table-responsive rounded d-none d-md-block">
+                        <table class="table table-sm table-borderless text-left">
+                            <colgroup>
+                                <col style="width: 25%;">
+                                <col style="width: 25%;">
+                                <col style="width: 25%;">
+                                <col style="width: 25%;">
+                            </colgroup>
+
                             <thead class="text-black">
                                 <tr>
-                                    <th scope="col">Preview</th>
-                                    <th scope="col">Digital Product</th>
-                                    <th scope="col">Price</th>
-                                    <th scope="col">Subtotal</th>
+                                    <th scope="col" class="text-left">Preview</th>
+                                    <th scope="col" class="text-left">File Name</th>
+                                    <th scope="col" class="text-left">File Format</th>
+                                    <th scope="col" class="text-left">Price</th>
                                 </tr>
                             </thead>
 
                             <tbody>
                                 {% for item in bag_items %}
                                     <tr>
-                                        <td class="py-3">
+                                        <td class="py-3 text-left">
                                             <div class="d-flex flex-column align-items-start">
-                                                {% if item.product.image %}
-                                                    <img class="img-fluid rounded bag-image"
-                                                        src="{{ item.product.image.url }}"
-                                                        alt="{{ item.product.name }}">
-                                                {% else %}
-                                                    <img class="img-fluid rounded bag-image"
-                                                        src="{{ MEDIA_URL }}noimage.png"
-                                                        alt="{{ item.product.name }}">
-                                                {% endif %}
+                                                {% include "bag/product-image.html" %}
 
-                                                <a class="remove-item text-danger d-block text-left"
+                                                <a class="remove-item text-danger d-block mt-2"
                                                     id="remove_{{ item.item_id }}">
                                                     <small>Remove</small>
                                                 </a>
                                             </div>
                                         </td>
 
-                                        <td class="py-3">
+                                        <td class="py-3 text-left">
                                             <p class="my-0">
                                                 <strong>{{ item.product.name }}</strong>
                                             </p>
                                         </td>
 
-                                        <td class="py-3">
+                                        <td class="py-3 text-left">
                                             <p class="my-0">
-                                                €{{ item.product.price|floatformat:2 }}
+                                                {% if item.product.file %}
+                                                    {{ item.product.file.name|slice:"-4:"|upper|cut:"." }}
+                                                {% else %}
+                                                    N/A
+                                                {% endif %}
                                             </p>
                                         </td>
 
-                                        <td class="py-3">
+                                        <td class="py-3 text-left">
                                             <p class="my-0">
                                                 €{{ item.product.price|floatformat:2 }}
                                             </p>
@@ -81,9 +141,7 @@
                             <tfoot>
                                 <tr>
                                     <td colspan="4" class="pt-5 text-right">
-                                        <h4 class="mt-4">
-                                            <strong>Bag Total: €{{ total|floatformat:2 }}</strong>
-                                        </h4>
+                                        {% include "bag/bag-total.html" %}
                                     </td>
                                 </tr>
 
@@ -109,6 +167,7 @@
                             </tfoot>
                         </table>
                     </div>
+
                 {% else %}
                     <p class="lead mb-5">Your bag is empty.</p>
 

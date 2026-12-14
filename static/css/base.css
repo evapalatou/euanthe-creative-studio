@@ -152,7 +152,7 @@ body {
 
 .bag-image-cell {
     text-align: left !important;
-    vertical-align: middle;
+    vertical-align: left !important;
 }
 
 .remove-item {
@@ -788,3 +788,37 @@ input[name='q']::placeholder {
         overflow-x: auto;
     }
 }
+
+@media (max-width: 767px) {
+    .d-block.d-md-none .bag-image {
+        width: 100% !important;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 768px) {
+    .table-responsive tbody td:first-child {
+        text-align: left !important;
+    }
+
+    .table-responsive tbody td:first-child > div {
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+
+    .table-responsive .bag-image {
+        display: block !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+
+    .table-responsive .remove-item {
+        align-self: flex-start !important;
+        text-align: left !important;
+    }
+}
+
+
