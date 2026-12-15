@@ -226,6 +226,7 @@ Use clear navigation menus, search functionality, product categories, related pr
 
 # Marketing
 **- Who are your users?**
+
 Users are individuals interested in original digital artwork, illustrations and videos, as well as businesses and individuals looking for professional creative design services.
 
 **- Which online platforms would you find lots of your users?**
