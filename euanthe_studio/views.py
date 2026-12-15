@@ -1,5 +1,18 @@
+from django.conf import settings
+from django.http import HttpResponse
 from django.shortcuts import render
+
 
 def handler404(request, exception):
     """ Error Handler 404 - Page Not Found """
     return render(request, "errors/404.html", status=404)
+
+
+def robots_txt(request):
+    """ Serve the physical robots.txt file """
+    robots_file = settings.BASE_DIR / 'robots.txt'
+
+    with open(robots_file, 'r', encoding='utf-8') as file:
+        content = file.read()
+
+    return HttpResponse(content, content_type='text/plain')

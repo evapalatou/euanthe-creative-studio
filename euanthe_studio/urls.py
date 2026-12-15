@@ -1,6 +1,6 @@
 """EUANTHE Creative Studio URL Configuration"""
 
-from .views import handler404
+from .views import handler404, robots_txt
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
@@ -17,6 +17,7 @@ sitemaps = {
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
+    path('robots.txt', robots_txt, name='robots_txt'),
     path('accounts/', include('allauth.urls')),
     path('', include('home.urls')),
     path('media-library/', include('products.urls')),
