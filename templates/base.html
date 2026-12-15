@@ -220,44 +220,57 @@
 
 
     <!-- Newsletter -->
-  <section class="newsletter-section py-5">
-      <div class="container-fluid px-4 px-lg-5">
-          <div class="row align-items-center">
+    <section class="newsletter-section py-5">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center">
 
-              <div class="col-12 col-lg-5 mb-3 mb-lg-0">
-                  <h2 class="mb-2">Join our Newsletter</h2>
-                  <p class="mb-0">
-                      Get updates on new artwork and releases.
-                  </p>
-              </div>
+                <div class="col-12 col-lg-5 mb-3 mb-lg-0">
+                    <h2 class="mb-2">Join our Newsletter</h2>
+                    <p class="mb-0">
+                        Get updates on new artwork and releases.
+                    </p>
+                </div>
 
-              <div class="col-12 col-lg-7">
-                  <div class="d-flex flex-column flex-md-row justify-content-lg-end align-items-md-center">
+                <div class="col-12 col-lg-7">
+                    <form id="newsletter-form"
+                        action="https://herokuapp.us15.list-manage.com/subscribe/post?u=f55a7b1984586cf480633f762&amp;id=4bebe802f9&amp;f_id=00509de1f0"
+                        method="post"
+                        class="d-flex flex-column flex-md-row justify-content-lg-end align-items-md-center">
 
-                      <div class="mb-3 mb-md-0 mr-md-2">
-                          <input
-                              type="email"
-                              class="form-control rounded-0 newsletter-input"
-                              placeholder="Email address"
-                              aria-label="Email address"
-                              required
-                          >
-                      </div>
+                        <div class="mb-3 mb-md-0 mr-md-2">
+                            <input
+                                type="email"
+                                name="EMAIL"
+                                class="form-control rounded-0 newsletter-input"
+                                placeholder="Email address *"
+                                aria-label="Email address"
+                                required
+                            >
+                        </div>
 
-                      <div>
-                          <button
-                              type="button"
-                              class="btn btn-black rounded-0 newsletter-button text-uppercase">
-                              Subscribe
-                          </button>
-                      </div>
+                        <div>
+                            <button
+                                type="submit"
+                                name="subscribe"
+                                class="btn btn-black rounded-0 newsletter-button text-uppercase">
+                                Subscribe
+                            </button>
+                        </div>
 
-                  </div>
-              </div>
+                        <div aria-hidden="true" style="position: absolute; left: -5000px;">
+                            <input type="text"
+                                  name="b_f55a7b1984586cf480633f762_4bebe802f9"
+                                  tabindex="-1"
+                                  value="">
+                        </div>
 
-          </div>
-      </div>
-  </section>
+                    </form>
+                    <div id="newsletter-message" class="mt-2 text-right text-white" role="status" aria-live="polite"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
 
   <!-- Footer -->
   <footer class="site-footer py-5">
@@ -354,6 +367,47 @@
   {% block postloadjs %}
     <script type="text/javascript">
         $('.toast').toast('show');
+
+        // Handle Mailchimp newsletter subscriptions without leaving the website
+        $('#newsletter-form').on('submit', function (e) {
+            e.preventDefault();
+
+            const form = $(this);
+            const message = $('#newsletter-message');
+            const button = form.find('button[type="submit"]');
+
+            const mailchimpUrl = form.attr('action')
+                .replace('/post?', '/post-json?') + '&c=?';
+
+            button.prop('disabled', true);
+            message.removeClass('text-success text-danger text-white').text('Submitting...');
+
+            $.ajax({
+                url: mailchimpUrl,
+                data: form.serialize(),
+                dataType: 'jsonp'
+            })
+            .done(function (response) {
+                const responseMessage = $('<div>')
+                    .html(response.msg)
+                    .text()
+                    .replace(/<[^>]*>/g, '');
+
+                if (response.result === 'success') {
+                    message.addClass('text-white').text(responseMessage);
+                    form[0].reset();
+                } else {
+                    message.addClass('text-danger').text(responseMessage);
+                }
+            })
+            .fail(function () {
+                message.addClass('text-danger')
+                    .text('Something went wrong. Please try again later.');
+            })
+            .always(function () {
+                button.prop('disabled', false);
+            });
+        });
 
         // Toggle search and close other expandable elements
         $(document).on('click', '.search-toggle', function (e) {
