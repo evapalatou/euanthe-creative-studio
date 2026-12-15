@@ -194,3 +194,25 @@ Homepage
 Special thanks to:
 - my Code Institute mentor [Dick Vlaanderen](https://www.linkedin.com/in/dick-vlaanderen/) for his valuable feedback.
 - Code Institute online community for support and accommodations.
+
+# SEO
+- What do your users need?
+Users need original digital artwork, high-quality illustrations, detailed product information, easy digital downloads, professional creative design services and reliable customer support.
+
+- What information and features can you provide to meet those needs?
+Provide detailed product and service descriptions, artwork previews, pricing, customer testimonials, product ratings, secure checkout, a contact form and an FAQ section.
+
+- How can you make the information easy to understand?
+Use clear headings, concise descriptions, organised product categories, high-quality images and videos, and straightforward navigation.
+
+- How can you demonstrate expertise, authoritativeness, and trustworthiness in your content?
+Showcase original digital artwork, explain the creative services offered, display genuine customer testimonials and ratings, provide clear contact information and publish a Privacy Policy.
+
+- Would there be other pages within your own site you could link to from your chosen page?
+Yes, link to the Media Library, individual product pages, creative services, About, FAQ, Contact and Privacy Policy pages.
+
+- Are there opportunities to link back to external websites that already rank highly on Google?
+Yes, link to reputable design resources, web development references and recognised accessibility organisations where they provide useful information to visitors.
+
+- How can you help users discover other relevant parts of your web application?
+Use clear navigation menus, search functionality, product categories, related products, service links and homepage sections that guide visitors towards relevant content.
