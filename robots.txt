@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /accounts/
+Disallow: /bag/
+Disallow: /checkout/
+Disallow: /profile/
+
+Sitemap: https://euanthe-creative-studio-49781093fde9.herokuapp.com/sitemap.xml
