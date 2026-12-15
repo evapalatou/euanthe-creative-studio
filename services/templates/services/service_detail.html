@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block extra_meta %}
+    <meta name="description" content="{{ service.name }} at EUANTHE Creative Studio. Explore professional design services, including {{ service.name|lower }}, with tailored creative solutions for your project.">
+    <meta name="keywords" content="{{ service.name }}, design services, creative design studio, UI UX design, website design, web development, motion design, visual communication, user interface design, custom website design, where can I find a professional UI UX designer, how can I improve the design of my website, who offers custom motion graphics design">
+{% endblock %}
+
 {% block page_header %}
 
 <div class="container header-container">
