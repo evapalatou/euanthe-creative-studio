@@ -197,24 +197,31 @@ Special thanks to:
 
 # SEO
 **- What do your users need?**
+
 Users need original digital artwork, high-quality illustrations, detailed product information, easy digital downloads, professional creative design services and reliable customer support.
 
 **- What information and features can you provide to meet those needs?**
+
 Provide detailed product and service descriptions, artwork previews, pricing, customer testimonials, product ratings, secure checkout, a contact form and an FAQ section.
 
 **- How can you make the information easy to understand?**
+
 Use clear headings, concise descriptions, organised product categories, high-quality images and videos, and straightforward navigation.
 
 **- How can you demonstrate expertise, authoritativeness, and trustworthiness in your content?**
+
 Showcase original digital artwork, explain the creative services offered, display genuine customer testimonials and ratings, provide clear contact information and publish a Privacy Policy.
 
 **- Would there be other pages within your own site you could link to from your chosen page?**
+
 Yes, link to the Media Library, individual product pages, creative services, About, FAQ, Contact and Privacy Policy pages.
 
 **- Are there opportunities to link back to external websites that already rank highly on Google?**
+
 Yes, link to reputable design resources, web development references and recognised accessibility organisations where they provide useful information to visitors.
 
 **- How can you help users discover other relevant parts of your web application?**
+
 Use clear navigation menus, search functionality, product categories, related products, service links and homepage sections that guide visitors towards relevant content.
 
 # Marketing
@@ -222,19 +229,25 @@ Use clear navigation menus, search functionality, product categories, related pr
 Users are individuals interested in original digital artwork, illustrations and videos, as well as businesses and individuals looking for professional creative design services.
 
 **- Which online platforms would you find lots of your users?**
+
 Users can be found through Google Search and social media platforms, particularly Instagram, Pinterest and Facebook, as well as Vimeo for video and motion design content.
 
 **- Would your users use social media? If yes, which platforms do you think you would find them on?**
+
 Yes, users would likely be active on Instagram, Pinterest and Facebook because of the visual nature of digital artwork and creative design. Vimeo would also be useful for showcasing videos and motion design projects.
 
 **- What do your users need? Could you meet that need with useful content? If yes, how could you best deliver that content to them?**
+
 Users need original artwork, detailed product information, easy digital downloads, safe payment options, reliable customer service and information about creative services. 1) Detailed product information will be included on each product detail page, with descriptions, previews and pricing. 2) Safe payment options will be provided through Stripe for artwork purchases, while contact details and the contact form will help ensure customer support. 3) Creative service information will be provided through service descriptions, deliverables, pricing and enquiry forms. 4) Useful content could include future blog posts, design tips, creative inspiration and information about digital artwork. 5) Social media updates would initially be managed by the studio owner, sharing new artwork, creative projects and videos. 6) Newsletter registration is visible on the Home page. A newsletter could keep customers informed about new artwork, releases, promotions and studio updates, encouraging engagement and repeat purchases.
 
 **- Would your business run sales or offer discounts? How do you think your users would most like to hear about these offers?**
+
 Yes, EUANTHE could offer occasional sales, discounts and promotional codes to encourage purchases. Users could hear about these offers through email newsletters, Instagram and Facebook posts, and website banners.
 
 **- What are the goals of your business? Which marketing strategies would offer the best ways to meet those goals?**
+
 The goals are to increase sales, build brand awareness, attract new customers and generate creative service enquiries. Effective strategies include SEO, content marketing, social media engagement and email marketing, with possible influencer collaborations in the future.
 
 **- Would your business have a budget to spend on advertising? Or would it need to work with free or low-cost options to market itself?**
+
 Initially, EUANTHE would focus on free or low-cost options such as SEO, organic social media and email marketing, with the owner managing promotional activities. A modest advertising budget could later support Instagram and Facebook promotions, paid campaigns and giveaways to encourage follower growth and engagement; Google Ads could also be considered to increase visibility for relevant search terms.
