@@ -6,6 +6,16 @@
 {% block extra_meta %}
     <meta name="description" content="Discover {{ product.name }} at EUANTHE Creative Studio. Explore digital artwork and downloadable creative media. {{ product.description|striptags|truncatechars:100 }}">
     <meta name="keywords" content="{{ product.name }}, digital art, digital artwork, digital download, digital illustrations, EUANTHE Creative Studio, wallpaper, design graphics, where can I find unique digital illustrations, where can I find abstract digital art, what are the best digital art prints for my home">
+
+    <meta property="og:type" content="product">
+    <meta property="og:site_name" content="EUANTHE Creative Studio">
+    <meta property="og:title" content="EUANTHE Creative Studio | {{ product.name|truncatechars:30 }}">
+    <meta property="og:description" content="Discover {{ product.name }} at EUANTHE Creative Studio. Explore digital artwork and downloadable creative media. {{ product.description|striptags|truncatechars:100 }}">
+    {% if product.image %}
+        <meta property="og:image" content="{{ product.image.url }}">
+    {% else %}
+        <meta property="og:image" content="https://res.cloudinary.com/dr3fcu1qw/image/upload/v1797022672/noimage.png">
+    {% endif %}
 {% endblock %}
 
 {% block page_header %}
@@ -72,7 +82,7 @@
                 <div class="product-details-container mb-5 mt-md-5">
 
                     <!-- Product Title -->
-                    <p class="mb-0">{{ product.name }}</p>
+                    <h1 class="mb-0">{{ product.name }}</h1>
 
                     <!-- Product Category -->
                     {% if product.category %}
