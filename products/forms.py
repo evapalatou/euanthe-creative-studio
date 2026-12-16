@@ -25,7 +25,7 @@ class ProductForm(forms.ModelForm):
 
     file = forms.FileField(
         label='Original File',
-        required=False,
+        required=True,
         validators=[
             FileExtensionValidator(
                 allowed_extensions=['jpg', 'jpeg', 'png', 'mp4', 'mov']
