@@ -1,9 +1,20 @@
 from django import forms
+from django.core.exceptions import ValidationError
 
 from .models import ContactMessage, ContactReply
 
 
 class ContactForm(forms.ModelForm):
+
+    website = forms.CharField(
+        required=False,
+        widget=forms.TextInput(attrs={
+            'tabindex': '-1',
+            'autocomplete': 'off',
+            'aria-hidden': 'true',
+            'style': 'position: absolute; left: -9999px;',
+        })
+    )
 
     class Meta:
         model = ContactMessage
@@ -30,6 +41,16 @@ class ContactForm(forms.ModelForm):
             'email': 'Email address',
             'message': 'Message',
         }
+
+    def clean_website(self):
+        website = self.cleaned_data.get('website')
+
+        if website:
+            raise ValidationError(
+                'Spam detected. Please try again.'
+            )
+
+        return website
 
 
 class ContactReplyForm(forms.ModelForm):

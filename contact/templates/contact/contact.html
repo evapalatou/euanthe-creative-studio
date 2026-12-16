@@ -36,6 +36,8 @@
 
             <form method="POST" action="{% url 'contact' %}">
                 {% csrf_token %}
+                {{ form.website }}
+                {{ form.website.errors }}
 
                 {{ form.non_field_errors }}
 

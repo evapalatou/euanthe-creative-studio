@@ -32,6 +32,23 @@ def contact(request):
             )
             email.send(fail_silently=False)
 
+            confirmation_email = EmailMessage(
+                subject='We received your message – EUANTHE Creative Studio',
+                body=(
+                    'Hello,\n\n'
+                    'Thank you for contacting EUANTHE Creative Studio.\n\n'
+                    'We have received your message successfully and will '
+                    'review your enquiry. We will get back to you as soon '
+                    'as possible.\n\n'
+                    'Thank you for your interest in our studio!\n\n'
+                    'Kind regards,\n'
+                    'EUANTHE Creative Studio'
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[contact_message.email],
+            )
+            confirmation_email.send(fail_silently=False)
+
             messages.success(
                 request,
                 'Your message has been sent successfully. '
