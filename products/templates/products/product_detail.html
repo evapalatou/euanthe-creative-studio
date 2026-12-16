@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block extra_title %} | {{ product.name|truncatechars:30 }}{% endblock %}
+
 {% block extra_meta %}
     <meta name="description" content="Discover {{ product.name }} at EUANTHE Creative Studio. Explore digital artwork and downloadable creative media. {{ product.description|striptags|truncatechars:100 }}">
     <meta name="keywords" content="{{ product.name }}, digital art, digital artwork, digital download, digital illustrations, EUANTHE Creative Studio, wallpaper, design graphics, where can I find unique digital illustrations, where can I find abstract digital art, what are the best digital art prints for my home">
