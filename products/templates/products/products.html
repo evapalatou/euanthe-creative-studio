@@ -94,6 +94,10 @@
                                 <div class="card-body pb-0">
                                     <!-- Product Title -->
                                     <p class="mb-0">{{ product.name }}</p>
+
+                                    {% if request.user.is_superuser and not product.is_active %}
+                                        <span class="badge badge-secondary mt-2">Inactive</span>
+                                    {% endif %}
                                 </div>
 
                                 <div class="card-footer bg-white pt-0 border-0 text-left">

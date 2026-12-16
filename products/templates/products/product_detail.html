@@ -84,6 +84,10 @@
                     <!-- Product Title -->
                     <h1 class="mb-0">{{ product.name }}</h1>
 
+                    {% if request.user.is_superuser and not product.is_active %}
+                        <span class="badge badge-secondary mt-2">Inactive</span>
+                    {% endif %}
+
                     <!-- Product Category -->
                     {% if product.category %}
                         <p class="small mt-1 mb-0">

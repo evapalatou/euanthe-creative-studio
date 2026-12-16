@@ -17,7 +17,12 @@ from checkout.models import OrderLineItem
 def all_products(request):
     """A view to show all products, including sorting and search queries."""
 
-    products = Product.objects.filter(is_active=True).annotate(
+    if request.user.is_authenticated and request.user.is_superuser:
+        products = Product.objects.all()
+    else:
+        products = Product.objects.filter(is_active=True)
+
+    products = products.annotate(
         average_rating=Avg('ratings__rating'),
         rating_count=Count('ratings', distinct=True)
     )
@@ -75,20 +80,21 @@ def all_products(request):
 def product_detail(request, product_id):
     """A view to show individual product details and its rating."""
 
-    product = get_object_or_404(
-        Product.objects.filter(is_active=True).annotate(
-            average_rating=Avg('ratings__rating'),
-            rating_count=Count('ratings')
-        ),
-        pk=product_id
+    products = Product.objects.annotate(
+        average_rating=Avg('ratings__rating'),
+        rating_count=Count('ratings')
     )
+
+    if not (request.user.is_authenticated and request.user.is_superuser):
+        products = products.filter(is_active=True)
+
+    product = get_object_or_404(products, pk=product_id)
 
     context = {
         'product': product,
     }
 
     return render(request, 'products/product_detail.html', context)
-
 
 @login_required
 def download_product(request, product_id):
