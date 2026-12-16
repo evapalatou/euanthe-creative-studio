@@ -14,7 +14,7 @@
     {% if service.image %}
         <meta property="og:image" content="{{ service.image.url }}">
     {% else %}
-        <meta property="og:image" content="{{ MEDIA_URL }}noimage.png">
+        <meta property="og:image" content="https://res.cloudinary.com/dr3fcu1qw/image/upload/v1/euanthe/previews/cb9fd6455a814c0cb0a8f4afaaad1795.png">
     {% endif %}
 {% endblock %}
 
@@ -49,7 +49,7 @@
             {% else %}
                 <img
                     class="card-img-top img-fluid product-detail-image"
-                    src="{{ MEDIA_URL }}noimage.png"
+                    src="https://res.cloudinary.com/dr3fcu1qw/image/upload/v1/euanthe/previews/cb9fd6455a814c0cb0a8f4afaaad1795.png"
                     alt="{{ service.name }}"
                 >
             {% endif %}
