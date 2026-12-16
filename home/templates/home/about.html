@@ -23,7 +23,7 @@
             <div class="col-12 col-md-6 mb-4 mb-md-0 about-image">
                 <img
                     src="https://res.cloudinary.com/dr3fcu1qw/image/upload/v1797125757/about-euanthe.jpg"
-                    alt="About EUANTHE Creative Studio"
+                    alt="Original digital artwork showcasing the creative style and visual identity of EUANTHE Creative Studio"
                     class="img-fluid w-100"
                 >
             </div>
@@ -45,8 +45,7 @@
                     possibilities of digital creativity, EUANTHE explores
                     different styles, ideas and visual approaches to
                     produce artwork that feels expressive, fresh and
-                    individual. Whether it is a vibrant illustration,
-                    an engaging motion piece or a carefully developed
+                    individual. Whether it is a vibrant <a href="{% url 'products' %}?category=illustrations" class="footer-link">illustration</a>, an engaging <a href="{% url 'products' %}?category=videos" class="footer-link">motion piece</a> or a carefully developed
                     design concept, each project begins with creativity
                     and a commitment to quality.
                 </p>
@@ -54,10 +53,16 @@
                 <p>
                     Alongside its original digital artwork, EUANTHE offers
                     creative services tailored to different ideas and
-                    needs. From UI/UX Design and Web Development to Motion
-                    Design and Visual Communication, the aim is to
-                    transform ideas into clear, engaging and visually
-                    appealing results.
+                    needs. From <a href="{% url 'service_detail' 1 %}" class="footer-link">UI/UX Design</a> 
+                    and <a href="{% url 'service_detail' 2 %}" class="footer-link">Web Development</a> 
+                    to <a href="{% url 'service_detail' 4 %}" class="footer-link">Motion Design</a> 
+                    and <a href="{% url 'service_detail' 5 %}" class="footer-link">Visual Communication</a>, 
+                    the aim is to transform ideas into clear, 
+                    engaging and visually appealing results.
+                </p>
+                <p>
+                    Have a question or an idea for a creative project?
+                    <a href="{% url 'contact' %}" class="footer-link">We'd love to hear from you</a>!
                 </p>
             </div>
         </div>
