@@ -6,6 +6,16 @@
 {% block extra_meta %}
     <meta name="description" content="{{ service.name }} at EUANTHE Creative Studio. Explore professional design services, including {{ service.name|lower }}, with tailored creative solutions for your project.">
     <meta name="keywords" content="{{ service.name }}, design services, creative design studio, UI UX design, website design, web development, motion design, visual communication, user interface design, custom website design, where can I find a professional UI UX designer, how can I improve the design of my website, who offers custom motion graphics design">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EUANTHE Creative Studio">
+    <meta property="og:title" content="EUANTHE Creative Studio | {{ service.name|truncatechars:30 }}">
+    <meta property="og:description" content="{{ service.name }} at EUANTHE Creative Studio. Explore professional design services, including {{ service.name|lower }}, with tailored creative solutions for your project.">
+    {% if service.image %}
+        <meta property="og:image" content="{{ service.image.url }}">
+    {% else %}
+        <meta property="og:image" content="{{ MEDIA_URL }}noimage.png">
+    {% endif %}
 {% endblock %}
 
 {% block page_header %}
@@ -78,9 +88,9 @@
     <div class="col-12 col-md-6 col-lg-4">
         <div class="product-details-container mb-5 mt-md-5">
 
-            <h2 class="logo-font" style="text-transform: none;">
+            <h1 class="logo-font" style="text-transform: none;">
                 {{ service.name }}
-            </h2>
+            </h1>
 
             <!-- Service Price -->
             <p class="lead mb-0 text-left font-weight-bold">
