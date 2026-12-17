@@ -132,6 +132,55 @@ EUANTHE Creative Studio prioritises creating an intuitive, accessible and respon
 - As a store owner, I want to be able to approve or reject testimonials, so that I control what shows. (ID: 50)
 
 ## The Scope Plane
+At the beginning of the EUANTHE Creative Studio project, I identified the essential features and functionality required to create a user-friendly digital art e-commerce platform that also offers creative design services. To manage the project scope, prioritise development and minimise scope creep within the available timeframe, I used the MoSCoW prioritisation method. This approach helped distinguish between essential features required for the minimum viable product and additional functionality that could be considered for future development. As the project progressed, requirements were reviewed and refined to reflect development decisions, technical considerations and the time available.
+
+**Must Have**
+- Customer registration, login and logout.
+- Email verification and password recovery.
+- Browse digital artwork and video content.
+- Individual product pages with descriptions, previews and pricing.
+- Product search, filtering and sorting.
+- Shopping bag functionality, including adding and removing products.
+- Promotional discount codes.
+- Secure Stripe checkout for digital product purchases.
+- Order confirmation and email notifications.
+- Customer profile management.
+- View order history and access purchased digital downloads.
+- Product ratings and reviews.
+- Customer testimonial submission.
+- Frontend product management (add, edit and delete).
+- Creative design services catalogue.
+- Submit and manage creative service enquiries.
+- Update enquiry status and progress.
+- Upload completed work for customer downloads.
+- Frontend management of creative design services.
+- Testimonial moderation and management.
+- Contact form and message management.
+- Appropriate permissions for customers and the studio owner.
+- Responsive design across desktop, tablet and mobile devices.
+
+**Should Have**
+- Dedicated About page.
+- Frequently Asked Questions (FAQ) page.
+- Privacy Policy.
+- Newsletter subscription.
+- Social media integration.
+- Informative success, error and confirmation messages.
+- Search engine optimisation (SEO).
+
+**Could Have**
+- Additional product discovery and filtering enhancements.
+- Further promotional and marketing features.
+- Additional customer engagement functionality.
+
+**Won't Have**
+- Online payment processing for creative design service enquiries.
+- Customer wishlist or favourites functionality.
+- Live chat support.
+- Dedicated mobile application.
+- Subscription-based access to digital content.
+- Integration with external digital asset marketplaces.
+- Customer CRUD functionality for testimonials.
 
 ## The Structure Plane
 ### Flow Chart
