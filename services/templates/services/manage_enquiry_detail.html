@@ -92,6 +92,17 @@
                     Update Enquiry
                 </h4>
 
+                {% if enquiry.completed_file %}
+                    <div class="mb-4">
+                        <p class="mb-1">
+                            <strong>Currently uploaded work:</strong>
+                        </p>
+                        <p class="mb-0">
+                            {{ enquiry.completed_file_display_name|default:"No display name entered" }}
+                        </p>
+                    </div>
+                {% endif %}
+
                 <form method="POST" enctype="multipart/form-data">
                     {% csrf_token %}
 
@@ -102,16 +113,13 @@
                                 {{ field.label }}
                             </label>
 
-                            {% if field.name == 'completed_file' and enquiry.completed_file %}
-                                <div class="mb-2">
-                                    <strong>Currently uploaded file:</strong>
-                                    <p class="mb-2">
-                                        {{ enquiry.completed_file.name|cut:"completed_enquiries/" }}
-                                    </p>
-                                </div>
-                            {% endif %}
-
                             {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="form-text text-muted">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
 
                             {% if field.errors %}
                                 <div class="text-danger mt-1">

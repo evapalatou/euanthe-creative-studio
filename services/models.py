@@ -80,6 +80,12 @@ class Enquiry(models.Model):
         null=True,
         blank=True
     )
+    completed_file_display_name = models.CharField(
+        max_length=254,
+        blank=True,
+        default=''
+    )
+    
     stripe_pid = models.CharField(max_length=254, blank=True, default='')
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)

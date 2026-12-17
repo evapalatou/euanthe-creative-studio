@@ -123,6 +123,7 @@ class EnquiryManagementForm(forms.ModelForm):
         fields = (
             'status',
             'progress_note',
+            'completed_file_display_name',
             'completed_file',
         )
 
@@ -131,10 +132,20 @@ class EnquiryManagementForm(forms.ModelForm):
                 'rows': 4,
                 'placeholder': 'Add a project progress update...',
             }),
+            'completed_file_display_name': forms.TextInput(attrs={
+                'placeholder': 'e.g. Final Logo Design',
+            }),
         }
 
         labels = {
             'progress_note': 'Project progress',
+            'completed_file_display_name': 'Completed file display name',
+        }
+
+        help_texts = {
+            'completed_file_display_name': (
+                'Enter a recognisable name for the completed work.'
+            ),
         }
 
     def __init__(self, *args, **kwargs):
@@ -146,7 +157,12 @@ class EnquiryManagementForm(forms.ModelForm):
     def clean_completed_file(self):
         completed_file = self.cleaned_data.get('completed_file')
 
-        if completed_file and completed_file.size > 50 * 1024 * 1024:
+        # Only check the size of a newly uploaded file.
+        uploaded_file = self.files.get(
+            self.add_prefix('completed_file')
+        )
+
+        if uploaded_file and uploaded_file.size > 50 * 1024 * 1024:
             raise forms.ValidationError(
                 'The completed file must not exceed 50 MB.'
             )
