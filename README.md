@@ -56,10 +56,10 @@ EUANTHE Creative Studio targets individuals who appreciate digital art, illustra
 ### Strategic Priorities
 EUANTHE Creative Studio prioritises creating an intuitive, accessible and responsive website that delivers a seamless experience across different devices. Key priorities include providing convenient digital product discovery and secure purchasing, simplifying access to customer accounts and downloads, and offering clear communication and service enquiry management. The website also focuses on building customer trust through transparent information, testimonials, privacy and security measures, while strengthening its online visibility through search engine optimisation (SEO).
 
-### Agile Planning
+### Agile Planning !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 <!--![Kanban Board](readme/kanban-board.png)-->
 
-### User Stories: <!--[Car Rental Kanban Board](https://github.com/users/evapalatou/projects/4)-->
+### User Stories: <!--[Car Rental Kanban Board](https://github.com/users/evapalatou/projects/4)--> !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 **Epic 1: Viewing and Navigation**
 - As a site user, I want to be able to view the list of products and filter it by category, so that I can quickly find what interests me. (ID: 1)
@@ -186,7 +186,7 @@ At the beginning of the EUANTHE Creative Studio project, I identified the essent
 To illustrate the information architecture and navigation of EUANTHE Creative Studio, I created a combined flowchart using [Draw.io](https://draw.io/) to map the main customer journeys. The diagram provides a visual representation of how users navigate between website sections and interact with key functionality, including browsing and purchasing digital products, managing customer accounts, and submitting and tracking creative design service enquiries. The website uses a consistent navigation structure to help visitors access the main sections, including the Media Library, Services, About and Contact pages. Registered customers can access account-specific areas, including My Profile, My Orders, My Downloads and My Enquiries, through the account navigation. The studio owner has access to dedicated frontend management pages for overseeing products, services, enquiries and testimonials.
 ![Flow Chart](__readme/diagrams/flowchart.png)
 
-### Features
+### Features !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 <!--<details>
 <summary><strong>Navigation & Footer</strong></summary>
 The navigation bar displays the ELITE RIDES logo and website name, which also serves as a link to the homepage. It provides access to the main sections of the website. Visitors who are not logged in can access the Register and Login options. Once logged in, customers can access their account features, including My Bookings, and the Logout option. Additional management links are available to staff users. The footer displays © 2026 Evanthia Palatou, followed by links to LinkedIn and GitHub, represented by social media icons.
@@ -195,15 +195,16 @@ The navigation bar displays the ELITE RIDES logo and website name, which also se
 ![Footer](readme/feature-2.png) 
 </details>-->
 
-### Future Enhancements
+### Future Enhancements !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## The Skeleton Plane
-
 ### Wireframes
-<!--To create the following wireframes I used [Marvel App](http://marvelapp.com/)-->
+Before developing the website, I created wireframes using [Marvel App](http://marvelapp.com/) to plan the layout and organisation of the main pages of EUANTHE Creative Studio. These wireframes provided a visual blueprint of the interface, helping me determine the placement of navigation elements, content sections, product cards, forms and interactive components. This planning stage helped establish a consistent and intuitive layout, consider the user experience and guide the subsequent development of the website.
 
-Homepage
+<details>
+<summary><strong>Homepage</strong></summary>
 ![Homepage Wireframe](1-home.png)
+</details>
 
 ### Database Design
 ![ERD Diagram](ERD.png)
