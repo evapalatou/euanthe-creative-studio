@@ -202,7 +202,7 @@ The navigation bar displays the ELITE RIDES logo and website name, which also se
 Before developing the website, I created wireframes using [Marvel App](http://marvelapp.com/) to plan the layout and organisation of the main pages of EUANTHE Creative Studio. These wireframes provided a visual blueprint of the interface, helping me determine the placement of navigation elements, content sections, product cards, forms and interactive components. This planning stage helped establish a consistent and intuitive layout, consider the user experience and guide the subsequent development of the website.
 
 <details>
-<summary><strong>Homepage</strong></summary>
+<summary><strong>Home Page</strong></summary>
 
 ![Homepage Wireframe](__readme/wireframes/1-home.png)
 </details>
@@ -220,31 +220,31 @@ Before developing the website, I created wireframes using [Marvel App](http://ma
 </details>
 
 <details>
-<summary><strong>Media Library</strong></summary>
+<summary><strong>Media Library Page</strong></summary>
 
 ![Media Wireframe](__readme/wireframes/4-media.png)
 </details>
 
 <details>
-<summary><strong>Media Detail</strong></summary>
+<summary><strong>Media Detail Page</strong></summary>
 
 ![Media Detail Wireframe](__readme/wireframes/5-media-details.png)
 </details>
 
 <details>
-<summary><strong>Shopping Bag</strong></summary>
+<summary><strong>Shopping Bag Page</strong></summary>
 
 ![Shopping Bag Wireframe](__readme/wireframes/6-bag.png)
 </details>
 
 <details>
-<summary><strong>Services</strong></summary>
+<summary><strong>Services Page</strong></summary>
 
 ![Services Wireframe](__readme/wireframes/7-services.png)
 </details>
 
 <details>
-<summary><strong>Service Detail</strong></summary>
+<summary><strong>Service Detail Page</strong></summary>
 
 ![Service Detail Wireframe](__readme/wireframes/8-service-detail.png)
 </details>
@@ -262,21 +262,35 @@ Before developing the website, I created wireframes using [Marvel App](http://ma
 </details>
 
 <details>
-<summary><strong>FAQ</strong></summary>
+<summary><strong>FAQ Page</strong></summary>
 
 ![FAQ Wireframe](__readme/wireframes/11-FAQ.png)
 </details>
 
 <details>
-<summary><strong>Privacy Policy</strong></summary>
+<summary><strong>Privacy Policy Page</strong></summary>
 
 ![Privacy Policy Wireframe](__readme/wireframes/12-privacy-policy.png)
 </details>
 
-### Database Design
-![ERD Diagram](ERD.png)
+### Entity Relationship Diagram
+To plan and document the database structure of EUANTHE Creative Studio, I created an Entity Relationship Diagram (ERD) using [Draw.io](https://draw.io/). The diagram illustrates the relationships between the database models, identifying their fields, primary keys (PKs), foreign keys (FKs) and relationship cardinalities. This provided a clear visual representation of how the website's data is organised and connected, helping to guide database development and ensure data relationships were structured consistently.
+
+![ERD Diagram](__readme/diagrams/erd.png)
 
 ### Security
+Security was an important consideration throughout the development of EUANTHE Creative Studio. Django's built-in security features and authentication system were used to help protect customer accounts, personal information and website functionality. The following security measures were implemented:
+
+- User Authentication: Django Allauth provides user registration, login, logout, email verification and password reset functionality.
+- Password Security: Django securely hashes user passwords rather than storing them as plain text. Built-in password validators help enforce password requirements.
+- Access Control: Login requirements protect customer-only pages, while permission checks restrict owner-only management functionality.
+- Authorisation: Customers can access their own profiles, orders, downloads and service enquiries. Owner-only actions, including managing products, services, enquiries and testimonials, are restricted to authorised users.
+- CSRF Protection: Django's Cross-Site Request Forgery (CSRF) protection helps prevent unauthorised form submissions.
+- SQL Injection Protection: Django's Object-Relational Mapper (ORM) is used for database queries, helping protect against SQL injection attacks.
+- Environment Variables: Sensitive configuration values, including the Django secret key, database credentials, Cloudinary credentials and Stripe keys, are stored in environment variables rather than committed to the GitHub repository.
+- Production Settings: Debug mode is disabled in the production environment to avoid exposing sensitive debugging information.
+- Secure File Storage: Purchased digital products and completed service deliverables are stored using private storage, with access controlled through the website's download functionality.
+- Payment Security: Stripe handles digital product checkout, so payment card details are processed by Stripe rather than stored directly in the website's database.
 
 ## The Surface Plane
 
