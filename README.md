@@ -281,26 +281,36 @@ To plan and document the database structure of EUANTHE Creative Studio, I create
 ### Security
 Security was an important consideration throughout the development of EUANTHE Creative Studio. Django's built-in security features and authentication system were used to help protect customer accounts, personal information and website functionality. The following security measures were implemented:
 
-- User Authentication: Django Allauth provides user registration, login, logout, email verification and password reset functionality.
-- Password Security: Django securely hashes user passwords rather than storing them as plain text. Built-in password validators help enforce password requirements.
-- Access Control: Login requirements protect customer-only pages, while permission checks restrict owner-only management functionality.
-- Authorisation: Customers can access their own profiles, orders, downloads and service enquiries. Owner-only actions, including managing products, services, enquiries and testimonials, are restricted to authorised users.
-- CSRF Protection: Django's Cross-Site Request Forgery (CSRF) protection helps prevent unauthorised form submissions.
-- SQL Injection Protection: Django's Object-Relational Mapper (ORM) is used for database queries, helping protect against SQL injection attacks.
-- Environment Variables: Sensitive configuration values, including the Django secret key, database credentials, Cloudinary credentials and Stripe keys, are stored in environment variables rather than committed to the GitHub repository.
-- Production Settings: Debug mode is disabled in the production environment to avoid exposing sensitive debugging information.
-- Secure File Storage: Purchased digital products and completed service deliverables are stored using private storage, with access controlled through the website's download functionality.
-- Payment Security: Stripe handles digital product checkout, so payment card details are processed by Stripe rather than stored directly in the website's database.
+- **User Authentication**: Django Allauth provides user registration, login, logout, email verification and password reset functionality.
+- **Password Security**: Django securely hashes user passwords rather than storing them as plain text. Built-in password validators help enforce password requirements.
+- **Access Control**: Login requirements protect customer-only pages, while permission checks restrict owner-only management functionality.
+- **Authorisation**: Customers can access their own profiles, orders, downloads and service enquiries. Owner-only actions, including managing products, services, enquiries and testimonials, are restricted to authorised users.
+- **CSRF Protection**: Django's Cross-Site Request Forgery (CSRF) protection helps prevent unauthorised form submissions.
+- **SQL Injection Protection**: Django's Object-Relational Mapper (ORM) is used for database queries, helping protect against SQL injection attacks.
+- **Environment Variables**: Sensitive configuration values, including the Django secret key, database credentials, Cloudinary credentials and Stripe keys, are stored in environment variables rather than committed to the GitHub repository.
+- **Production Settings**: Debug mode is disabled in the production environment to avoid exposing sensitive debugging information.
+- **Secure File Storage**: Purchased digital products and completed service deliverables are stored using private storage, with access controlled through the website's download functionality.
+- **Payment Security**: Stripe handles digital product checkout, so payment card details are processed by Stripe rather than stored directly in the website's database.
 
 ## The Surface Plane
 
 ### Design
+The design of EUANTHE Creative Studio focuses on creating a clean, modern and visually engaging experience that reflects the studio's creative identity. A minimalist layout, clear navigation and consistent styling help visitors explore the website and access its features easily. The predominantly black-and-white design creates a simple and uncluttered appearance, allowing the digital artwork and creative content to remain the main focus. The website follows a responsive design approach, adapting to desktop, tablet and mobile screens. Consistent product cards, clearly structured forms, navigation elements and buttons help maintain a straightforward browsing, shopping and service enquiry experience across all devices.
 
 ### Color Scheme
+The colour palette for EUANTHE Creative Studio uses a predominantly black-and-white combination to create a clean, minimal and contemporary appearance. Black is used for navigation elements, headings, buttons and borders, providing strong contrast and visual consistency throughout the website. White is used for the main content backgrounds, keeping the interface bright and uncluttered. Dark grey (#555555) is used for body text to maintain readability, while subtle grey tones provide visual separation where needed. A purple accent colour (#753D88) is used for the newsletter section, introducing a distinctive touch of colour while complementing the overall minimalist design.
+
+![Color Scheme](__readme/images/color-scheme.png)
 
 ### Typography
+EUANTHE Creative Studio uses Roboto, a clean and modern sans-serif typeface, to maintain readability and consistency throughout the website. The font is used across body text and interface elements, including forms, buttons and navigation. Different font weights help establish a clear visual hierarchy, distinguishing headings and important information from regular content. The website logo also uses contrasting font weights, with 'EUANTHE' displayed in bold and 'Creative Studio' in a regular weight, creating a distinctive brand identity.
+
+![Typography](__readme/images/typography.png)
 
 ### Imagery
+Imagery plays an important role in presenting the creative identity of EUANTHE Creative Studio and showcasing its digital content. The homepage features a prominent hero image that introduces the studio's creative work and establishes the visual style of the website. Digital illustrations and video previews are displayed throughout the Media Library and individual product detail pages, allowing visitors to explore the available content before making a purchase. The Services section also features service images and portfolio examples to illustrate the studio's creative offerings. Images are presented using responsive styling to maintain a consistent appearance across desktop, tablet and mobile devices.
+
+![Imagery](__readme/images/imagery.jpg)
 
 ## Technologies Used
 ### Core Technologies
