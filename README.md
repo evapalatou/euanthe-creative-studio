@@ -11,9 +11,6 @@
         * [Business Goals](#business-goals)
         * [Target Audience](#target-audience)
         * [Strategic Priorities](#strategic-priorities)
-        * [Agile Planning](#agile-planning)
-            * [Epics](#epics)
-            * [User Stories](#user-stories)
     * [The Scope Plane](#the-scope-plane)
     * [The Structure Plane](#the-structure-plane)
        * [Features](#features)
@@ -27,16 +24,19 @@
        * [Color Scheme](#color-scheme)
        * [Typography](#typography)
        * [Imagery](#imagery)
-   * [Technologies Used](#technologies-used)
-   * [Manual Testing](#manual-testing)
-       * [Fixed Bugs](#fixed-bugs)
-       * [Unfixed Errors](#unfixed-errors)
-   * [Deployment](#deployment)
-       * [Version Control](#version-control)
-       * [Heroku Deployment](#heroku-deployment)
-       * [Run Locally](#run-locally)
-       * [Fork Project](#fork-project)
-   * [Credits](#credits)
+* [Agile Development](#agile-development)
+    * [Epics](#epics)
+    * [User Stories](#user-stories)       
+* [Technologies Used](#technologies-used)
+* [Manual Testing](#manual-testing)
+    * [Fixed Bugs](#fixed-bugs)
+    * [Unfixed Errors](#unfixed-errors)
+* [Deployment](#deployment)
+    * [Version Control](#version-control)
+    * [Heroku Deployment](#heroku-deployment)
+    * [Run Locally](#run-locally)
+    * [Fork Project](#fork-project)
+* [Credits](#credits)
 
 # Overview
 EUANTHE Creative Studio is a digital art and creative design e-commerce website, designed and developed using Django, Python, HTML, CSS and JavaScript, inspired by a passion for digital creativity and visual expression. It offers customers the opportunity to explore a curated collection of digital illustrations and video content, organised into categories for easy browsing, with individual product pages featuring previews, descriptions, ratings and pricing. Users can search, filter and sort the media library, add digital products to their shopping bag and complete purchases through a secure checkout process. Registered customers can manage their profiles, view order histories and access their purchased downloads. In addition, the website showcases creative design services, allowing customers to submit enquiries and follow their progress, while customer testimonials, a contact form and newsletter subscription provide opportunities to engage with the studio and its work.
@@ -55,81 +55,6 @@ EUANTHE Creative Studio targets individuals who appreciate digital art, illustra
 
 ### Strategic Priorities
 EUANTHE Creative Studio prioritises creating an intuitive, accessible and responsive website that delivers a seamless experience across different devices. Key priorities include providing convenient digital product discovery and secure purchasing, simplifying access to customer accounts and downloads, and offering clear communication and service enquiry management. The website also focuses on building customer trust through transparent information, testimonials, privacy and security measures, while strengthening its online visibility through search engine optimisation (SEO).
-
-### Agile Planning !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-<!--![Kanban Board](readme/kanban-board.png)-->
-
-### User Stories: <!--[Car Rental Kanban Board](https://github.com/users/evapalatou/projects/4)--> !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-**Epic 1: Viewing and Navigation**
-- As a site user, I want to be able to view the list of products and filter it by category, so that I can quickly find what interests me. (ID: 1)
-- As a site user, I want to be able to view individual product details, so that I can see the price, description, rating and preview. (ID: 2)
-- As a site user, I want to be able to understand what the studio offers from the home page, so that I can quickly reach the shop or the services. (ID: 3)
-- As a site user, I want to be able to view an attractive homepage with a hero image, a clear introduction and a call to action button, so that I can understand what the application offers and easily access the shop. (ID: 4)
-- As a site user, I want to be able to easily see the total of my bag at any time, so that I can avoid spending too much. (ID: 5)
-
-**Epic 2: Registration and User Accounts**
-- As a site user, I want to be able to easily register for an account, so that I can have a personal account and view my profile. (ID: 6)
-- As a shopper, I want to be able to log in and out and see that I'm logged in, so that I can access my personal account and know my session state. (ID: 7)
-- As a shopper, I want to be able to use a My Account menu, so that I can quickly reach my account areas. (ID: 8)
-- As a shopper, I want to be able to recover my password if I forget it, so that I can regain access to my account. (ID: 9)
-- As a site user, I want to be able to receive an email confirmation after registering, so that I can verify my registration was successful. (ID: 10)
-- As a shopper, I want to be able to view and update My Profile, so that my details stay current. (ID: 11)
-
-**Epic 3: Sorting and Searching**
-- As a site user, I want to be able to sort products by price, newest or name, including within a category, so that I can find the best match quickly. (ID: 12)
-- As a site user, I want to be able to search for products by name or description and see what I searched for and the number of results, so that I can quickly decide whether the item is available. (ID: 13)
-
-**Epic 4: Purchasing and Checkout**
-- As a site user, I want to be able to add a product to my bag, so that I can buy it. (ID: 14)
-- As a site user, I want to be able to view my bag and remove items, so that I control what I buy. (ID: 15)
-- As a site user, I want to be asked to log in or register at checkout, so that my purchase is linked to my account. (ID: 16)
-- As a shopper, I want to be able to enter my card details through Stripe, which handles them securely, so that I can check out quickly and with confidence. (ID: 17)
-- As a shopper, I want to be able to see an order confirmation after checkout and receive it by email, so that I can verify I haven't made a mistake and keep a record of my purchase. (ID: 18)
-- As a shopper, I want to be able to see a clear message if my payment fails, for both shop orders and service payments, so that I know what went wrong and can try again. (ID: 19)
-
-**Epic 5: Orders and Downloads**
-- As a shopper, I want to be able to see My Orders, so that I can review my past purchases. (ID: 20)
-- As a shopper, I want to be able to download my purchased files from My Downloads, so that I can use them. (ID: 21)
-- As a shopper, I want to be able to access downloads only after payment is confirmed, so that my purchases are protected. (ID: 22)
-
-**Epic 6: Services and Enquiries**
-- As a site user, I want to be able to browse the services, so that I can see what the studio offers. (ID: 23)
-- As a site user, I want to be able to view a service page with the work offered, deliverables, fixed price and estimated delivery time, so that I know what I would get. (ID: 24)
-- As a site user, I want to be asked to log in or register when I start an enquiry, so that it is linked to my account. (ID: 25)
-- As a shopper, I want to be able to submit an enquiry for a service, so that I can request a project. (ID: 26)
-- As a shopper, I want to be able to track my enquiry status, payment status and project progress in My Enquiries, so that I know where it stands. (ID: 27)
-- As a shopper, I want to be able to receive an email when my enquiry is approved or declined, so that I know what happens next. (ID: 28)
-- As a shopper, I want to be able to pay the fixed service fee by card on the website once my enquiry is approved, separately from the shopping bag, so that the work can begin. (ID: 29)
-- As a shopper, I want to be able to edit or withdraw my enquiry before it is approved, so that I stay in control. (ID: 30)
-- As a shopper, I want to be able to download my completed work from my account when it is delivered, so that I can use it. (ID: 31)
-
-**Epic 7: Ratings and Testimonials**
-- As a site user, I want to be able to see a product's average star rating and read approved testimonials, so that I can judge its quality and trust the shop. (ID: 32)
-- As a shopper, I want to be able to rate a product I purchased from 1 to 5 stars, so that I can share my opinion. (ID: 33)
-- As a shopper, I want to be able to submit a written testimonial and be told it is awaiting approval, so that I know it was received. (ID: 34)
-- As a shopper, I want to be able to edit or delete my own testimonial (an edited one goes back for approval), so that I stay in control of what I posted. (ID: 35)
-
-**Epic 8: Site Information, SEO and Marketing**
-- As a site user, I want to be able to read the About page, so that I can learn about the studio. (ID: 36)
-- As a site user, I want to be able to send a message through a contact form, so that I can ask a question. (ID: 37)
-- As a site user, I want to be able to subscribe to the newsletter from the footer, so that I hear about new work. (ID: 38)
-- As a site user, I want to be able to find each page in search results by its clear title and description, so that I can tell what the page offers. (ID: 39)
-- As a store owner, I want to be able to provide a sitemap and a robots.txt file, so that search engines can crawl the site correctly. (ID: 40)
-- As a site user, I want to be able to see a helpful 404 page with a link back to the home page, so that I'm never stuck. (ID: 41)
-- As a site user, I want to be able to find the studio's Facebook Business Page from the site, opening in a new tab, so that I can follow its updates. (ID: 42)
-- As a site user, I want to be able to read the FAQ page, so that I can find answers about orders, downloads, services and payments without contacting the studio. (ID: 51)
-- As a site user, I want to be able to read the Privacy Policy, so that I know how my personal data is used. (ID: 52)
-
-**Epic 9: Admin and Studio Management**
-- As a store owner, I want to be able to add a product, so that I can add new items to my store. (ID: 43)
-- As a store owner, I want to be able to edit a product, so that I can change prices, descriptions, images and other details. (ID: 44)
-- As a store owner, I want to be able to remove a product from sale, so that items no longer for sale are hidden but past orders stay intact. (ID: 45)
-- As a store owner, I want to be able to approve or decline enquiries, so that I only take on suitable projects. (ID: 46)
-- As a store owner, I want to be able to update the status and progress of an enquiry, so that shoppers stay informed. (ID: 47)
-- As a store owner, I want to be able to upload delivered work to an enquiry, so that the shopper can download it. (ID: 48)
-- As a store owner, I want to be able to add, edit and hide services, so that the offer stays current. (ID: 49)
-- As a store owner, I want to be able to approve or reject testimonials, so that I control what shows. (ID: 50)
 
 ## The Scope Plane
 At the beginning of the EUANTHE Creative Studio project, I identified the essential features and functionality required to create a user-friendly digital art e-commerce platform that also offers creative design services. To manage the project scope, prioritise development and minimise scope creep within the available timeframe, I used the MoSCoW prioritisation method. This approach helped distinguish between essential features required for the minimum viable product and additional functionality that could be considered for future development. As the project progressed, requirements were reviewed and refined to reflect development decisions, technical considerations and the time available.
@@ -312,35 +237,139 @@ Imagery plays an important role in presenting the creative identity of EUANTHE C
 
 ![Imagery](__readme/images/imagery.jpg)
 
-## Technologies Used
-### Core Technologies
+# Agile Development
+EUANTHE Creative Studio was developed using Agile methodologies, with tasks organised and tracked through a GitHub Projects Kanban board. The project was divided into manageable user stories, grouped into epics to organise related functionality and development goals. Each user story includes acceptance criteria to define the expected functionality and establish clear conditions for completion. GitHub Issues were used to document individual requirements, track progress and organise development work. Labels helped categorise issues and identify priorities. The Kanban board provided an overview of the project's progress, with user stories moved through the relevant stages as development and testing progressed. This approach helped prioritise essential features, monitor completed work and identify outstanding tasks throughout the development process. For more details, you can view the [Agile Kanban Board](https://github.com/users/evapalatou/projects/7) and the [project repository](https://github.com/evapalatou/euanthe-creative-studio/).
 
-### Additional Technologies and Services
+![Kanban Board](__readme/images/kanban.png)
 
-### Development Tools and Resources
+## Epics
+**Epic 1: Viewing and Navigation**
+This Epic focused on creating the main browsing experience for EUANTHE Creative Studio. The user stories covered the homepage, including its introduction, hero image and call-to-action, as well as the Media Library, product categories and individual product detail pages. They also addressed clear navigation between the main sections of the website and the visibility of the shopping bag total, helping visitors explore the available digital content and understand what the studio offers.
 
-## Testing
+**Epic 2: Registration and User Accounts**
+This Epic focused on providing customers with secure access to personalised accounts. The user stories covered account registration, email confirmation, login, logout and password recovery, alongside clear navigation through the My Account menu. They also included the development of the My Profile section, allowing registered customers to view and update their personal details.
+
+**Epic 3: Sorting and Searching**
+This Epic focused on improving product discovery within the Media Library. The user stories covered sorting digital products by price, newest and name, including within individual categories. They also included a search function that allows visitors to find products using their names or descriptions, with search results displaying the search term and number of matching products to make browsing more convenient.
+
+**Epic 4: Purchasing and Checkout**
+This Epic covered the complete digital product purchasing process, from adding items to the shopping bag through to completing checkout. The user stories included viewing and removing bag items, requiring customers to log in or register before purchasing, and processing card payments securely through Stripe. They also covered order confirmations and email notifications, as well as clear feedback when a payment fails. The payment failure requirement originally included both shop orders and service payments, but online payments for service enquiries were excluded from the final project scope.
+
+**Epic 5: Orders and Downloads**
+This Epic focused on giving customers access to their purchase history and purchased digital content. The user stories covered the My Orders section, where customers can review previous purchases, and My Downloads, where they can access their purchased files. They also established that downloads should only become available once payment has been successfully confirmed, helping protect the studio's digital products.
+
+**Epic 6: Services and Enquiries**
+This Epic extended the website beyond digital product sales by introducing creative design services and a service enquiry workflow. The user stories covered browsing available services, viewing their descriptions, deliverables, fixed prices and estimated delivery times, and submitting enquiries through registered customer accounts. They also included enquiry tracking, email notifications when enquiries are approved or declined, and the ability to withdraw or manage requests before approval. Customers can access completed work through their accounts once an enquiry is delivered. Although online service payments were originally planned, this functionality was excluded from the final project scope.
+
+**Epic 7: Ratings and Testimonials**
+This Epic focused on encouraging customer feedback and building trust in the studio's digital products and services. The user stories covered displaying average product ratings and approved testimonials, allowing customers to rate products they had purchased and submit written testimonials for moderation. The original requirement also proposed customer editing and deletion of their own testimonials. This was revised during development: customers can submit testimonials, while the studio owner manages their approval status and can permanently delete submissions through the frontend management area.
+
+**Epic 8: Site Information, SEO and Marketing**
+This Epic focused on providing visitors with useful information about the studio, supporting communication and improving the website's online visibility. The user stories covered the About, FAQ and Privacy Policy pages, a contact form and newsletter subscription functionality. They also included search engine optimisation requirements, such as descriptive page titles and metadata, a sitemap and robots.txt file, alongside a custom 404 error page. Social media visibility was also considered, including the planned Facebook Business Page link.
+
+**Epic 9: Admin and Studio Management**
+This Epic focused on providing the studio owner with the tools needed to manage the website through dedicated frontend management pages. The user stories covered adding and editing digital products, removing products from sale without affecting existing orders, approving or declining customer enquiries, updating enquiry statuses and progress, and uploading completed work for customers to download. They also included adding, editing and hiding creative design services, as well as approving or rejecting customer testimonials. Access to these management functions is restricted to the studio owner.
+
+## User Stories
+**Epic 1: Viewing and Navigation**
+- As a site user, I want to be able to view the list of products and filter it by category, so that I can quickly find what interests me. (ID: 1)
+- As a site user, I want to be able to view individual product details, so that I can see the price, description, rating and preview. (ID: 2)
+- As a site user, I want to be able to understand what the studio offers from the home page, so that I can quickly reach the shop or the services. (ID: 3)
+- As a site user, I want to be able to view an attractive homepage with a hero image, a clear introduction and a call to action button, so that I can understand what the application offers and easily access the shop. (ID: 4)
+- As a site user, I want to be able to easily see the total of my bag at any time, so that I can avoid spending too much. (ID: 5)
+
+**Epic 2: Registration and User Accounts**
+- As a site user, I want to be able to easily register for an account, so that I can have a personal account and view my profile. (ID: 6)
+- As a shopper, I want to be able to log in and out and see that I'm logged in, so that I can access my personal account and know my session state. (ID: 7)
+- As a shopper, I want to be able to use a My Account menu, so that I can quickly reach my account areas. (ID: 8)
+- As a shopper, I want to be able to recover my password if I forget it, so that I can regain access to my account. (ID: 9)
+- As a site user, I want to be able to receive an email confirmation after registering, so that I can verify my registration was successful. (ID: 10)
+- As a shopper, I want to be able to view and update My Profile, so that my details stay current. (ID: 11)
+
+**Epic 3: Sorting and Searching**
+- As a site user, I want to be able to sort products by price, newest or name, including within a category, so that I can find the best match quickly. (ID: 12)
+- As a site user, I want to be able to search for products by name or description and see what I searched for and the number of results, so that I can quickly decide whether the item is available. (ID: 13)
+
+**Epic 4: Purchasing and Checkout**
+- As a site user, I want to be able to add a product to my bag, so that I can buy it. (ID: 14)
+- As a site user, I want to be able to view my bag and remove items, so that I control what I buy. (ID: 15)
+- As a site user, I want to be asked to log in or register at checkout, so that my purchase is linked to my account. (ID: 16)
+- As a shopper, I want to be able to enter my card details through Stripe, which handles them securely, so that I can check out quickly and with confidence. (ID: 17)
+- As a shopper, I want to be able to see an order confirmation after checkout and receive it by email, so that I can verify I haven't made a mistake and keep a record of my purchase. (ID: 18)
+- As a shopper, I want to be able to see a clear message if my payment fails, for both shop orders and service payments, so that I know what went wrong and can try again. (ID: 19)
+
+**Epic 5: Orders and Downloads**
+- As a shopper, I want to be able to see My Orders, so that I can review my past purchases. (ID: 20)
+- As a shopper, I want to be able to download my purchased files from My Downloads, so that I can use them. (ID: 21)
+- As a shopper, I want to be able to access downloads only after payment is confirmed, so that my purchases are protected. (ID: 22)
+
+**Epic 6: Services and Enquiries**
+- As a site user, I want to be able to browse the services, so that I can see what the studio offers. (ID: 23)
+- As a site user, I want to be able to view a service page with the work offered, deliverables, fixed price and estimated delivery time, so that I know what I would get. (ID: 24)
+- As a site user, I want to be asked to log in or register when I start an enquiry, so that it is linked to my account. (ID: 25)
+- As a shopper, I want to be able to submit an enquiry for a service, so that I can request a project. (ID: 26)
+- As a shopper, I want to be able to track my enquiry status, payment status and project progress in My Enquiries, so that I know where it stands. (ID: 27)
+- As a shopper, I want to be able to receive an email when my enquiry is approved or declined, so that I know what happens next. (ID: 28)
+- As a shopper, I want to be able to pay the fixed service fee by card on the website once my enquiry is approved, separately from the shopping bag, so that the work can begin. (ID: 29)
+- As a shopper, I want to be able to edit or withdraw my enquiry before it is approved, so that I stay in control. (ID: 30)
+- As a shopper, I want to be able to download my completed work from my account when it is delivered, so that I can use it. (ID: 31)
+
+**Epic 7: Ratings and Testimonials**
+- As a site user, I want to be able to see a product's average star rating and read approved testimonials, so that I can judge its quality and trust the shop. (ID: 32)
+- As a shopper, I want to be able to rate a product I purchased from 1 to 5 stars, so that I can share my opinion. (ID: 33)
+- As a shopper, I want to be able to submit a written testimonial and be told it is awaiting approval, so that I know it was received. (ID: 34)
+- As a shopper, I want to be able to edit or delete my own testimonial (an edited one goes back for approval), so that I stay in control of what I posted. (ID: 35)
+
+**Epic 8: Site Information, SEO and Marketing**
+- As a site user, I want to be able to read the About page, so that I can learn about the studio. (ID: 36)
+- As a site user, I want to be able to send a message through a contact form, so that I can ask a question. (ID: 37)
+- As a site user, I want to be able to subscribe to the newsletter from the footer, so that I hear about new work. (ID: 38)
+- As a site user, I want to be able to find each page in search results by its clear title and description, so that I can tell what the page offers. (ID: 39)
+- As a store owner, I want to be able to provide a sitemap and a robots.txt file, so that search engines can crawl the site correctly. (ID: 40)
+- As a site user, I want to be able to see a helpful 404 page with a link back to the home page, so that I'm never stuck. (ID: 41)
+- As a site user, I want to be able to find the studio's Facebook Business Page from the site, opening in a new tab, so that I can follow its updates. (ID: 42)
+- As a site user, I want to be able to read the FAQ page, so that I can find answers about orders, downloads, services and payments without contacting the studio. (ID: 51)
+- As a site user, I want to be able to read the Privacy Policy, so that I know how my personal data is used. (ID: 52)
+
+**Epic 9: Admin and Studio Management**
+- As a store owner, I want to be able to add a product, so that I can add new items to my store. (ID: 43)
+- As a store owner, I want to be able to edit a product, so that I can change prices, descriptions, images and other details. (ID: 44)
+- As a store owner, I want to be able to remove a product from sale, so that items no longer for sale are hidden but past orders stay intact. (ID: 45)
+- As a store owner, I want to be able to approve or decline enquiries, so that I only take on suitable projects. (ID: 46)
+- As a store owner, I want to be able to update the status and progress of an enquiry, so that shoppers stay informed. (ID: 47)
+- As a store owner, I want to be able to upload delivered work to an enquiry, so that the shopper can download it. (ID: 48)
+- As a store owner, I want to be able to add, edit and hide services, so that the offer stays current. (ID: 49)
+- As a store owner, I want to be able to approve or reject testimonials, so that I control what shows. (ID: 50)
+
+# Technologies Used
+## Core Technologies
+
+## Additional Technologies and Services
+
+## Development Tools and Resources
+
+# Testing
 <!--I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/car-rental-app/blob/main/TESTING.md)-->
 
-### Fixed Bugs
+## Fixed Bugs
 <!--
 | Bug / Issue | Cause | Solution |
 |---|---|---|
 | Password Reset Email Connection Error | The password reset functionality initially used the local SMTP configuration, resulting in `ConnectionRefusedError: [Errno 61] Connection refused`. | Configured the email backend appropriately during development, initially using Django's console email backend. Later configured Gmail SMTP to support sending emails. |-->
 
-### Unfixed Errors
+## Unfixed Errors
 
-## Deployment
+# Deployment
 
-### Version Control
+## Version Control
 
-### Heroku Deployment
+## Heroku Deployment
 
-### Run Locally
+## Run Locally
 
-### Fork Project
+## Fork Project
 
-## Credits
+# Credits
 Special thanks to:
 - my Code Institute mentor [Dick Vlaanderen](https://www.linkedin.com/in/dick-vlaanderen/) for his valuable feedback.
 - Code Institute online community for support and accommodations.
