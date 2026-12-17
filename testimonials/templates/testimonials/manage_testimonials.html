@@ -121,7 +121,7 @@
 
                     <hr>
 
-                    <!-- Approve and reject actions -->
+                    <!-- Approve, reject and delete actions -->
                     <div class="d-flex justify-content-end flex-wrap">
 
                         {% if testimonial.status != 'Approved' %}
@@ -140,7 +140,7 @@
                         {% if testimonial.status != 'Rejected' %}
                             <form method="POST"
                                   action="{% url 'update_testimonial_status' testimonial.id %}"
-                                  class="mb-2">
+                                  class="mr-2 mb-2">
                                 {% csrf_token %}
                                 <input type="hidden" name="status" value="Rejected">
                                 <button type="submit"
@@ -149,6 +149,17 @@
                                 </button>
                             </form>
                         {% endif %}
+
+                        <form method="POST"
+                              action="{% url 'delete_testimonial' testimonial.id %}"
+                              class="mb-2"
+                              onsubmit="return confirm('Are you sure you want to permanently delete this testimonial? This action cannot be undone.');">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    class="btn btn-danger rounded-0 text-uppercase">
+                                Delete
+                            </button>
+                        </form>
 
                     </div>
 

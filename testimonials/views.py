@@ -133,3 +133,30 @@ def update_testimonial_status(request, testimonial_id):
     )
 
     return redirect('manage_testimonials')
+
+
+@login_required
+@require_POST
+def delete_testimonial(request, testimonial_id):
+    """Allow the studio owner to permanently delete testimonials."""
+
+    if not request.user.is_superuser:
+        messages.error(
+            request,
+            'Sorry, only studio owners can delete testimonials.'
+        )
+        return redirect(reverse('home'))
+
+    testimonial = get_object_or_404(
+        Testimonial,
+        id=testimonial_id
+    )
+
+    testimonial.delete()
+
+    messages.success(
+        request,
+        'Testimonial permanently deleted.'
+    )
+
+    return redirect('manage_testimonials')
