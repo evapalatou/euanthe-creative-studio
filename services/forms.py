@@ -106,7 +106,10 @@ class EnquiryManagementForm(forms.ModelForm):
                 ]
             )
         ],
-        help_text='Accepted formats: JPG, JPEG, PNG, MP4, MOV, ZIP.',
+        help_text=(
+            'Accepted formats: JPG, JPEG, PNG, MP4, MOV, ZIP. '
+            'Maximum file size: 50 MB.'
+        ),
         widget=forms.FileInput()
     )
 
@@ -139,3 +142,13 @@ class EnquiryManagementForm(forms.ModelForm):
 
         for field_name, field in self.fields.items():
             field.widget.attrs['class'] = 'border-black rounded-0'
+
+    def clean_completed_file(self):
+        completed_file = self.cleaned_data.get('completed_file')
+
+        if completed_file and completed_file.size > 50 * 1024 * 1024:
+            raise forms.ValidationError(
+                'The completed file must not exceed 50 MB.'
+            )
+
+        return completed_file

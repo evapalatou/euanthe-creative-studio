@@ -143,7 +143,24 @@ def manage_enquiry_detail(request, enquiry_id):
         if form.is_valid():
             updated_status = form.cleaned_data['status']
 
-            if (
+            if request.FILES.get('completed_file') and (
+                enquiry.payment_status != 'Paid'
+                or enquiry.status in [
+                    'Declined',
+                    'Withdrawn',
+                    'Delivered',
+                ]
+                or updated_status in [
+                    'Declined',
+                    'Withdrawn',
+                ]
+            ):
+                form.add_error(
+                    'completed_file',
+                    'Completed work can only be uploaded to paid enquiries that have not been declined, withdrawn or delivered.'
+                )
+
+            elif (
                 updated_status == 'Declined'
                 and enquiry.payment_status == 'Paid'
             ):

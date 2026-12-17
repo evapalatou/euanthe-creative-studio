@@ -102,6 +102,15 @@
                                 {{ field.label }}
                             </label>
 
+                            {% if field.name == 'completed_file' and enquiry.completed_file %}
+                                <div class="mb-2">
+                                    <strong>Currently uploaded file:</strong>
+                                    <p class="mb-2">
+                                        {{ enquiry.completed_file.name|cut:"completed_enquiries/" }}
+                                    </p>
+                                </div>
+                            {% endif %}
+
                             {{ field }}
 
                             {% if field.errors %}
