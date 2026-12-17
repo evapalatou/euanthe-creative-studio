@@ -26,7 +26,11 @@
        * [Imagery](#imagery)
 * [Agile Development](#agile-development)
     * [Epics](#epics)
-    * [User Stories](#user-stories)       
+    * [User Stories](#user-stories)
+* [Business Model, SEO and Marketing](#business-model-seo-marketing)
+    * [Business Model](#business-model)
+    * [SEO](#seo)
+    * [Marketing](#marketing)
 * [Technologies Used](#technologies-used)
 * [Manual Testing](#manual-testing)
     * [Fixed Bugs](#fixed-bugs)
@@ -47,6 +51,7 @@ The purpose of EUANTHE Creative Studio is to establish an accessible online plat
 # User Experience Design
 
 ## The Strategy Plane
+
 ### Business Goals
 EUANTHE Creative Studio aims to establish a professional online presence for the studio, showcasing and commercialising its original digital artwork and creative media while expanding its reach through online creative design services. The website seeks to attract a wider audience, create opportunities for digital sales, build lasting customer relationships and strengthen brand recognition through an engaging, accessible and user-friendly online experience.
 
@@ -111,7 +116,7 @@ At the beginning of the EUANTHE Creative Studio project, I identified the essent
 To illustrate the information architecture and navigation of EUANTHE Creative Studio, I created a combined flowchart using [Draw.io](https://draw.io/) to map the main customer journeys. The diagram provides a visual representation of how users navigate between website sections and interact with key functionality, including browsing and purchasing digital products, managing customer accounts, and submitting and tracking creative design service enquiries. The website uses a consistent navigation structure to help visitors access the main sections, including the Media Library, Services, About and Contact pages. Registered customers can access account-specific areas, including My Profile, My Orders, My Downloads and My Enquiries, through the account navigation. The studio owner has access to dedicated frontend management pages for overseeing products, services, enquiries and testimonials.
 ![Flow Chart](__readme/diagrams/flowchart.png)
 
-### Features !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+### Features !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 <!--<details>
 <summary><strong>Navigation & Footer</strong></summary>
 The navigation bar displays the ELITE RIDES logo and website name, which also serves as a link to the homepage. It provides access to the main sections of the website. Visitors who are not logged in can access the Register and Login options. Once logged in, customers can access their account features, including My Bookings, and the Logout option. Additional management links are available to staff users. The footer displays © 2026 Evanthia Palatou, followed by links to LinkedIn and GitHub, represented by social media icons.
@@ -120,7 +125,7 @@ The navigation bar displays the ELITE RIDES logo and website name, which also se
 ![Footer](readme/feature-2.png) 
 </details>-->
 
-### Future Enhancements !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+### Future Enhancements !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## The Skeleton Plane
 ### Wireframes
@@ -244,30 +249,39 @@ EUANTHE Creative Studio was developed using Agile methodologies, with tasks orga
 
 ## Epics
 **Epic 1: Viewing and Navigation**
+
 This Epic focused on creating the main browsing experience for EUANTHE Creative Studio. The user stories covered the homepage, including its introduction, hero image and call-to-action, as well as the Media Library, product categories and individual product detail pages. They also addressed clear navigation between the main sections of the website and the visibility of the shopping bag total, helping visitors explore the available digital content and understand what the studio offers.
 
 **Epic 2: Registration and User Accounts**
+
 This Epic focused on providing customers with secure access to personalised accounts. The user stories covered account registration, email confirmation, login, logout and password recovery, alongside clear navigation through the My Account menu. They also included the development of the My Profile section, allowing registered customers to view and update their personal details.
 
 **Epic 3: Sorting and Searching**
+
 This Epic focused on improving product discovery within the Media Library. The user stories covered sorting digital products by price, newest and name, including within individual categories. They also included a search function that allows visitors to find products using their names or descriptions, with search results displaying the search term and number of matching products to make browsing more convenient.
 
 **Epic 4: Purchasing and Checkout**
+
 This Epic covered the complete digital product purchasing process, from adding items to the shopping bag through to completing checkout. The user stories included viewing and removing bag items, requiring customers to log in or register before purchasing, and processing card payments securely through Stripe. They also covered order confirmations and email notifications, as well as clear feedback when a payment fails. The payment failure requirement originally included both shop orders and service payments, but online payments for service enquiries were excluded from the final project scope.
 
 **Epic 5: Orders and Downloads**
+
 This Epic focused on giving customers access to their purchase history and purchased digital content. The user stories covered the My Orders section, where customers can review previous purchases, and My Downloads, where they can access their purchased files. They also established that downloads should only become available once payment has been successfully confirmed, helping protect the studio's digital products.
 
 **Epic 6: Services and Enquiries**
+
 This Epic extended the website beyond digital product sales by introducing creative design services and a service enquiry workflow. The user stories covered browsing available services, viewing their descriptions, deliverables, fixed prices and estimated delivery times, and submitting enquiries through registered customer accounts. They also included enquiry tracking, email notifications when enquiries are approved or declined, and the ability to withdraw or manage requests before approval. Customers can access completed work through their accounts once an enquiry is delivered. Although online service payments were originally planned, this functionality was excluded from the final project scope.
 
 **Epic 7: Ratings and Testimonials**
+
 This Epic focused on encouraging customer feedback and building trust in the studio's digital products and services. The user stories covered displaying average product ratings and approved testimonials, allowing customers to rate products they had purchased and submit written testimonials for moderation. The original requirement also proposed customer editing and deletion of their own testimonials. This was revised during development: customers can submit testimonials, while the studio owner manages their approval status and can permanently delete submissions through the frontend management area.
 
 **Epic 8: Site Information, SEO and Marketing**
+
 This Epic focused on providing visitors with useful information about the studio, supporting communication and improving the website's online visibility. The user stories covered the About, FAQ and Privacy Policy pages, a contact form and newsletter subscription functionality. They also included search engine optimisation requirements, such as descriptive page titles and metadata, a sitemap and robots.txt file, alongside a custom 404 error page. Social media visibility was also considered, including the planned Facebook Business Page link.
 
 **Epic 9: Admin and Studio Management**
+
 This Epic focused on providing the studio owner with the tools needed to manage the website through dedicated frontend management pages. The user stories covered adding and editing digital products, removing products from sale without affecting existing orders, approving or declining customer enquiries, updating enquiry statuses and progress, and uploading completed work for customers to download. They also included adding, editing and hiding creative design services, as well as approving or rejecting customer testimonials. Access to these management functions is restricted to the studio owner.
 
 ## User Stories
@@ -341,6 +355,79 @@ This Epic focused on providing the studio owner with the tools needed to manage 
 - As a store owner, I want to be able to add, edit and hide services, so that the offer stays current. (ID: 49)
 - As a store owner, I want to be able to approve or reject testimonials, so that I control what shows. (ID: 50)
 
+# Business Model, SEO and Marketing
+
+## Business Model
+EUANTHE Creative Studio operates through a hybrid e-commerce business model, combining B2C (Business-to-Consumer) and B2B (Business-to-Business) transactions. The B2C side targets individual customers who wish to purchase original digital artwork, illustrations and video content, while the B2B side also caters to businesses seeking creative design services for their professional needs. The website offers both digital products and services: customers can browse, purchase and download digital products, or explore the available design services and submit enquiries. Digital products are purchased through a single-payment model, where the transaction is completed through the online checkout. Design services follow an enquiry-based process, allowing customers to discuss their requirements and track the progress of their requests; online payments for these services are not currently implemented. This hybrid approach enables the studio to serve both individual consumers and business clients through digital product sales and personalised creative services.
+
+## SEO
+For EUANTHE Creative Studio, SEO was considered throughout development to improve the discoverability of the website and its digital artwork, illustrations, video content and creative design services. To support this, I added descriptive, page-specific meta titles and meta descriptions to communicate the content and purpose of individual pages to search engines. Relevant keywords were incorporated naturally into page descriptions to reflect the products and services offered by the studio and the search terms potential customers might use. I also considered the use of clear page headings, descriptive image alt text and meaningful page content to improve accessibility and help search engines understand the website's content. These SEO improvements were intended to strengthen the website's online visibility, make its content easier to discover and help attract visitors interested in digital art and creative design services. Files documenting my keyword research can be found in the [SEO folder](https://github.com/evapalatou/euanthe-creative-studio/). I conducted keyword research using several tools and resources, including: [Google Keyword Planner](https://business.google.com/en-all/ad-tools/keyword-planner/), [Keyword Surfer Chrome Extension](https://chromewebstore.google.com/detail/keyword-surfer/bafijghppfhdpldihckdcadbcobikaca), [Search Volume Website](https://searchvolume.io/), [Google Trends](https://trends.google.com/trends/).
+
+![Google Search Results 2026](__readme/seo-research/Google-Search-Results-2026.jpg)
+
+To improve content I used questions from Content Challenge on CI learning platform:
+
+**- What do your users need?**
+
+Users need original digital artwork, high-quality illustrations, detailed product information, easy digital downloads, professional creative design services and reliable customer support.
+
+**- What information and features can you provide to meet those needs?**
+
+Provide detailed product and service descriptions, artwork previews, pricing, customer testimonials, product ratings, secure checkout, a contact form and an FAQ section.
+
+**- How can you make the information easy to understand?**
+
+Use clear headings, concise descriptions, organised product categories, high-quality images and videos, and straightforward navigation.
+
+**- How can you demonstrate expertise, authoritativeness, and trustworthiness in your content?**
+
+Showcase original digital artwork, explain the creative services offered, display genuine customer testimonials and ratings, provide clear contact information and publish a Privacy Policy.
+
+**- Would there be other pages within your own site you could link to from your chosen page?**
+
+Yes, link to the Media Library, individual product pages, creative services, About, FAQ, Contact and Privacy Policy pages.
+
+**- Are there opportunities to link back to external websites that already rank highly on Google?**
+
+Yes, link to reputable design resources, web development references and recognised accessibility organisations where they provide useful information to visitors.
+
+**- How can you help users discover other relevant parts of your web application?**
+
+Use clear navigation menus, search functionality, product categories, related products, service links and homepage sections that guide visitors towards relevant content.
+
+## Marketing
+I followed the same idea for marketing as with SEO and used questions from CI learning platform to help:
+
+**- Who are your users?**
+
+Users are individuals interested in original digital artwork, illustrations and videos, as well as businesses and individuals looking for professional creative design services.
+
+**- Which online platforms would you find lots of your users?**
+
+Users can be found through Google Search and social media platforms, particularly Instagram, Pinterest and Facebook, as well as Vimeo for video and motion design content.
+
+**- Would your users use social media? If yes, which platforms do you think you would find them on?**
+
+Yes, users would likely be active on Instagram, Pinterest and Facebook because of the visual nature of digital artwork and creative design. Vimeo would also be useful for showcasing videos and motion design projects.
+
+**- What do your users need? Could you meet that need with useful content? If yes, how could you best deliver that content to them?**
+
+Users need original artwork, detailed product information, easy digital downloads, safe payment options, reliable customer service and information about creative services. 1) Detailed product information will be included on each product detail page, with descriptions, previews and pricing. 2) Safe payment options will be provided through Stripe for artwork purchases, while contact details and the contact form will help ensure customer support. 3) Creative service information will be provided through service descriptions, deliverables, pricing and enquiry forms. 4) Useful content could include future blog posts, design tips, creative inspiration and information about digital artwork. 5) Social media updates would initially be managed by the studio owner, sharing new artwork, creative projects and videos. 6) Newsletter registration is visible on the Home page. A newsletter could keep customers informed about new artwork, releases, promotions and studio updates, encouraging engagement and repeat purchases.
+
+**- Would your business run sales or offer discounts? How do you think your users would most like to hear about these offers?**
+
+Yes, EUANTHE could offer occasional sales, discounts and promotional codes to encourage purchases. Users could hear about these offers through email newsletters, Instagram and Facebook posts, and website banners.
+
+**- What are the goals of your business? Which marketing strategies would offer the best ways to meet those goals?**
+
+The goals are to increase sales, build brand awareness, attract new customers and generate creative service enquiries. Effective strategies include SEO, content marketing, social media engagement and email marketing, with possible influencer collaborations in the future.
+
+**- Would your business have a budget to spend on advertising? Or would it need to work with free or low-cost options to market itself?**
+
+Initially, EUANTHE would focus on free or low-cost options such as SEO, organic social media and email marketing, with the owner managing promotional activities. A modest advertising budget could later support Instagram and Facebook promotions, paid campaigns and giveaways to encourage follower growth and engagement; Google Ads could also be considered to increase visibility for relevant search terms.
+
+Facebook page was created during development and can be accessed following this link: [EUANTHE Facebook Page](https://www.facebook.com/euanthe.creative.studio/)
+
 # Technologies Used
 ## Core Technologies
 
@@ -374,60 +461,8 @@ Special thanks to:
 - my Code Institute mentor [Dick Vlaanderen](https://www.linkedin.com/in/dick-vlaanderen/) for his valuable feedback.
 - Code Institute online community for support and accommodations.
 
-# SEO
-**- What do your users need?**
 
-Users need original digital artwork, high-quality illustrations, detailed product information, easy digital downloads, professional creative design services and reliable customer support.
 
-**- What information and features can you provide to meet those needs?**
 
-Provide detailed product and service descriptions, artwork previews, pricing, customer testimonials, product ratings, secure checkout, a contact form and an FAQ section.
 
-**- How can you make the information easy to understand?**
 
-Use clear headings, concise descriptions, organised product categories, high-quality images and videos, and straightforward navigation.
-
-**- How can you demonstrate expertise, authoritativeness, and trustworthiness in your content?**
-
-Showcase original digital artwork, explain the creative services offered, display genuine customer testimonials and ratings, provide clear contact information and publish a Privacy Policy.
-
-**- Would there be other pages within your own site you could link to from your chosen page?**
-
-Yes, link to the Media Library, individual product pages, creative services, About, FAQ, Contact and Privacy Policy pages.
-
-**- Are there opportunities to link back to external websites that already rank highly on Google?**
-
-Yes, link to reputable design resources, web development references and recognised accessibility organisations where they provide useful information to visitors.
-
-**- How can you help users discover other relevant parts of your web application?**
-
-Use clear navigation menus, search functionality, product categories, related products, service links and homepage sections that guide visitors towards relevant content.
-
-# Marketing
-**- Who are your users?**
-
-Users are individuals interested in original digital artwork, illustrations and videos, as well as businesses and individuals looking for professional creative design services.
-
-**- Which online platforms would you find lots of your users?**
-
-Users can be found through Google Search and social media platforms, particularly Instagram, Pinterest and Facebook, as well as Vimeo for video and motion design content.
-
-**- Would your users use social media? If yes, which platforms do you think you would find them on?**
-
-Yes, users would likely be active on Instagram, Pinterest and Facebook because of the visual nature of digital artwork and creative design. Vimeo would also be useful for showcasing videos and motion design projects.
-
-**- What do your users need? Could you meet that need with useful content? If yes, how could you best deliver that content to them?**
-
-Users need original artwork, detailed product information, easy digital downloads, safe payment options, reliable customer service and information about creative services. 1) Detailed product information will be included on each product detail page, with descriptions, previews and pricing. 2) Safe payment options will be provided through Stripe for artwork purchases, while contact details and the contact form will help ensure customer support. 3) Creative service information will be provided through service descriptions, deliverables, pricing and enquiry forms. 4) Useful content could include future blog posts, design tips, creative inspiration and information about digital artwork. 5) Social media updates would initially be managed by the studio owner, sharing new artwork, creative projects and videos. 6) Newsletter registration is visible on the Home page. A newsletter could keep customers informed about new artwork, releases, promotions and studio updates, encouraging engagement and repeat purchases.
-
-**- Would your business run sales or offer discounts? How do you think your users would most like to hear about these offers?**
-
-Yes, EUANTHE could offer occasional sales, discounts and promotional codes to encourage purchases. Users could hear about these offers through email newsletters, Instagram and Facebook posts, and website banners.
-
-**- What are the goals of your business? Which marketing strategies would offer the best ways to meet those goals?**
-
-The goals are to increase sales, build brand awareness, attract new customers and generate creative service enquiries. Effective strategies include SEO, content marketing, social media engagement and email marketing, with possible influencer collaborations in the future.
-
-**- Would your business have a budget to spend on advertising? Or would it need to work with free or low-cost options to market itself?**
-
-Initially, EUANTHE would focus on free or low-cost options such as SEO, organic social media and email marketing, with the owner managing promotional activities. A modest advertising budget could later support Instagram and Facebook promotions, paid campaigns and giveaways to encourage follower growth and engagement; Google Ads could also be considered to increase visibility for relevant search terms.
