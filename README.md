@@ -1,6 +1,6 @@
 <h1 align="center">Euanthe Creative Studio</h1>
 
-<!--![Overview](readme/overview.png) App Image here-->
+![Overview](__readme/images/overview.png)
 
 ![CI logo](https://codeinstitute.s3.amazonaws.com/fullstack/ci_logo_small.png)
 
@@ -37,6 +37,7 @@
    * [Credits](#credits)
 
 # Overview
+EUANTHE Creative Studio is a digital art and creative design e-commerce website, designed and developed using Django, Python, HTML, CSS and JavaScript, inspired by a passion for digital creativity and visual expression. It offers customers the opportunity to explore a curated collection of digital illustrations and video content, organised into categories for easy browsing, with individual product pages featuring previews, descriptions, ratings and pricing. Users can search, filter and sort the media library, add digital products to their shopping bag and complete purchases through a secure checkout process. Registered customers can manage their profiles, view order histories and access their purchased downloads. In addition, the website showcases creative design services, allowing customers to submit enquiries and follow their progress, while customer testimonials, a contact form and newsletter subscription provide opportunities to engage with the studio and its work.
 
 # Purpose
 
