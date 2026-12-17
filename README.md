@@ -203,61 +203,73 @@ Before developing the website, I created wireframes using [Marvel App](http://ma
 
 <details>
 <summary><strong>Homepage</strong></summary>
+
 ![Homepage Wireframe](__readme/wireframes/1-home.png)
 </details>
 
 <details>
 <summary><strong>About Page</strong></summary>
+
 ![About Wireframe](__readme/wireframes/2-about.png)
 </details>
 
 <details>
 <summary><strong>Contact Page</strong></summary>
+
 ![Contact Wireframe](__readme/wireframes/3-contact.png)
 </details>
 
 <details>
 <summary><strong>Media Library</strong></summary>
+
 ![Media Wireframe](__readme/wireframes/4-media.png)
 </details>
 
 <details>
 <summary><strong>Media Detail</strong></summary>
+
 ![Media Detail Wireframe](__readme/wireframes/5-media-details.png)
 </details>
 
 <details>
 <summary><strong>Shopping Bag</strong></summary>
+
 ![Shopping Bag Wireframe](__readme/wireframes/6-bag.png)
 </details>
 
 <details>
 <summary><strong>Services</strong></summary>
+
 ![Services Wireframe](__readme/wireframes/7-services.png)
 </details>
 
 <details>
 <summary><strong>Service Detail</strong></summary>
+
 ![Service Detail Wireframe](__readme/wireframes/8-service-detail.png)
 </details>
 
 <details>
 <summary><strong>Login Page</strong></summary>
+
 ![Login Wireframe](__readme/wireframes/9-login.png)
 </details>
 
 <details>
 <summary><strong>Register Page</strong></summary>
+
 ![Register Wireframe](__readme/wireframes/10-register.png)
 </details>
 
 <details>
 <summary><strong>FAQ</strong></summary>
+
 ![FAQ Wireframe](__readme/wireframes/11-FAQ.png)
 </details>
 
 <details>
 <summary><strong>Privacy Policy</strong></summary>
+
 ![Privacy Policy Wireframe](__readme/wireframes/12-privacy-policy.png)
 </details>
 
