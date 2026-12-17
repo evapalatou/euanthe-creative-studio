@@ -8,7 +8,9 @@
 * [Purpose](#purpose)
 * [User Experience Design](#user-experience-design)
     * [The Strategy Plane](#the-strategy-plane)
-        * [Site Goals](#site-goals)
+        * [Business Goals](#business-goals)
+        * [Target Audience](#target-audience)
+        * [Strategic Priorities](#strategic-priorities)
         * [Agile Planning](#agile-planning)
             * [Epics](#epics)
             * [User Stories](#user-stories)
@@ -40,12 +42,19 @@
 EUANTHE Creative Studio is a digital art and creative design e-commerce website, designed and developed using Django, Python, HTML, CSS and JavaScript, inspired by a passion for digital creativity and visual expression. It offers customers the opportunity to explore a curated collection of digital illustrations and video content, organised into categories for easy browsing, with individual product pages featuring previews, descriptions, ratings and pricing. Users can search, filter and sort the media library, add digital products to their shopping bag and complete purchases through a secure checkout process. Registered customers can manage their profiles, view order histories and access their purchased downloads. In addition, the website showcases creative design services, allowing customers to submit enquiries and follow their progress, while customer testimonials, a contact form and newsletter subscription provide opportunities to engage with the studio and its work.
 
 # Purpose
+The purpose of EUANTHE Creative Studio is to establish an accessible online platform that brings together digital art sales and creative design services in one place. It aims to showcase and promote original digital artwork, illustrations and video content, providing customers with a convenient way to discover, purchase and download creative media. The website also enables individuals and businesses to explore design services, submit enquiries and communicate with the studio, while supporting customer engagement through testimonials, contact facilities and newsletter subscriptions. Ultimately, the project aims to strengthen EUANTHE's online presence, reach a wider audience and provide a user-friendly digital experience for both customers and the studio owner.
 
 # User Experience Design
 
 ## The Strategy Plane
+### Business Goals
+EUANTHE Creative Studio aims to establish a professional online presence for the studio, showcasing and commercialising its original digital artwork and creative media while expanding its reach through online creative design services. The website seeks to attract a wider audience, create opportunities for digital sales, build lasting customer relationships and strengthen brand recognition through an engaging, accessible and user-friendly online experience.
 
-### Site Goals
+### Target Audience
+EUANTHE Creative Studio targets individuals who appreciate digital art, illustration and visual creativity, as well as customers looking for unique downloadable artwork and video content. It also caters to individuals and businesses seeking creative design services to support their personal or professional projects. The website is designed to serve both new visitors discovering the studio's work and returning customers who value convenient access to purchases, downloads and ongoing service enquiries.
+
+### Strategic Priorities
+EUANTHE Creative Studio prioritises creating an intuitive, accessible and responsive website that delivers a seamless experience across different devices. Key priorities include providing convenient digital product discovery and secure purchasing, simplifying access to customer accounts and downloads, and offering clear communication and service enquiry management. The website also focuses on building customer trust through transparent information, testimonials, privacy and security measures, while strengthening its online visibility through search engine optimisation (SEO).
 
 ### Agile Planning
 <!--![Kanban Board](readme/kanban-board.png)-->
