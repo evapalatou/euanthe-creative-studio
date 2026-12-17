@@ -108,6 +108,7 @@ def manage_enquiries(request):
             'Declined',
             'In Progress',
             'Delivered',
+            'Withdrawn',
         ],
     }
 

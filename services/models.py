@@ -37,6 +37,21 @@ class Service(models.Model):
 
 
 class Enquiry(models.Model):
+
+    STATUS_CHOICES = [
+        ('Pending', 'Pending'),
+        ('Approved', 'Approved'),
+        ('Declined', 'Declined'),
+        ('In Progress', 'In Progress'),
+        ('Delivered', 'Delivered'),
+        ('Withdrawn', 'Withdrawn'),
+    ]
+
+    PAYMENT_STATUS_CHOICES = [
+        ('Unpaid', 'Unpaid'),
+        ('Paid', 'Paid'),
+    ]
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -49,8 +64,16 @@ class Enquiry(models.Model):
     )
     description = models.TextField()
     price = models.DecimalField(max_digits=6, decimal_places=2)
-    status = models.CharField(max_length=50, default='Pending')
-    payment_status = models.CharField(max_length=50, default='Unpaid')
+    status = models.CharField(
+        max_length=50,
+        choices=STATUS_CHOICES,
+        default='Pending'
+    )
+    payment_status = models.CharField(
+        max_length=50,
+        choices=PAYMENT_STATUS_CHOICES,
+        default='Unpaid'
+    )
     progress_note = models.TextField(blank=True)
     completed_file = models.FileField(
         storage=PrivateMediaStorage(),
