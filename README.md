@@ -183,10 +183,8 @@ At the beginning of the EUANTHE Creative Studio project, I identified the essent
 - Customer CRUD functionality for testimonials.
 
 ## The Structure Plane
-### Flow Chart
-![Flow Chart](__readme/diagrams/flowchart.png)
 To illustrate the information architecture and navigation of EUANTHE Creative Studio, I created a combined flowchart using [Draw.io](https://draw.io/) to map the main customer journeys. The diagram provides a visual representation of how users navigate between website sections and interact with key functionality, including browsing and purchasing digital products, managing customer accounts, and submitting and tracking creative design service enquiries. The website uses a consistent navigation structure to help visitors access the main sections, including the Media Library, Services, About and Contact pages. Registered customers can access account-specific areas, including My Profile, My Orders, My Downloads and My Enquiries, through the account navigation. The studio owner has access to dedicated frontend management pages for overseeing products, services, enquiries and testimonials.
-
+![Flow Chart](__readme/diagrams/flowchart.png)
 
 ### Features
 <!--<details>
