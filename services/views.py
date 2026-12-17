@@ -144,6 +144,15 @@ def manage_enquiry_detail(request, enquiry_id):
             updated_status = form.cleaned_data['status']
 
             if (
+                updated_status == 'Declined'
+                and enquiry.payment_status == 'Paid'
+            ):
+                form.add_error(
+                    'status',
+                    'A paid enquiry cannot be declined.'
+                )
+
+            elif (
                 updated_status == 'In Progress'
                 and enquiry.payment_status != 'Paid'
             ):
