@@ -20,9 +20,12 @@ from .forms import (
 
 
 def all_services(request):
-    """Display all active services."""
+    """Display services to customers and studio owners."""
 
-    services = Service.objects.filter(is_active=True)
+    if request.user.is_authenticated and request.user.is_superuser:
+        services = Service.objects.all()
+    else:
+        services = Service.objects.filter(is_active=True)
 
     context = {
         'services': services,
@@ -358,11 +361,12 @@ def manage_enquiry_detail(request, enquiry_id):
 def service_detail(request, service_id):
     """Display an individual service and its enquiry form."""
 
-    service = get_object_or_404(
-        Service,
-        pk=service_id,
-        is_active=True
-    )
+    services = Service.objects.all()
+
+    if not (request.user.is_authenticated and request.user.is_superuser):
+        services = services.filter(is_active=True)
+
+    service = get_object_or_404(services, pk=service_id)
 
     if request.method == 'POST':
 
@@ -459,7 +463,7 @@ def add_service(request):
     """Add a service to the studio."""
 
     if not request.user.is_superuser:
-        messages.error(request, 'Sorry, only studio owners can do that.')
+        messages.error(request, 'Sorry, only store owners can do that.')
         return redirect(reverse('home'))
 
     if request.method == 'POST':
@@ -497,7 +501,7 @@ def edit_service(request, service_id):
     """Edit an existing service."""
 
     if not request.user.is_superuser:
-        messages.error(request, 'Sorry, only studio owners can do that.')
+        messages.error(request, 'Sorry, only store owners can do that.')
         return redirect(reverse('home'))
 
     service = get_object_or_404(Service, pk=service_id)
@@ -541,7 +545,7 @@ def delete_service(request, service_id):
     """Delete a service or deactivate it if enquiries exist."""
 
     if not request.user.is_superuser:
-        messages.error(request, 'Sorry, only studio owners can do that.')
+        messages.error(request, 'Sorry, only store owners can do that.')
         return redirect(reverse('home'))
 
     service = get_object_or_404(Service, pk=service_id)
@@ -675,7 +679,7 @@ def download_completed_work(request, enquiry_id):
     """Allow customers to securely download their completed work."""
 
     enquiry = get_object_or_404(
-        Enquiry,
+        Enquiry.objects.select_related('service'),
         pk=enquiry_id,
         user=request.user,
         status='Delivered',

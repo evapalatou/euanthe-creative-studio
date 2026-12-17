@@ -92,6 +92,10 @@
                 {{ service.name }}
             </h1>
 
+            {% if request.user.is_superuser and not service.is_active %}
+                <span class="badge badge-secondary mt-2">Inactive</span>
+            {% endif %}
+
             <!-- Service Price -->
             <p class="lead mb-0 text-left font-weight-bold">
                 €{{ service.price }}
