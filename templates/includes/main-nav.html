@@ -29,7 +29,7 @@
                 aria-haspopup="true" aria-expanded="false">
                 Services
             </a>
-            <div class="dropdown-menu border-0" aria-labelledby="services-link">
+            <div class="dropdown-menu border-0" role="group" aria-labelledby="services-link">
                 {% for service in nav_services %}
                     <a href="{% url 'service_detail' service.id %}" class="dropdown-item">
                         {{ service.name }}
