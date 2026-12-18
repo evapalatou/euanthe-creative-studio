@@ -126,6 +126,279 @@ For most of the pages Lighthouse reporting tool is not indicating Performance.
 
 
 ## Manual Testing
+### Navigation and Footer
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Logo | Click | Redirects to the homepage. | PASS |
+| Media | Click | Redirects to the Media Library page. | PASS |
+| Services | Click | Redirects to the Services page. | PASS |
+| About | Click | Redirects to the About page. | PASS |
+| Contact | Click | Redirects to the Contact page. | PASS |
+| Search | Click | Opens the search interface. | PASS |
+| Search field | Enter a search term and submit | Displays matching media results. | PASS |
+| My Account | Click | Opens the account navigation menu. | PASS |
+| Log In | Click while logged out | Redirects to the login page. | PASS |
+| Register | Click while logged out | Redirects to the registration page. | PASS |
+| My Profile | Click while logged in | Redirects to the customer's profile page. | PASS |
+| My Orders | Click while logged in | Displays the customer's order history. | PASS |
+| My Downloads | Click while logged in | Displays the customer's available downloads. | PASS |
+| My Enquiries | Click while logged in | Displays the customer's service enquiries. | PASS |
+| Log Out | Click while logged in | Logs out the customer and redirects appropriately. | PASS |
+| Mobile navigation | Click the menu toggle | Expands and collapses the mobile navigation menu. | PASS |
+| Social Media | Click footer links | Opens a new tab to all social media platforms. | PASS |
+| Newsletter | Enter a valid email address and submit | Processes the newsletter subscription. | PASS |
 
+### Home Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Shop Now button | Click | Redirects to the Media Library page. | PASS |
+| Work With Us button | Click | Redirects to the Services page. | PASS |
+| Featured testimonials slider | Click | Displays approved customer testimonials only. | PASS |
+
+### All Media Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| All Media | Click | Displays all available media products. | PASS |
+| Illustrations | Click | Displays illustration products only. | PASS |
+| Videos | Click | Displays video products only. | PASS |
+| Audio | Click | Displays audio products only. | PASS |
+| Product details | Click a product | Redirects to the selected product's detail page. | PASS |
+| Sorting | Select a sorting option | Reorders products according to the selected option. | PASS |
+| Search | Enter a search term and submit | Displays matching media products. | PASS |
+| Category filters | Select a category badge | Filters the displayed products by category. | PASS |
+
+### Media Detail Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Add to Bag | Click | Adds the selected product to the shopping bag. | PASS |
+| Duplicate product | Add the same product again | Prevents duplicate additions and displays an appropriate message. | PASS |
+| Keep Shopping | Click | Redirects to the Media Library page. | PASS |
+
+### Services Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Service details link | Click a service | Opens the corresponding service details page. | PASS |
+| Inactive services | View page as a customer | Inactive services are not displayed. | PASS |
+
+### Service Detail Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Enquire button | Click while logged in | Opens the service enquiry form. | PASS |
+| Enquire button | Click while logged out | Prompts the visitor to log in before submitting an enquiry. | PASS |
+
+### About Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Internal links | Click the link within the text | Redirects to the relevant page. | PASS |
+
+### Contact Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Name field | Enter a valid name | Accepts the entered name. | PASS |
+| Email field | Enter a valid email address | Accepts the entered email address. | PASS |
+| Message field | Enter a message | Accepts the entered message. | PASS |
+| Required fields | Submit the form with missing information | Displays validation errors and prevents submission. | PASS |
+| Invalid email | Enter an invalid email address and submit | Displays an email validation error. | PASS |
+| Contact form submission | Complete and submit the form with valid information | Saves the message and displays a success confirmation. | PASS |
+| Confirmation email | Submit a valid contact form | Sends a confirmation email to the customer. | PASS |
+
+### FAQ Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| FAQ content | Click | Toggles open/ close answers for each question. | PASS |
+
+### Privacy Policy Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Scroll to Top button | Scroll down and click the button | Smoothly returns the visitor to the top of the page. | PASS |
+
+### Register Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Username field | Enter a valid username | Accepts a username that meets the validation requirements. | PASS |
+| Email field | Enter a valid email address | Accepts the email address. | PASS |
+| Confirm email field | Re-enter the email address | Accepts matching email addresses. | PASS |
+| Password field | Enter a valid password | Accepts a password that meets the security requirements. | PASS |
+| Confirm password field | Re-enter the password | Accepts matching passwords. | PASS |
+| Valid registration | Complete all fields and submit | Creates the customer account and sends an email verification message. | PASS |
+| Mismatched emails | Enter different email addresses | Displays a validation error and prevents registration. | PASS |
+| Mismatched passwords | Enter different passwords | Displays a validation error and prevents registration. | PASS |
+
+### Login Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Username field | Enter a registered username | Accepts the entered username. | PASS |
+| Password field | Enter the correct password | Accepts the entered password securely. | PASS |
+| Valid login | Enter valid credentials and submit | Logs in the customer and redirects appropriately. | PASS |
+| Invalid login | Enter incorrect credentials and submit | Displays an error message and prevents login. | PASS |
+| Empty fields | Submit without entering credentials | Displays validation errors and prevents submission. | PASS |
+| Remember me | Select the checkbox and log in | Applies the remember-me setting to the login session. | PASS |
+| Forgot password | Click the link | Redirects to the password reset page. | PASS |
+
+### Logout Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Logout confirmation | Click the Log Out button | Logs out the customer successfully. | PASS |
+| Cancel logout | Click the Cancel or Back link, if available | Returns to the previous page without logging out. | PASS |
+
+### Bag Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Shopping Bag | Open page | Displays the shopping bag and its contents. | PASS |
+| Empty bag | Open page with no items | Displays an appropriate empty-bag message. | PASS |
+| Product details | View bag items | Displays the product preview, name, file format and price. | PASS |
+| Remove item | Click the remove option | Removes the selected product from the bag. | PASS |
+| Bag total | View the order summary | Displays the correct subtotal and total. | PASS |
+| Duplicate products | Attempt to add a product already in the bag | Prevents duplicate additions and displays an appropriate message. | PASS |
+| Keep Shopping | Click the button | Redirects to the Media Library page. | PASS |
+| Secure Checkout | Click the checkout button | Redirects to the checkout page. | PASS |
+
+### Checkout Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Checkout page | Open page with products in the bag | Displays the checkout form and order summary. | PASS |
+| Full name | Enter a valid full name | Accepts the customer's name. | PASS |
+| Email address | Enter a valid email address | Accepts the customer's email address. | PASS |
+| Payment details | Enter valid Stripe test card details | Accepts the test payment details securely through Stripe. | PASS |
+| Successful payment | Submit checkout with valid test payment details | Processes the payment and creates the order successfully. | PASS |
+| Order confirmation | Complete a successful payment | Displays the order confirmation and sends a confirmation email. | PASS |
+| Invalid payment | Submit invalid card details | Displays a payment error and does not create a completed order. | PASS |
+| Insufficient funds | Submit a test card that simulates insufficient funds | Displays an appropriate error and keeps the items in the shopping bag. | PASS |
+| Promo code | Complete checkout using a valid promo code | Applies the discount to the order total. | PASS |
+
+### My Profile Page
+| Full name | View or update the full name | Displays and saves the customer's full name. | PASS |
+| Email address | View email address | Displays the customer's registered email address. | PASS |
+| Update profile | Change the full name and submit | Saves the updated profile information and displays a success message. | PASS |
+| Invalid profile data | Submit invalid or missing required information | Displays validation errors and prevents saving invalid data. | PASS |
+| Unauthenticated access | Open the profile page while logged out | Redirects the visitor to the login page. | PASS |
+
+### My Downloads Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Download button | Click the download button | Downloads the purchased digital file successfully. | PASS |
+| Rate product | Click the rating option | Allows the customer to submit a rating for an eligible product. | PASS |
+| Duplicate rating | Attempt to rate the same product again | Prevents the customer from submitting another rating. | PASS |
+| Unauthenticated access | Open the page while logged out | Redirects the visitor to the login page. | PASS |
+
+### My Enquiries Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Enquiry details | View an enquiry | Displays the service name, description, price and current status. | PASS |
+| Enquiry status | View the status | Displays the correct status of each enquiry. | PASS |
+| Progress notes | View an enquiry with a progress update | Displays the latest progress information provided by the studio owner. | PASS |
+| Edit enquiry | Click Edit on an eligible enquiry | Allows the customer to update their enquiry details. | PASS |
+| Withdraw enquiry | Click Withdraw on an eligible enquiry | Allows the customer to withdraw their enquiry. | PASS |
+| Download completed work | Click the download option | Downloads the completed deliverable successfully. | PASS |
+| Empty enquiries | Open the page without submitted enquiries | Displays an appropriate empty-state message. | PASS |
+| Unauthenticated access | Open the page while logged out | Redirects the visitor to the login page. | PASS |
+
+### Add Media Page 
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Product name | Enter a product name | Accepts the product title. | PASS |
+| Description | Enter a product description | Accepts the product description. | PASS |
+| Category | Select a product category | Saves the product under the selected category. | PASS |
+| Price | Enter a valid price | Accepts the product price. | PASS |
+| Digital file | Upload a valid digital product file | Accepts the uploaded file. | PASS |
+| Preview image | Upload a valid preview image | Accepts the image and displays it as the product preview. | PASS |
+| Missing preview image | Submit without a preview image | Uses the default no-image placeholder. | PASS |
+| Required fields | Submit with required fields missing | Displays validation errors and prevents product creation. | PASS |
+| Invalid image format | Upload an unsupported image format | Displays a validation error. | PASS |
+| Add Media submission | Complete the form with valid information and submit | Creates the product and displays a success confirmation. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
+
+### Edit Media Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Product name | Update the product name | Saves the updated product title. | PASS |
+| Description | Update the description | Saves the updated product description. | PASS |
+| Category | Change the product category | Saves the selected category. | PASS |
+| Price | Update the price | Saves the updated product price. | PASS |
+| Digital file | Upload a replacement digital file | Saves the new file successfully. | PASS |
+| Preview image | Upload a replacement preview image | Updates the product preview image. | PASS |
+| Required fields | Remove required information and submit | Displays validation errors and prevents saving invalid data. | PASS |
+| Invalid image format | Upload an unsupported image format | Displays a validation error. | PASS |
+| Save changes | Submit the form with valid changes | Updates the product and displays a success confirmation. | PASS |
+| Cancel | Click Cancel, if available | Returns to the appropriate page without saving changes. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
+
+### Add Service Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Service name | Enter a service name | Accepts the service title. | PASS |
+| Description | Enter a service description | Accepts the service description. | PASS |
+| Deliverables | Enter the service deliverables | Saves the details of what the service includes. | PASS |
+| Fixed price | Enter a valid price | Accepts and saves the service price. | PASS |
+| Estimated delivery time | Enter the delivery time | Accepts and saves the estimated delivery time. | PASS |
+| Main image | Upload a valid service image | Accepts the image and displays it on the service page. | PASS |
+| Example images | Upload valid portfolio images | Accepts and displays the example images where provided. | PASS |
+| Required fields | Submit with required fields missing | Displays validation errors and prevents service creation. | PASS |
+| Invalid image format | Upload an unsupported image format | Displays a validation error. | PASS |
+| Add Service submission | Complete the form with valid information and submit | Creates the service and displays a success confirmation. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
+
+### Edit Service Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Service name | Update the service name | Saves the updated service title. | PASS |
+| Description | Update the description | Saves the updated service description. | PASS |
+| Deliverables | Update the deliverables | Saves the updated service deliverables. | PASS |
+| Fixed price | Update the price | Saves the updated service price. | PASS |
+| Estimated delivery time | Update the delivery time | Saves the updated estimated delivery time. | PASS |
+| Main image | Upload a replacement service image | Updates the service's main image. | PASS |
+| Example images | Upload replacement portfolio images | Updates the selected example images. | PASS |
+| Required fields | Remove required information and submit | Displays validation errors and prevents saving invalid data. | PASS |
+| Invalid image format | Upload an unsupported image format | Displays a validation error. | PASS |
+| Save changes | Submit the form with valid changes | Updates the service and displays a success confirmation. | PASS |
+| Active status | Change the service's active status, if available | Saves the selected status and updates its visibility to customers. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
+
+### Manage Enquiries Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Search enquiries | Enter a customer name or search term | Displays matching enquiries. | PASS |
+| Filter by status | Select an enquiry status | Displays enquiries matching the selected status. | PASS |
+| Sort enquiries | Select a sorting option | Reorders enquiries according to the selected option. | PASS |
+| View enquiry | Click an enquiry | Opens the selected enquiry's management details. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
+
+### Manage Testimonials Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Search testimonials | Enter a name, email address or search term | Displays matching testimonials. | PASS |
+| Filter by status | Select a testimonial status | Displays testimonials matching the selected status. | PASS |
+| Sort testimonials | Select a sorting option | Reorders testimonials according to the selected option. | PASS |
+| Approve testimonial | Click Approve on a pending or rejected testimonial | Updates testimonial status and makes it eligible to appear on the homepage. | PASS |
+| Reject testimonial | Click Reject on an approved or pending testimonial | Updates the testimonial status to Rejected and removes it from the homepage. | PASS |
+| Delete testimonial | Click Delete and confirm the action | Permanently deletes the selected testimonial. | PASS |
+| Delete cancellation | Cancel the deletion confirmation | Keeps the testimonial in the management list. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
+
+### Manage Messages Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
+| Search messages | Enter a name, email address, message keyword or ID | Displays matching contact messages. | PASS |
+| Filter by status | Select a message status | Displays messages matching the selected status. | PASS |
+| Sort messages | Select a sorting option | Reorders messages according to the selected option. | PASS |
+| Update status | Change a message's status to Read or Archived | Saves the selected status. | PASS |
+| Reply to message | Enter a reply and submit | Sends the reply email and saves the response. | PASS |
+| Reply status | Successfully send a reply | Updates the message status to Replied. | PASS |
+| Delete message | Click Delete and confirm the action | Permanently deletes the selected contact message. | PASS |
+| Delete cancellation | Cancel the deletion confirmation | Keeps the contact message in the management list. | PASS |
+| Access restriction | Open the page as a regular customer or logged-out visitor | Prevents access to the owner-only page. | PASS |
 
 ## Bugs and Fixes
+| **Bug / Issue** | **Cause** | **Solution** |
+|-----------------|-----------|--------------|
+| Password Reset Email Connection Error | The password reset functionality initially used the local SMTP configuration, resulting in `ConnectionRefusedError: [Errno 61] Connection refused`. | Configured the email backend appropriately during development, initially using Django's console email backend. Later configured Gmail SMTP to support sending emails. |
+| Static Files Error During Automated Tests | WhiteNoise's manifest static files storage attempted to locate a generated static file manifest entry during tests. | Created a separate `test_settings.py` using Django's standard `StaticFilesStorage` for automated testing, without changing the production static files configuration. |
+| Contact Message Sorting Test Failure | The oldest-first sorting test initially used contact messages with identical timestamps, making the expected order unreliable. | Updated the test data to assign an earlier timestamp to the older message, allowing the sorting behaviour to be tested correctly. |
+| Missing Product Preview Image | Products without an uploaded preview image did not display a consistent placeholder. | Added a default no-image placeholder stored in Cloudinary and configured product listings to use it when no preview image is available. |
+| Promotional Discount Applied More Than Once | The promotional discount needed to be restricted to one use per paid order. | Updated the discount validation and checkout logic to prevent the WELCOME10 promotion from being applied more than once to an order. |
+| Header Search and Account Menu Overlapping | The search interface and My Account dropdown could remain open simultaneously, causing overlapping header elements. | Adjusted the JavaScript interaction and header behaviour so the interfaces do not remain open at the same time. |
+| Homepage Hero Image Compression | The body height styling used `calc(100vh - 164px)`, which affected the available space and caused the homepage hero image to appear compressed. | Updated the body height styling to use `100vh` and adjusted the layout to preserve the hero image presentation. |
+| Duplicate HTML Element IDs | The main navigation template was included separately for desktop and mobile layouts, resulting in duplicate IDs in the rendered HTML. | Investigated the repeated template inclusion and identified the need for unique ID prefixes for the desktop and mobile navigation elements. |
+| Invalid HTML Heading Hierarchy | Some headings skipped heading levels, which was flagged by the HTML validator. | Updated the heading elements to follow a more logical semantic hierarchy while using CSS classes to preserve the intended visual appearance. |
+| Invalid HTML Inside Search Button | Block-level elements, including `div` and `p`, were nested inside a button, resulting in HTML validation errors. | Replaced the nested elements with appropriate inline `span` elements while retaining the existing layout through Bootstrap classes. |
+| Custom Error Page Testing | Testing the custom 403 page through an owner-only URL did not always display the custom error template because some views redirected unauthorised users instead of raising a 403 response. | Added a custom 403 error handler and verified the custom Access Denied page on the deployed Heroku application. |
