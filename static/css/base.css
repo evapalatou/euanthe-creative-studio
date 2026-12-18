@@ -825,4 +825,10 @@ input[name='q']::placeholder {
     }
 }
 
-
+.service-subheading {
+    font-size: 1.25rem !important;
+    font-weight: 500 !important;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
