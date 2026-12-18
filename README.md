@@ -547,14 +547,7 @@ Due to the project deadline, some additional features could not be implemented w
 - Stripe 
 
 # Testing
-I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/car-rental-app/blob/main/TESTING.md)
-
-## Fixed Bugs
-<!--
-| Bug / Issue | Cause | Solution |
-|---|---|---|
-| Password Reset Email Connection Error | The password reset functionality initially used the local SMTP configuration, resulting in `ConnectionRefusedError: [Errno 61] Connection refused`. | Configured the email backend appropriately during development, initially using Django's console email backend. Later configured Gmail SMTP to support sending emails. |-->
-## Unfixed Errors
+I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/euanthe-creative-studio/blob/main/TESTING.md)
 
 # Deployment
 ## Version Control
