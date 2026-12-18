@@ -1,6 +1,6 @@
 """EUANTHE Creative Studio URL Configuration"""
 
-from .views import handler404, robots_txt, test_403
+from .views import handler404, handler403, robots_txt, test_403
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
@@ -30,3 +30,4 @@ urlpatterns = [
     path('test-403/', test_403, name='test_403'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 handler404 = 'euanthe_studio.views.handler404'
+handler403 = 'euanthe_studio.views.handler403'
