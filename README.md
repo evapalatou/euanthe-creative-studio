@@ -25,7 +25,7 @@
 * [Agile Development](#agile-development)
     * [Epics](#epics)
     * [User Stories](#user-stories)
-* [Business Model, SEO and Marketing](#business-model-seo-marketing)
+* [Business Model, SEO and Marketing](#business-model-seo-and-marketing)
     * [Business Model](#business-model)
     * [SEO](#seo)
     * [Marketing](#marketing)
@@ -530,9 +530,21 @@ Due to the project deadline, some additional features could not be implemented w
 - Advanced Product Discovery: Expand search and filtering options to provide more ways to explore the digital media collection.
 
 # Technologies Used
-## Core Technologies
-## Additional Technologies and Services
-## Development Tools and Resources
+- HTML5 
+- CSS3 
+- JavaScript 
+- Python 
+- Django 
+- Django Allauth 
+- Bootstrap 
+- Jinja 
+- jQuery 
+- PostgreSQL 
+- Cloudinary 
+- Heroku 
+- Gunicorn 
+- WhiteNoise 
+- Stripe 
 
 # Testing
 <!--I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/car-rental-app/blob/main/TESTING.md)-->
