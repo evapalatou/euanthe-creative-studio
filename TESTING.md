@@ -89,3 +89,6 @@ Python was validated using [CI Python Linter](https://pep8ci.herokuapp.com/).
 | contact/forms.py | <details><summary>Forms</summary>![PY Contact forms](__readme/testing/PY-34-contact-forms.png)</details> | PASS |
 | contact/urls.py | <details><summary>Urls</summary>![PY Contact urls](__readme/testing/PY-35-contact-urls.png)</details> | PASS |
 | contact/admin.py | <details><summary>Admin</summary>![PY Contact admin](__readme/testing/PY-36-contact-admin.png)</details> | PASS |
+
+
+### Automated Testing
