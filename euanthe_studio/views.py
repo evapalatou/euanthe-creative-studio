@@ -1,7 +1,6 @@
 from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
-from django.core.exceptions import PermissionDenied
 
 
 def handler404(request, exception):
@@ -21,6 +20,3 @@ def robots_txt(request):
 
     return HttpResponse(content, content_type='text/plain')
 
-def test_403(request):
-    """Temporarily trigger a 403 Forbidden response for testing."""
-    raise PermissionDenied
