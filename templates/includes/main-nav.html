@@ -9,11 +9,11 @@
 
         <li class="nav-item dropdown">
             <a class="logo-font font-weight-bold nav-link text-black mr-lg-5"
-                href="#" id="media-link" data-toggle="dropdown"
+                href="#" id="mobile-media-link" data-toggle="dropdown"
                 aria-haspopup="true" aria-expanded="false">
                 Media
             </a>
-            <div class="dropdown-menu border-0" role="group" aria-labelledby="media-link">
+            <div class="dropdown-menu border-0" role="group" aria-labelledby="mobile-media-link">
                 {% for category in media_categories %}
                     <a href="{% url 'products' %}?category={{ category.name|urlencode }}" class="dropdown-item">
                         {{ category.get_friendly_name|default:category.name }}
@@ -25,11 +25,11 @@
 
         <li class="nav-item dropdown">
             <a class="logo-font font-weight-bold nav-link text-black mr-lg-5"
-                href="#" id="services-link" data-toggle="dropdown"
+                href="#" id="mobile-services-link" data-toggle="dropdown"
                 aria-haspopup="true" aria-expanded="false">
                 Services
             </a>
-            <div class="dropdown-menu border-0" role="group" aria-labelledby="services-link">
+            <div class="dropdown-menu border-0" role="group" aria-labelledby="mobile-services-link">
                 {% for service in nav_services %}
                     <a href="{% url 'service_detail' service.id %}" class="dropdown-item">
                         {{ service.name }}

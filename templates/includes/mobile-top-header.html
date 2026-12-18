@@ -22,7 +22,7 @@
             </div>
         </a>
 
-        <div class="dropdown-menu border-0" aria-labelledby="mobile-user-options">
+        <div class="dropdown-menu border-0" role="group" aria-labelledby="mobile-user-options">
             {% if request.user.is_authenticated %}
                 {% if request.user.is_superuser %}
                     <a href="{% url 'add_product' %}" class="dropdown-item">
