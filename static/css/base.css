@@ -653,6 +653,10 @@ input[name='q']::placeholder {
     color: #fff;
 }
 
+.footer-heading {
+    font-size: 1.25rem;
+}
+
 @media (min-width: 992px) {
     .site-footer .row > div {
         margin-left: 5.5rem;
