@@ -13,8 +13,6 @@
         * [Strategic Priorities](#strategic-priorities)
     * [The Scope Plane](#the-scope-plane)
     * [The Structure Plane](#the-structure-plane)
-       * [Features](#features)
-       * [Future Enhancements](#future-enhancements)
     * [The Skeleton Plane](#the-skeleton-plane)
        * [Wireframes](#wireframes)
        * [Database Design](#database-design)
@@ -31,6 +29,9 @@
     * [Business Model](#business-model)
     * [SEO](#seo)
     * [Marketing](#marketing)
+* [Features and Future Development](#features-and-future-development)  
+    * [Features](#features)
+    * [Future Development](#future-development)
 * [Technologies Used](#technologies-used)
 * [Manual Testing](#manual-testing)
     * [Fixed Bugs](#fixed-bugs)
@@ -115,17 +116,6 @@ At the beginning of the EUANTHE Creative Studio project, I identified the essent
 ## The Structure Plane
 To illustrate the information architecture and navigation of EUANTHE Creative Studio, I created a combined flowchart using [Draw.io](https://draw.io/) to map the main customer journeys. The diagram provides a visual representation of how users navigate between website sections and interact with key functionality, including browsing and purchasing digital products, managing customer accounts, and submitting and tracking creative design service enquiries. The website uses a consistent navigation structure to help visitors access the main sections, including the Media Library, Services, About and Contact pages. Registered customers can access account-specific areas, including My Profile, My Orders, My Downloads and My Enquiries, through the account navigation. The studio owner has access to dedicated frontend management pages for overseeing products, services, enquiries and testimonials.
 ![Flow Chart](__readme/diagrams/flowchart.png)
-
-### Features !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-<!--<details>
-<summary><strong>Navigation & Footer</strong></summary>
-The navigation bar displays the ELITE RIDES logo and website name, which also serves as a link to the homepage. It provides access to the main sections of the website. Visitors who are not logged in can access the Register and Login options. Once logged in, customers can access their account features, including My Bookings, and the Logout option. Additional management links are available to staff users. The footer displays © 2026 Evanthia Palatou, followed by links to LinkedIn and GitHub, represented by social media icons.
-
-![Navigation](readme/feature-1.png) 
-![Footer](readme/feature-2.png) 
-</details>-->
-
-### Future Enhancements !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## The Skeleton Plane
 ### Wireframes
@@ -432,32 +422,131 @@ Facebook page was created during development and can be accessed following this 
 
 ![Facebook Post](__readme/images/fb-business-page-2.png)
 
+# Features and Future Development
+## Features
+EUANTHE Creative Studio includes a range of features designed to provide a user-friendly, accessible and engaging experience for visitors, registered customers and the studio owner. The following sections showcase the main features of the website through screenshots, illustrating its functionality, layout and user experience across different pages.
+
+<details>
+<summary><strong>Navigation</strong></summary>
+
+![Navigation](__readme/features/1-navigation.png)
+</details>
+
+<details>
+<summary><strong>Footer</strong></summary>
+
+![Footer](__readme/features/2-footer.png)
+</details>
+
+<details>
+<summary><strong>Toast</strong></summary>
+
+![Toast](__readme/features/3-toast.png)
+</details>
+
+<details>
+<summary><strong>Login</strong></summary>
+
+![Login](__readme/features/4-login.png)
+</details>
+
+<details>
+<summary><strong>Register</strong></summary>
+
+![Register](__readme/features/5-register.png)
+</details>
+
+<details>
+<summary><strong>Subscription Form</strong></summary>
+
+![Subscription Form](__readme/features/6-subscription-form.png)
+</details>
+
+<details>
+<summary><strong>Testimonials Slider</strong></summary>
+
+![Testimonials Slider](__readme/features/7-testimonials-slider.png)
+</details>
+
+<details>
+<summary><strong>Media Card</strong></summary>
+
+![Media Card](__readme/features/8-media-card.png)
+</details>
+
+<details>
+<summary><strong>Media Detail Card</strong></summary>
+
+![Media Detail Card](__readme/features/9-media-detail-card.png)
+</details>
+
+<details>
+<summary><strong>Service Card</strong></summary>
+
+![Service Card](__readme/features/10-service-card.png)
+</details>
+
+<details>
+<summary><strong>Service Detail Card</strong></summary>
+
+![Service Detail Card](__readme/features/11-service-detail-card.png)
+</details>
+
+<details>
+<summary><strong>Contact Form</strong></summary>
+
+![Contact Form](__readme/features/12-contact-form.png)
+</details>
+
+<details>
+<summary><strong>FAQ Page</strong></summary>
+
+![FAQ Page](__readme/features/13-faq-page.png)
+</details>
+
+<details>
+<summary><strong>My Account: My Enquiries</strong></summary>
+
+![My Account: My Enquiries](__readme/features/14-my-enquiries.png)
+</details>
+
+<details>
+<summary><strong>My Account: My Downloads</strong></summary>
+
+![My Account: My Downloads](__readme/features/15-my-downloads.png)
+</details>
+
+<details>
+<summary><strong>Testimonial Form</strong></summary>
+
+![Testimonial Form](__readme/features/16-testimonial-form.png)
+</details>
+
+## Future Development
+Due to the project deadline, some additional features could not be implemented within the development timeframe. These have been identified as potential future enhancements for EUANTHE Creative Studio:
+- Service Payments: Integrate a secure online payment system to allow customers to pay for creative design services directly through the website.
+- Customer Testimonials: Allow customers to edit or permanently delete their own submitted testimonials.
+- Wishlist: Introduce a favourites feature so customers can save digital artwork and return to it later.
+- Advanced Product Discovery: Expand search and filtering options to provide more ways to explore the digital media collection.
+
 # Technologies Used
 ## Core Technologies
-
 ## Additional Technologies and Services
-
 ## Development Tools and Resources
 
 # Testing
 <!--I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/car-rental-app/blob/main/TESTING.md)-->
-
 ## Fixed Bugs
 <!--
 | Bug / Issue | Cause | Solution |
 |---|---|---|
 | Password Reset Email Connection Error | The password reset functionality initially used the local SMTP configuration, resulting in `ConnectionRefusedError: [Errno 61] Connection refused`. | Configured the email backend appropriately during development, initially using Django's console email backend. Later configured Gmail SMTP to support sending emails. |-->
-
 ## Unfixed Errors
 
 # Deployment
-
 ## Version Control
-
 ## Heroku Deployment
-
 ## Run Locally
-
 ## Fork Project
 
 # Credits
