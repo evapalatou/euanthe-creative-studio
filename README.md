@@ -547,7 +547,8 @@ Due to the project deadline, some additional features could not be implemented w
 - Stripe 
 
 # Testing
-<!--I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/car-rental-app/blob/main/TESTING.md)-->
+I have included details of testing in a separate file [TESTING.md](https://github.com/evapalatou/car-rental-app/blob/main/TESTING.md)
+
 ## Fixed Bugs
 <!--
 | Bug / Issue | Cause | Solution |
