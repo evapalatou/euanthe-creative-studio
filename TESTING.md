@@ -25,3 +25,13 @@ All HTML pages were validated using [W3C HTML Validator](https://validator.w3.or
 | Logout Page           | <details><summary>Logout</summary>![HTML Logout](__readme/testing/W3C-HTML-18-logout.png)</details>     | PASS   |
 | Registration Page     | <details><summary>Registration</summary>![HTML Registration](__readme/testing/W3C-HTML-19-registration.png)</details>| PASS   |
 | Error 404 Page        | <details><summary>Error 404</summary>![HTML Error 404](__readme/testing/W3C-HTML-20-404-page.png)</details>| PASS   |
+
+### CSS
+CSS was validated using [Jigsaw W3](https://jigsaw.w3.org/css-validator/).
+
+| FILE         | VALIDATOR SCREENSHOT                                                                     | RESULT |
+|--------------|------------------------------------------------------------------------------------------|---|
+| base.css     | <details><summary>base.css</summary>![Base CSS](readme/testing/css.png)</details> | PASS |
+| checkout.css | <details><summary>checkout.css</summary>![Checkout CSS](readme/testing/css.png)</details> | PASS |
+| profile.ccss | <details><summary>profile.css</summary>![Profile CSS](readme/testing/css.png)</details> | PASS |
+

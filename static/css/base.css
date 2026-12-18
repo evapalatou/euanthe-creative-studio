@@ -152,7 +152,7 @@ body {
 
 .bag-image-cell {
     text-align: left !important;
-    vertical-align: left !important;
+    vertical-align: middle !important;
 }
 
 .remove-item {
