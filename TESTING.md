@@ -92,3 +92,15 @@ Python was validated using [CI Python Linter](https://pep8ci.herokuapp.com/).
 
 
 ### Automated Testing
+
+About App
+
+![AT Home](__readme/testing/AT-1-home-app.png)
+
+Contact App
+
+![AT Home](__readme/testing/AT-2-contact-app.png)
+
+Testimonials App
+
+![AT Home](__readme/testing/AT-3-testimonials-app.png)
