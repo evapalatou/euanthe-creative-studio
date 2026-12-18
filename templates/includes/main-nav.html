@@ -13,7 +13,7 @@
                 aria-haspopup="true" aria-expanded="false">
                 Media
             </a>
-            <div class="dropdown-menu border-0" aria-labelledby="media-link">
+            <div class="dropdown-menu border-0" role="group" aria-labelledby="media-link">
                 {% for category in media_categories %}
                     <a href="{% url 'products' %}?category={{ category.name|urlencode }}" class="dropdown-item">
                         {{ category.get_friendly_name|default:category.name }}
