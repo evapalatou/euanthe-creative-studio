@@ -267,6 +267,8 @@ For most of the pages Lighthouse reporting tool is not indicating Performance.
 | Promo code | Complete checkout using a valid promo code | Applies the discount to the order total. | PASS |
 
 ### My Profile Page
+| **Test** | **Action** | **Expected Result** | **Pass/Fail** |
+|---|---|---|---|
 | Full name | View or update the full name | Displays and saves the customer's full name. | PASS |
 | Email address | View email address | Displays the customer's registered email address. | PASS |
 | Update profile | Change the full name and submit | Saves the updated profile information and displays a success message. | PASS |
