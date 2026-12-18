@@ -5,24 +5,23 @@ All HTML pages were validated using [W3C HTML Validator](https://validator.w3.or
 
 | PAGE                  | VALIDATOR SCREENSHOT                                                                                    | RESULT |
 |-----------------------|---------------------------------------------------------------------------------------------------------|--------|
-| Home Page             | <details><summary>Home</summary>![HTML Home](readme/testing/home.png)</details>                         | PASS   |
-| All Media Page        | <details><summary>Browse Cars</summary>![HTML Browse Cars](readme/testing/browse-cars.png)</details>    | FAIL   |
-| Media Detail Page     | <details><summary>Car Details</summary>![HTML Car Details](readme/testing/car-details.png)</details>    | PASS   |
-| All Services Page     | <details><summary>Registration</summary>![HTML Registration](readme/testing/registration.png)</details> | FAIL   |
-| Service Detail Page   | <details><summary>Login</summary>![HTML Login](readme/testing/login.png)</details>                      | PASS   |
-| About Page            | <details><summary>Testimonials</summary>![HTML Testimonials](readme/testing/testimonials.png)</details> | FAIL   |
-| Contact Page          | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Privacy Policy Page   | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| FAQ Page              | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Bag Page              | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Checkout Page         | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Checkout Success Page | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Profile Page          | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Orders Page           | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Downloads Page        | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Enquiries Page        | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Login Page            | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Logout Page           | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Registration Page     | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Error 403 Page        | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
-| Error 404 Page        | <details><summary>Contact</summary>![HTML Contact](readme/testing/contact.png)</details>                | PASS   |
+| Home Page             | <details><summary>Home</summary>![HTML Home](__readme/testing/W3C-HTML-1-home.png)</details>            | PASS   |
+| All Media Page        | <details><summary>All Media</summary>![HTML All Media](__readme/testing/W3C-HTML-2-all-media.png)</details>| PASS   |
+| Media Detail Page     | <details><summary>Media Detail</summary>![HTML Media Detail](__readme/testing/W3C-HTML-3-media-detail.png)</details>| PASS   |
+| All Services Page     | <details><summary>All Seervices</summary>![HTML All Services](__readme/testing/W3C-HTML-4-all-services.png)</details>| PASS   |
+| Service Detail Page   | <details><summary>Service Detail</summary>![HTML Service Detail](__readme/testing/W3C-HTML-5-service-detail.png)</details>| PASS   |
+| About Page            | <details><summary>About</summary>![HTML About](__readme/testing/W3C-HTML-6-about.png)</details>         | PASS   |
+| Contact Page          | <details><summary>Contact</summary>![HTML Contact](__readme/testing/W3C-HTML-7-contact.png)</details>   | PASS   |
+| Privacy Policy Page   | <details><summary>Privacy Policy</summary>![HTML Privacy Policy](__readme/testing/W3C-HTML-8-privacy-policy.png)</details>| PASS   |
+| FAQ Page              | <details><summary>FAQ</summary>![HTML FAQ](__readme/testing/W3C-HTML-9-faq.png)</details>               | PASS   |
+| Bag Page              | <details><summary>Bag</summary>![HTML Bag](__readme/testing/W3C-HTML-10-bag.png)</details>              | PASS   |
+| Checkout Page         | <details><summary>Checkout</summary>![HTML Checkout](__readme/testing/W3C-HTML-11-checkout.png)</details>| PASS   |
+| Checkout Success Page | <details><summary>Checkout Success</summary>![HTML Checkout Success](__readme/testing/W3C-HTML-12-checkout-success.png)</details>| PASS   |
+| Profile Page          | <details><summary>Profile</summary>![HTML Profile](__readme/testing/W3C-HTML-13-profile.png)</details>  | PASS   |
+| Orders Page           | <details><summary>Orders</summary>![HTML Orders](__readme/testing/W3C-HTML-14-orders.png)</details>     | PASS   |
+| Downloads Page        | <details><summary>Downloads</summary>![HTML Downloads](__readme/testing/W3C-HTML-15-downloads.png)</details>| PASS   |
+| Enquiries Page        | <details><summary>Enquiries</summary>![HTML Enquiries](__readme/testing/W3C-HTML-16-enquiries.png)</details>| PASS   |
+| Login Page            | <details><summary>Login</summary>![HTML Login](__readme/testing/W3C-HTML-17-login.png)</details>        | PASS   |
+| Logout Page           | <details><summary>Logout</summary>![HTML Logout](__readme/testing/W3C-HTML-18-logout.png)</details>     | PASS   |
+| Registration Page     | <details><summary>Registration</summary>![HTML Registration](__readme/testing/W3C-HTML-19-registration.png)</details>| PASS   |
+| Error 404 Page        | <details><summary>Error 404</summary>![HTML Error 404](__readme/testing/W3C-HTML-20-404-page.png)</details>| PASS   |
