@@ -121,6 +121,7 @@ def manage_contact_messages(request):
         context
     )
 
+
 @login_required
 @require_POST
 def update_contact_message_status(request, message_id):
@@ -153,6 +154,7 @@ def update_contact_message_status(request, message_id):
     )
 
     return redirect('manage_contact_messages')
+
 
 @login_required
 @require_POST
@@ -198,6 +200,7 @@ def reply_to_contact_message(request, message_id):
         messages.error(request, 'Please enter a valid reply.')
 
     return redirect('manage_contact_messages')
+
 
 @login_required
 @require_POST

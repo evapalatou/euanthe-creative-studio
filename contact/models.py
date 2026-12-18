@@ -45,3 +45,4 @@ class ContactReply(models.Model):
 
     def __str__(self):
         return f'Reply {self.id} - Message {self.contact_message.id}'
+        

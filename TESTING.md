@@ -46,3 +46,46 @@ JavaScript was validated using [JSHint](https://jshint.com/).
 | bag.html            | <details><summary>bag.html</summary>![JS bag.html](__readme/testing/JS-2-bag.png)</details>                                  | PASS |
 | privacy_policy.html | <details><summary>privacy_policy.html</summary>![JS privacy_policy.html](__readme/testing/JS-3-privacy-policy.png)</details> | PASS |
 | products.html       | <details><summary>products.html</summary>![JS products.html](__readme/testing/JS-4-products.png)</details>                   | PASS |
+
+
+### PYTHON
+Python was validated using [CI Python Linter](https://pep8ci.herokuapp.com/).
+
+| FILE | VALIDATOR SCREENSHOT | RESULT |
+|---|---|---|
+| home/views.py | <details><summary>Views</summary>![PY Home views](__readme/testing/PY-1-home-views.png)</details> | PASS | 
+| home/urls.py | <details><summary>Urls</summary>![PY Home urls](__readme/testing/PY-2-home-urls.png)</details> | PASS | 
+| products/models.py | <details><summary>Models</summary>![PY Products models](__readme/testing/PY-3-products-models.png)</details> | PASS | 
+| products/views.py | <details><summary>Views</summary>![PY Products views](__readme/testing/PY-4-products-views.png)</details> | PASS | 
+| products/forms.py | <details><summary>Forms</summary>![PY Products forms](__readme/testing/PY-5-products-forms.png)</details> | PASS | 
+| products/urls.py | <details><summary>Urls</summary>![PY Products urls](__readme/testing/PY-6-products-urls.png)</details> | PASS | 
+| products/admin.py | <details><summary>Admin</summary>![PY Products admin](__readme/testing/PY-7-products-admin.png)</details> | PASS |
+| bag/views.py | <details><summary>Views</summary>![PY Bag views](__readme/testing/PY-8-bag-views.png)</details> | PASS |
+| bag/contexts.py | <details><summary>Contexts</summary>![PY Bag context](__readme/testing/PY-9-bag-contexts.png)</details> | PASS |
+| bag/urls.py | <details><summary>Urls</summary>![PY Bag urls](__readme/testing/PY-10-bag-urls.png)</details> | PASS |
+| checkout/models.py | <details><summary>Models</summary>![PY Checkout models](__readme/testing/PY-11-checkout-models.png)</details> | PASS |
+| checkout/views.py | <details><summary>Views</summary>![PY Checkout views](__readme/testing/PY-12-checkout-views.png)</details> | PASS |
+| checkout/forms.py | <details><summary>Forms</summary>![PY Checkout forms](__readme/testing/PY-13-checkout-forms.png)</details> | PASS |
+| checkout/urls.py | <details><summary>Urls</summary>![PY Checkout urls](__readme/testing/PY-14-checkout-urls.png)</details> | PASS |
+| checkout/webhooks.py | <details><summary>Webhooks</summary>![PY Checkout webhooks](__readme/testing/PY-15-checkout-webhooks.png)</details> | PASS |
+| checkout/signals.py | <details><summary>Signals</summary>![PY Checkout signals](__readme/testing/PY-16-checkout-signals.png)</details> | PASS |
+| checkout/admin.py | <details><summary>Admin</summary>![PY Checkout admin](__readme/testing/PY-17-checkout-admin.png)</details> | PASS |
+| profiles/models.py | <details><summary>Models</summary>![PY Profiles models](__readme/testing/PY-18-profiles-models.png)</details> | PASS |
+| profiles/views.py | <details><summary>Views</summary>![PY Profiles views](__readme/testing/PY-19-profiles-views.png)</details> | PASS |
+| profiles/forms.py | <details><summary>Forms</summary>![PY Profiles forms](__readme/testing/PY-20-profiles-forms.png)</details> | PASS |
+| profiles/urls.py | <details><summary>Urls</summary>![PY Profiles urls](__readme/testing/PY-21-profiles-urls.png)</details> | PASS |
+| services/models.py | <details><summary>Models</summary>![PY Services models](__readme/testing/PY-22-services-models.png)</details> | PASS |
+| services/views.py | <details><summary>Views</summary>![PY Services views](__readme/testing/PY-23-services-views.png)</details> | PASS |
+| services/forms.py | <details><summary>Forms</summary>![PY Services forms](__readme/testing/PY-24-services-forms.png)</details> | PASS |
+| services/urls.py | <details><summary>Urls</summary>![PY Services urls](__readme/testing/PY-25-services-urls.png)</details> | PASS |
+| services/admin.py | <details><summary>Admin</summary>![PY Services admin](__readme/testing/PY-26-services-admin.png)</details> | PASS |
+| testimonials/models.py | <details><summary>Models</summary>![PY Testimonials models](__readme/testing/PY-27-testimonials-models.png)</details> | PASS |
+| testimonials/views.py | <details><summary>Views</summary>![PY Testimonials views](__readme/testing/PY-28-testimonials-views.png)</details> | PASS |
+| testimonials/forms.py | <details><summary>Forms</summary>![PY Testimonials forms](__readme/testing/PY-29-testimonials-forms.png)</details> | PASS |
+| testimonials/urls.py | <details><summary>Urls</summary>![PY Testimonials urls](__readme/testing/PY-30-testimonials-urls.png)</details> | PASS |
+| testimonials/admin.py | <details><summary>Admin</summary>![PY Testimonials admin](__readme/testing/PY-31-testimonials-admin.png)</details> | PASS |
+| contact/models.py | <details><summary>Models</summary>![PY Contact models](__readme/testing/PY-32-contact-models.png)</details> | PASS |
+| contact/views.py | <details><summary>Views</summary>![PY Contact views](__readme/testing/PY-33-contact-views.png)</details> | PASS |
+| contact/forms.py | <details><summary>Forms</summary>![PY Contact forms](__readme/testing/PY-34-contact-forms.png)</details> | PASS |
+| contact/urls.py | <details><summary>Urls</summary>![PY Contact urls](__readme/testing/PY-35-contact-urls.png)</details> | PASS |
+| contact/admin.py | <details><summary>Admin</summary>![PY Contact admin](__readme/testing/PY-36-contact-admin.png)</details> | PASS |

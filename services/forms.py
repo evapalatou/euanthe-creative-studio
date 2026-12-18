@@ -168,3 +168,4 @@ class EnquiryManagementForm(forms.ModelForm):
             )
 
         return completed_file
+        

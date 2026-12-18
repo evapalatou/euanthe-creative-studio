@@ -59,10 +59,16 @@ def all_products(request):
         if 'q' in request.GET:
             query = request.GET['q']
             if not query:
-                messages.error(request, "You didn't enter any search criteria!")
+                messages.error(
+                    request,
+                    "You didn't enter any search criteria!"
+                )
                 return redirect(reverse('products'))
 
-            queries = Q(name__icontains=query) | Q(description__icontains=query)
+            queries = (
+                Q(name__icontains=query)
+                | Q(description__icontains=query)
+            )
             products = products.filter(queries)
 
     current_sorting = f'{sort}_{direction}'
@@ -95,6 +101,7 @@ def product_detail(request, product_id):
     }
 
     return render(request, 'products/product_detail.html', context)
+
 
 @login_required
 def download_product(request, product_id):
@@ -161,7 +168,10 @@ def add_product(request):
                 )
 
                 for error in errors:
-                    messages.error(request, f'{field_label}: {error}')    
+                    messages.error(
+                        request,
+                        f'{field_label}: {error}'
+                    )
 
     else:
         form = ProductForm()
@@ -197,15 +207,18 @@ def edit_product(request, product_id):
             return redirect(reverse('product_detail', args=[product.id]))
 
         else:
-                    for field, errors in form.errors.items():
-                        field_label = (
-                            form.fields[field].label
-                            if field != '__all__'
-                            else 'Form'
-                        )
-        
-                        for error in errors:
-                            messages.error(request, f'{field_label}: {error}')
+            for field, errors in form.errors.items():
+                field_label = (
+                    form.fields[field].label
+                    if field != '__all__'
+                    else 'Form'
+                )
+
+                for error in errors:
+                    messages.error(
+                        request,
+                        f'{field_label}: {error}'
+                    )
 
     else:
         form = ProductForm(instance=product)
@@ -234,3 +247,4 @@ def delete_product(request, product_id):
     messages.success(request, 'Product deleted!')
 
     return redirect(reverse('products'))
+    

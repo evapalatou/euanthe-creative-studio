@@ -160,7 +160,9 @@ def manage_enquiry_detail(request, enquiry_id):
             ):
                 form.add_error(
                     'completed_file',
-                    'Completed work can only be uploaded to paid enquiries that have not been declined, withdrawn or delivered.'
+                    'Completed work can only be uploaded to paid '
+                    'enquiries that have not been declined, '
+                    'withdrawn or delivered.'
                 )
 
             elif (
@@ -178,7 +180,8 @@ def manage_enquiry_detail(request, enquiry_id):
             ):
                 form.add_error(
                     'status',
-                    'Work cannot begin until the customer has completed payment.'
+                    'Work cannot begin until the customer '
+                    'has completed payment.'
                 )
 
             elif (
@@ -190,7 +193,8 @@ def manage_enquiry_detail(request, enquiry_id):
             ):
                 form.add_error(
                     'completed_file',
-                    'Upload the completed deliverable before marking this enquiry as delivered.'
+                    'Upload the completed deliverable before '
+                    'marking this enquiry as delivered.'
                 )
 
             if not form.errors:
@@ -294,7 +298,8 @@ def manage_enquiry_detail(request, enquiry_id):
                             if email_sent:
                                 messages.success(
                                     request,
-                                    'Enquiry updated and notification email sent.'
+                                    'Enquiry updated and notification '
+                                    'email sent.'
                                 )
                             else:
                                 messages.warning(
