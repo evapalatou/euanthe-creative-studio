@@ -549,14 +549,100 @@ I have included details of testing in a separate file [TESTING.md](https://githu
 
 # Deployment
 ## Version Control
+EUANTHE Creative Studio was developed using Visual Studio Code on a local Mac environment. Git and GitHub were used for version control throughout the development process.
+1. Create a repository on GitHub for the project.
+2. Clone the repository to the local machine.
+3. Open the project folder in Visual Studio Code.
+4. Create and activate a Python virtual environment.
+5. Install Django and the required project dependencies.
+6. Configure the Django project, applications, database and environment variables.
+7. Create a .gitignore file to exclude sensitive information and unnecessary files from version control.
+8. Create a requirements.txt file containing the project's dependencies.
+9. Create a Procfile to specify the Gunicorn web process for deployment.
+10. Stage and commit changes using Git.
+11. Push the committed changes to GitHub using git push origin main.
+
+Git was used throughout development to maintain a history of changes, allowing individual features, improvements and bug fixes to be committed separately. The project was also organised using GitHub Projects. A Kanban board was created to manage epics, user stories, acceptance criteria and development progress throughout the project. View the [EUANTHE Creative Studio GitHub repository](https://github.com/evapalatou/euanthe-creative-studio).
+
+
 ## Heroku Deployment
+EUANTHE Creative Studio is hosted on [Heroku](https://www.heroku.com/) and uses PostgreSQL as its production database. Cloudinary is used for media storage, WhiteNoise for static file serving and Gmail SMTP for email notifications. Gunicorn is used as the application server.
+
+**Create and configure the Heroku application**
+
+1. Log in to [Heroku](https://id.heroku.com/login) or create an account.
+2. From the Heroku dashboard, select **New** and then **Create new app**.
+3. Choose a unique application name and select the appropriate region.
+4. Create the application.
+5. Open the **Settings** tab and locate **Config Vars**.
+6. Add the required environment variables:
+   - `SECRET_KEY`
+   - `DATABASE_URL`
+   - `CLOUDINARY_CLOUD_NAME`
+   - `CLOUDINARY_API_KEY`
+   - `CLOUDINARY_API_SECRET`
+   - `STRIPE_PUBLIC_KEY`
+   - `STRIPE_SECRET_KEY`
+   - `STRIPE_WH_SECRET`
+   - `EMAIL_HOST_USER`
+   - `EMAIL_HOST_PASS`
+7. Configure the Python buildpack.
+8. Ensure the Django production settings are configured, including `DEBUG=False` and the appropriate `ALLOWED_HOSTS`.
+9. Ensure WhiteNoise is configured to serve static files.
+10. Ensure the `Procfile` specifies the Gunicorn application process.
+
+**Deploy the application**
+
+1. Make sure the latest changes have been committed and pushed to GitHub.
+2. Open the Heroku application dashboard.
+3. Navigate to the **Deploy** tab.
+4. Follow the configured manual deployment workflow.
+5. Wait for the deployment to complete.
+6. Open the deployed application and check that it loads correctly.
+7. Test the main functionality, including navigation, product browsing, checkout, customer accounts and service enquiries.
+
+The application is available at: [EUANTHE Creative Studio – Live Website](https://euanthe-creative-studio-49781093fde9.herokuapp.com/)
+
+
 ## Run Locally
+To run EUANTHE Creative Studio locally, follow these steps:
+
+1. Clone the repository:
+   `git clone https://github.com/evapalatou/euanthe-creative-studio.git`
+2. Navigate into the project directory:
+   `cd euanthe-creative-studio`
+3. Create a Python virtual environment:
+   `python -m venv .venv`
+4. Activate the virtual environment:
+   **Mac / Linux:**
+   `source .venv/bin/activate`
+   **Windows:**
+   `.venv\Scripts\activate`
+5. Install the project dependencies:
+   `pip install -r requirements.txt`
+6. Create an `env.py` file in the project root and configure the required environment variables. Do not commit this file to GitHub.
+7. Apply database migrations:
+   `python manage.py migrate`
+8. Collect static files:
+   `python manage.py collectstatic --noinput`
+9. Start the Django development server:
+   `python manage.py runserver`
+10. Open the following address in your browser:
+    `http://127.0.0.1:8000/`
+
+
 ## Fork Project
+To create your own copy of the EUANTHE Creative Studio repository:
+1. Navigate to the [EUANTHE Creative Studio GitHub repository](https://github.com/evapalatou/euanthe-creative-studio).
+2. Click the **Fork** button in the top-right corner of the repository page.
+3. Select your GitHub account as the destination.
+4. Choose a repository name and description if desired.
+5. Click **Create fork**.
+
+GitHub will create a copy of the EUANTHE Creative Studio repository under your account. You can then clone your fork to your local machine and make your own changes.
+
 
 # Credits
-Special thanks to:
-- my Code Institute mentor [Dick Vlaanderen](https://www.linkedin.com/in/dick-vlaanderen/) for his valuable feedback.
-- Code Institute online community for support and accommodations.
 
 
 

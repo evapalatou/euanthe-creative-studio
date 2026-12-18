@@ -91,7 +91,7 @@ Python was validated using [CI Python Linter](https://pep8ci.herokuapp.com/).
 | contact/admin.py | <details><summary>Admin</summary>![PY Contact admin](__readme/testing/PY-36-contact-admin.png)</details> | PASS |
 
 
-### Automated Testing
+## Automated Testing
 
 About App
 
@@ -104,3 +104,28 @@ Contact App
 Testimonials App
 
 ![AT Home](__readme/testing/AT-3-testimonials-app.png)
+
+
+## Lighthouse
+For most of the pages Lighthouse reporting tool is not indicating Performance.
+
+| PAGE            |  SCREENSHOT |
+|-----------------|--------------------------------------------------------------------------------------|
+| Home            | <details><summary>Home</summary>![LH Home](__readme/testing/LH-1-home.png)</details> | 
+| Media           | <details><summary>Media</summary>![LH Media](__readme/testing/LH-2-media.png)</details> | 
+| Media Detail    | <details><summary>Media Detail</summary>![LH Media Detail](__readme/testing/LH-3-media-detail.png)</details> | 
+| Services        | <details><summary>Services</summary>![LH Services](__readme/testing/LH-4-services.png)</details> |
+| Service Detail  | <details><summary>Service Detail</summary>![LH Service Detail](__readme/testing/LH-5-service-detail.png)</details> |
+| About           | <details><summary>About</summary>![LH About](__readme/testing/LH-6-about.png)</details> | 
+| Contact         | <details><summary>Contact</summary>![LH Contact](__readme/testing/LH-7-contact.png)</details> | 
+| FAQ             | <details><summary>FAQ</summary>![LH FAQ](__readme/testing/LH-8-faq.png)</details> | 
+| Privacy Policy  | <details><summary>Privacy Policy</summary>![LH Privacy Policy](__readme/testing/LH-9-privacy-policy.png)</details> | 
+| Register        | <details><summary>Register</summary>![LH Register](__readme/testing/LH-10-register.png)</details> | 
+| Login           | <details><summary>Login</summary>![LH Login](__readme/testing/LH-11-login.png)</details> | 
+| Logout          | <details><summary>Logout</summary>![LH Logout](__readme/testing/LH-12-logout.png)</details> | 
+
+
+## Manual Testing
+
+
+## Bugs and Fixes
