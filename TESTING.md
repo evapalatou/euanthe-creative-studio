@@ -37,4 +37,12 @@ CSS was validated using [Jigsaw W3](https://jigsaw.w3.org/css-validator/).
 | profile.ccss | <details><summary>profile.css</summary>![Profile CSS](__readme/testing/CSS-3-profile.png)</details>    | PASS |
 
 
+### JAVASCRIPT
+JavaScript was validated using [JSHint](https://jshint.com/).
 
+| FILE                |                                                                                                         VALIDATOR SCREENSHOT |RESULT|
+|---------------------|------------------------------------------------------------------------------------------------------------------------------|------|
+| stripe_elements.js  | <details><summary>stripe_elements.js</summary>![JS stripe_elements](__readme/testing/JS-1-stripe-elements.png)</details>.    | PASS |
+| bag.html            | <details><summary>bag.html</summary>![JS bag.html](__readme/testing/JS-2-bag.png)</details>                                  | PASS |
+| privacy_policy.html | <details><summary>privacy_policy.html</summary>![JS privacy_policy.html](__readme/testing/JS-3-privacy-policy.png)</details> | PASS |
+| products.html       | <details><summary>products.html</summary>![JS products.html](__readme/testing/JS-4-products.png)</details>                   | PASS |
