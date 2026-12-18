@@ -641,9 +641,35 @@ To create your own copy of the EUANTHE Creative Studio repository:
 
 GitHub will create a copy of the EUANTHE Creative Studio repository under your account. You can then clone your fork to your local machine and make your own changes.
 
-
 # Credits
+- [Font Awesome](https://fontawesome.com/): Used to provide icons, including social media icons in the website footer.
+- [Draw.io](https://app.diagrams.net/): Used to create the Entity Relationship Diagram (ERD) and project diagrams.
+- [Marvel App](https://marvelapp.com/): Used to create the website wireframes and visualise the planned page layouts.
+- [Google Fonts](https://fonts.google.com/): Used to source and implement the website typography.
+- [Coolors](https://coolors.co/): Used to generate and explore colour palettes for the website's visual design.
+- [Unsplash](https://unsplash.com/): Used as a source of royalty-free images for website imagery.
+- [Magnific](https://www.magnific.com/): Used as inspiration and a resource for the website logo.
+- [Favicon.io](https://favicon.io/): Used to generate the website favicon.
+- [TermsFeed](https://app.termsfeed.com/): Used to generate the website Privacy Policy.
+- [XML-Sitemaps](https://www.xml-sitemaps.com/): Used to generate the XML sitemap.
+- [Mailchimp](https://mailchimp.com/): Used to support the website newsletter subscription functionality.
+- [Tabley.online](https://tabley.online/): Used to generate tables for presenting search results and project information.
+- [Google Keyword Planner](https://business.google.com/en-all/ad-tools/keyword-planner/): Used to research relevant keywords, search volumes and potential search terms for the website's SEO strategy.
+- [Google Trends](https://trends.google.com/trends/): Used to explore search interest and identify trends in relevant keywords and topics.
+- [Keyword Surfer (Chrome Extension)](https://chromewebstore.google.com/detail/keyword-surfer/bafijghppfhdpldihckdcadbcobikaca): Used to investigate keyword search volumes and related keyword suggestions directly within Google search results.
+- [SearchVolume.io](https://searchvolume.io/): Used to research keyword search volumes and identify additional keyword opportunities.
 
+# Acknowledgements
+I would like to express my sincere gratitude to everyone who supported and encouraged me throughout my journey with the Code Institute and the development of EUANTHE Creative Studio.
+
+- [Rory Patrick Sheridan](https://github.com/Ri-Dearg) – Code Institute Mentor: A special thank you for his valuable feedback, guidance and encouragement throughout the course, as well as for keeping helpful notes and providing direction.
+- Code Institute Team: Thank you for your patience, knowledge and continued support, particularly when I encountered challenges or needed help finding a solution.
+- Code Institute Slack Community: My appreciation goes to everyone in the Slack community who generously shared their knowledge, answered questions and offered support. The willingness to help one another made a real difference.
+- My Family: My biggest thank you goes to my family for their understanding, patience and encouragement throughout this demanding period. Balancing studies, personal commitments and the development of my biggest project so far would not have been possible without their support.
+- My Partner: An especially heartfelt thank you to my partner for the endless patience, understanding and continuous encouragement, particularly during the many late nights and long hours spent studying and working on this project. Thank you also for encouraging me to take the leap and enrol in this course in the first place.
+
+# Final Thoughts
+Completing the Code Institute course and bringing EUANTHE Creative Studio to life has been an incredibly rewarding journey. It has challenged me, pushed me beyond my comfort zone and allowed me to acquire valuable knowledge and practical skills, particularly in full-stack development and e-commerce. This project represents much more than a course requirement. It is the first step towards turning my ideas and vision for euanthe.co into a real business. Having gained the knowledge, confidence and experience to design, develop and manage an e-commerce platform, I feel excited about what lies ahead and the possibilities of building something of my own. I am grateful for everything I have learned, for everyone who supported me along the way and for the opportunity to turn a vision into something tangible. Feeling truly blessed, proud of how far I have come and excited for what the future holds.
 
 
 
